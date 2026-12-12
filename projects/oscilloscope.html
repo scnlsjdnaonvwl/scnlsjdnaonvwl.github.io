@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="四路源同步 LVDS 接收，支持采样训练、平均抽取和软硬触发，波形从 DDR3 环形缓存经 PCIe 回读。">
+  <meta name="theme-color" content="#112638">
+  <title>四通道 250 MSPS 示波器采集卡 · FPGA 工程笔记</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>FPGA 工程笔记</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">项目</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> 全部项目</a>
+        <p class="project-type">示波与触发</p>
+        <h1>四通道 250 MSPS 示波器采集卡</h1>
+        <p class="detail-intro">这是 PC 示波器的数据采集端。两片双通道 ADS4249 接收模拟前端的四路信号，Kintex-7 完成采样接口训练、触发位置记录和缓存管理，上位机经 PCIe 配置并读取波形。</p>
+        <dl class="fact-grid">
+            <div><dt>设计采样率</dt><dd>最高 250 MSPS/路</dd></div>
+            <div><dt>输入</dt><dd>4 路 · 14 位 ADC</dd></div>
+            <div><dt>DDR3</dt><dd>2 GiB</dd></div>
+            <div><dt>主机接口</dt><dd>PCIe Gen2 ×4</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article">
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">四路源同步接收</a><a href="#buffer">抽取、搬运与环形缓存</a><a href="#trigger">触发后如何定位波形</a></nav>
+    <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
+      <div class="prose">
+        <h2 id="heading-architecture">四路源同步接收</h2>
+        <p>前端由四路可编程增益链路和两片 ADS4249 组成。FPGA 通过 SPI 配置 LMK04828、ADC、模拟前端和 DAC。每通道的七对 LVDS 经双沿采样恢复为 14 位并行值。</p>
+        <p>接收端用 ADC 测试码扫描 32 个 IDELAY 档位，找出稳定接收区间并选择中间位置。两片 ADC 分别训练，以适应各自的随路时钟和板级布线。</p>
+      </div>
+      <figure class="figure figure-image">
+        <a href="../assets/oscilloscope-architecture.png" class="figure-link" target="_blank" rel="noopener" aria-label="四路模拟前端、双 ADS4249、Kintex-7 和 DDR3 环形缓存的工程结构，查看大图，新窗口">
+          <img src="../assets/oscilloscope-architecture.png" width="2200" height="1400" alt="四路模拟前端、双 ADS4249、Kintex-7 和 DDR3 环形缓存的工程结构" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>四路模拟前端、双 ADS4249、Kintex-7 和 DDR3 环形缓存的工程结构</figcaption>
+      </figure>
+    </section>
+    <section id="buffer" class="detail-section" aria-labelledby="heading-buffer">
+      <div class="prose">
+        <h2 id="heading-buffer">抽取、搬运与环形缓存</h2>
+        <p>14 位原生样点的高 12 位经过校正后按 16 位格式存储。平均抽取可从直通配到 256 点平均，用于需要更长观察时间的场景。</p>
+        <p>每路将八个 16 位样点组织成 128 位数据，跨 ADC 和 AXI 时钟域后扩展为 512 位。四路各占 512 MiB DDR3 分区，AXI 写操作按 4 KiB 突发推进，到分区边界时自动回绕。</p>
+      </div>
+    </section>
+    <section id="trigger" class="detail-section" aria-labelledby="heading-trigger">
+      <div class="prose">
+        <h2 id="heading-trigger">触发后如何定位波形</h2>
+        <p>软件触发由主机寄存器发起。硬件触发可来自外部输入、通道阈值边沿或 PXI 板间触发。触发时记录写指针，继续保留指定数量的触发后样点。主机根据指针和剩余采样量，从环形地址还原触发前后的波形。</p>
+        <p>四路以 250 MSPS 直通并按 16 位存储时，计算得到样点载荷为 2.0 GB/s。DDR 写入负责承接采样流，实际 PCIe 波形回读吞吐量还取决于仲裁、传输和主机读取方式。</p>
+      </div>
+      <figure class="figure figure-native" aria-labelledby="scope-flow-caption">
+        <ol class="capture-steps">
+          <li><strong>源同步训练</strong><span>配置时钟与 ADC，扫描采样延时，选择稳定接收区间。</span></li>
+          <li><strong>建立缓存</strong><span>转换样点格式，按配置抽取，四路分别循环写 DDR3。</span></li>
+          <li><strong>锁存触发位置</strong><span>触发到达时保存写指针，继续保留指定数量的后触发样点。</span></li>
+          <li><strong>重建波形</strong><span>上位机使用触发位置和采集长度，通过 PCIe 回读并恢复时间顺序。</span></li>
+        </ol>
+        <figcaption id="scope-flow-caption">从源同步接口训练到触发前后波形的读回。</figcaption>
+      </figure>
+    </section>
+    <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">交流这个项目</h2>
+        <p>欢迎说明你关注的功能、接口条件或应用场景。<span class="contact-note">在 GitHub 讨论区留言时，可以带上项目名称。 </span></p>
+      </div>
+      <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+    </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>FPGA 工程笔记</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

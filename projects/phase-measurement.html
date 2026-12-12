@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="四路同步采样经块平均和通道对齐交给 CORDIC，相位一支实时输出，另一支随采样数据写入 DDR3。">
+  <meta name="theme-color" content="#112638">
+  <title>四通道同步采集与实时相位解算 · FPGA 工程笔记</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>FPGA 工程笔记</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">项目</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> 全部项目</a>
+        <p class="project-type">实时信号处理</p>
+        <h1>四通道同步采集与实时相位解算</h1>
+        <p class="detail-intro">这张 Kintex-7 采集卡在板上持续计算相位，同时提供触发批量采集。相位可以实时送往 DAC 和主机快照寄存器，也可以与四路采样数据对齐后写入 DDR3 供 PCIe 回读。</p>
+        <dl class="fact-grid">
+            <div><dt>输入</dt><dd>4 路 · 14 位</dd></div>
+            <div><dt>预处理</dt><dd>10 点块平均</dd></div>
+            <div><dt>相位运算</dt><dd>四象限 CORDIC</dd></div>
+            <div><dt>主机接口</dt><dd>PCIe Gen2 ×4</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article">
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">同步采样与通道对齐</a><a href="#phase">从单圈相位到连续相位</a><a href="#capture">触发、组帧与 PCIe 回读</a></nav>
+    <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
+      <div class="prose">
+        <h2 id="heading-architecture">同步采样与通道对齐</h2>
+        <p>两片双通道 ADC 通过各自的随路时钟锁存数据。四路有符号样本扩展到 16 位，每 10 点输出一个平均值。A、B 通道可应用偏置修正，四路 FIFO 均有可用数据时再同步读出。</p>
+        <p>时钟、复位与配置路径独立处理 ADC 和存储等时钟域。相位处理持续运行，批量采集由单独的触发会话控制。</p>
+      </div>
+      <figure class="figure figure-image">
+        <a href="../assets/phase-measurement-architecture.png" class="figure-link" target="_blank" rel="noopener" aria-label="四路同步采样、实时相位求解、触发存储和 PCIe 接口的工程结构，查看大图，新窗口">
+          <img src="../assets/phase-measurement-architecture.png" width="2600" height="1259" alt="四路同步采样、实时相位求解、触发存储和 PCIe 接口的工程结构" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>四路同步采样、实时相位求解、触发存储和 PCIe 接口的工程结构</figcaption>
+      </figure>
+    </section>
+    <section id="phase" class="detail-section" aria-labelledby="heading-phase">
+      <div class="prose">
+        <h2 id="heading-phase">从单圈相位到连续相位</h2>
+        <p>算法用 A、B 的幅值和 C、D 提供的符号构造四象限反正切输入。CORDIC 给出单圈相位，跨越 ±π 时更新圈数，形成连续相位。解缠绕要求相邻有效样点的真实相位变化小于 π。</p>
+        <p>连续相位经码值映射送至 14 位 DAC，主机可按 10 kHz 跟踪和保持节奏取得 32 位相位快照。</p>
+      </div>
+    </section>
+    <section id="capture" class="detail-section" aria-labelledby="heading-capture">
+      <div class="prose">
+        <h2 id="heading-capture">触发、组帧与 PCIe 回读</h2>
+        <p>软件或外部硬件触发打开批量采集会话。四路信号与相位需要补齐流水线延迟，然后按通道组帧。一组包含四路数据和相位，每路各 128 个 16 位值，共 1,280 字节。</p>
+        <p>采样域通过异步 FIFO 交给 DDR3 写状态机，主机经 XDMA 批量读回数据。同一条 PCIe 链路还通过寄存器窗口完成触发设置和状态查询。</p>
+      </div>
+      <figure class="figure figure-native" aria-labelledby="phase-flow-caption">
+        <div class="native-lanes one-lane">
+          <div class="native-lane native-short">
+            <div class="native-node"><span>同步采样</span><strong>四路 ADC</strong><small>块平均、偏置与对齐</small></div>
+            <div class="native-node"><span>实时处理</span><strong>相位计算</strong><small>四象限 CORDIC 与解缠绕</small></div>
+          </div>
+          <div class="native-branches">
+            <div class="native-node"><span>实时输出支路</span><strong>DAC 与相位快照</strong><small>持续提供相位观察</small></div>
+            <div class="native-node"><span>批量采集支路</span><strong>对齐组帧与 DDR3</strong><small>触发后缓存，按需经 PCIe 回读</small></div>
+          </div>
+        </div>
+        <figcaption id="phase-flow-caption">相位计算结果同时进入实时输出与触发采集两条支路。</figcaption>
+      </figure>
+    </section>
+    <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">交流这个项目</h2>
+        <p>欢迎说明你关注的功能、接口条件或应用场景。<span class="contact-note">在 GitHub 讨论区留言时，可以带上项目名称。 </span></p>
+      </div>
+      <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+    </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>FPGA 工程笔记</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

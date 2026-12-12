@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="双 AD9680 通过 JESD204B 接入 Kintex-7，先将两路采样写入 DDR3，再交织、分包并经千兆 UDP 回传。">
+  <meta name="theme-color" content="#112638">
+  <title>双通道千兆以太网采集卡 · FPGA 工程笔记</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>FPGA 工程笔记</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">项目</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> 全部项目</a>
+        <p class="project-type">高速采集与网络回读</p>
+        <h1>双通道千兆以太网采集卡</h1>
+        <p class="detail-intro">这是以千兆以太网为上位机接口的高速采集卡。两路 AD9680 流各自进入 DDR3，FPGA 在完成采集后切换到回读，在板上完成样本交织和 UDP 分包。</p>
+        <dl class="fact-grid">
+            <div><dt>采样器件</dt><dd>2 × AD9680</dd></div>
+            <div><dt>JESD204B</dt><dd>每路 4 × 5 Gb/s</dd></div>
+            <div><dt>DDR 用户接口</dt><dd>256 位 AXI4</dd></div>
+            <div><dt>主机接口</dt><dd>1GbE · UDP</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article">
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">双路 JESD204B 接入</a><a href="#capture">触发、跨域与 DDR 存储</a><a href="#udp">交织和分包后送往千兆网口</a></nav>
+    <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
+      <div class="prose">
+        <h2 id="heading-architecture">双路 JESD204B 接入</h2>
+        <p>LMK04828 提供采样时钟、GT 参考时钟和 SYSREF。FPGA 通过 SPI 配置时钟芯片和两片 ADC。每片 ADC 提供一路有效数据流，通过四个 GTX 通道完成接收。</p>
+        <p>链路对齐后按 JESD 字节次序重组样点。采集数据按 16 位样本组织，每个有效字时钟周期交付一路 128 位数据。</p>
+      </div>
+      <figure class="figure figure-native" aria-labelledby="gigabit-overview-caption">
+        <div class="native-lanes one-lane">
+          <div class="native-lane">
+            <div class="native-node"><span>采样</span><strong>2 × AD9680</strong><small>各一路采样流</small></div>
+            <div class="native-node"><span>接收</span><strong>JESD204B</strong><small>两路 GTX 接收</small></div>
+            <div class="native-node"><span>缓存</span><strong>DDR3</strong><small>两路 AXI4 写入</small></div>
+            <div class="native-node"><span>回读</span><strong>1GbE UDP</strong><small>样本交织与分包</small></div>
+          </div>
+        </div>
+        <div class="native-tail"><strong>采集控制</strong><span>软件命令或外部触发</span><span aria-hidden="true">→</span><span>采集窗口</span></div>
+        <figcaption id="gigabit-overview-caption">两路采样在板上独立存储，再汇入同一千兆网口。</figcaption>
+      </figure>
+    </section>
+    <section id="capture" class="detail-section" aria-labelledby="heading-capture">
+      <div class="prose">
+        <h2 id="heading-capture">触发、跨域与 DDR 存储</h2>
+        <p>主机可以用 UDP 命令立即采集，也可布防等待前端或背板触发。通过触发门控后，两路 128 位数据分别进入异步 FIFO，到 DDR 用户时钟域扩展为 256 位。</p>
+        <p>两路 AXI4 Master 共用 DDR3 控制器，写入各自的地址区域。每次突发写入 512 字节。达到配置采集量后，状态机结束写入，再进入回读阶段。</p>
+      </div>
+      <figure class="figure figure-native" aria-labelledby="gigabit-flow-caption">
+        <ol class="capture-steps">
+          <li><strong>配置采样链</strong><span>建立时钟、ADC 和两路 JESD204B 接收。</span></li>
+          <li><strong>等待触发</strong><span>通过软件立即发起，或等待板上外部触发。</span></li>
+          <li><strong>突发写入</strong><span>两个通道分别跨入存储域，经 AXI4 向 DDR3 写入。</span></li>
+          <li><strong>交织与回传</strong><span>采后回读两路样本，交织后按 UDP 包发送。</span></li>
+        </ol>
+        <figcaption id="gigabit-flow-caption">采样和网络回读以 DDR3 缓存为交接点。</figcaption>
+      </figure>
+    </section>
+    <section id="udp" class="detail-section" aria-labelledby="heading-udp">
+      <div class="prose">
+        <h2 id="heading-udp">交织和分包后送往千兆网口</h2>
+        <p>DDR 回读经位宽转换得到 16 位样本，两路按顺序交织后送入网络时钟域的 FIFO。发送逻辑按 FIFO 水位调度数据包，由 FPGA 内的 ARP、IPv4、ICMP 和 UDP 模块完成网络处理。</p>
+        <p>一个采样 UDP 包有 1,005 字节应用载荷，其中 1,000 字节是采样数据。网口回传速率取决于链路和主机处理能力，DDR3 承接独立的高速采样阶段。</p>
+      </div>
+    </section>
+    <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">交流这个项目</h2>
+        <p>欢迎说明你关注的功能、接口条件或应用场景。<span class="contact-note">在 GitHub 讨论区留言时，可以带上项目名称。 </span></p>
+      </div>
+      <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+    </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>FPGA 工程笔记</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="八个板卡工程复用 PCIe 与寄存器访问架构，覆盖模拟输入输出、数字输入输出、PWM 和 RS485。">
+  <meta name="theme-color" content="#112638">
+  <title>PXIe 多功能测控板卡 · FPGA 工程笔记</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>FPGA 工程笔记</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">项目</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> 全部项目</a>
+        <p class="project-type">模块化测控</p>
+        <h1>PXIe 多功能测控板卡</h1>
+        <p class="detail-intro">这一组 Kintex-7 工程共用 PXIe 上的 PCIe 通路，把模拟量、数字量和通信功能做成各自独立的板卡工程。主机访问方式一致，板内的采集、输出和保护逻辑按板卡用途配置。</p>
+        <dl class="fact-grid">
+            <div><dt>板卡工程</dt><dd>8 个</dd></div>
+            <div><dt>FPGA</dt><dd>Kintex-7</dd></div>
+            <div><dt>主机接口</dt><dd>PCIe Gen2 ×4</dd></div>
+            <div><dt>控制通路</dt><dd>32 位寄存器</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article">
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">公共 PCIe 与业务逻辑</a><a href="#boards">八个板卡工程的功能</a><a href="#flow">采集、保护和通信流程</a></nav>
+    <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
+      <div class="prose">
+        <h2 id="heading-architecture">公共 PCIe 与业务逻辑</h2>
+        <p>板卡使用 XDMA 接入 PXIe 主机。主机的 AXI-Lite 事务经过 AXI BRAM Controller，转换为板上统一的 32 位寄存器访问。每个工程在业务侧完成请求译码、控制值保持、状态回读或 FIFO 收发。</p>
+        <p>主机访问沿用同一套结构，各板卡的具体业务功能见下表。</p>
+      </div>
+      <figure class="figure figure-native" aria-labelledby="pxie-overview-caption">
+        <div class="native-lanes one-lane">
+          <div class="native-lane">
+            <div class="native-node"><span>主机</span><strong>PXIe</strong><small>控制及状态轮询</small></div>
+            <div class="native-node"><span>总线</span><strong>PCIe Gen2 ×4</strong><small>XDMA</small></div>
+            <div class="native-node"><span>读写通路</span><strong>AXI-Lite</strong><small>32 位寄存器</small></div>
+            <div class="native-node"><span>板卡</span><strong>功能逻辑</strong><small>采集、输出与通信</small></div>
+          </div>
+        </div>
+        <div class="native-tail"><strong>功能板卡</strong><span>模拟量输入输出</span><span>数字量输入输出</span><span>PWM 与 RS485</span></div>
+        <figcaption id="pxie-overview-caption">主机访问走一套公共链路，采集、输出和通信由各板卡实现。</figcaption>
+      </figure>
+    </section>
+    <section id="boards" class="detail-section" aria-labelledby="heading-boards">
+      <div class="prose">
+        <h2 id="heading-boards">八个板卡工程的功能</h2>
+        <table class="spec-table"><caption class="sr-only">PXIe 子工程及其主要功能</caption><thead><tr><th scope="col">板卡工程</th><th scope="col">主要功能</th></tr></thead><tbody>
+        <tr><th scope="row">模拟量输入</th><td>ADS127L18 八路同步采集，将有符号样点和状态交给主机。</td></tr>
+        <tr><th scope="row">模拟量输出</th><td>AD5676R 八路 16 位输出，支持直流设定和预置波形。</td></tr>
+        <tr><th scope="row">数字量输入</th><td>32 路并行输入和一路干接点状态读取。</td></tr>
+        <tr><th scope="row">数字量输出</th><td>32 路输出与独立通道故障锁存。</td></tr>
+        <tr><th scope="row">数字量输出带延时</th><td>在逐通道保护基础上增加两个定时就绪信号。</td></tr>
+        <tr><th scope="row">PWM</th><td>八路 PWM，各通道设置频率、占空比和相位。</td></tr>
+        <tr><th scope="row">混合通信板</th><td>八路 PWM 和三路半双工 RS485。</td></tr>
+        <tr><th scope="row">独立串口板</th><td>单路半双工 RS485，含收发 FIFO 和方向控制。</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+    <section id="flow" class="detail-section" aria-labelledby="heading-flow">
+      <div class="prose">
+        <h2 id="heading-flow">采集、保护和通信流程</h2>
+        <p>模拟量采集通过异步 FIFO 隔离随路采样时钟和系统时钟。输出板按通道更新 DAC。数字输出板独立处理每路故障反馈，故障锁存后关断该路，反馈恢复且收到清除请求时才解除锁存。</p>
+        <p>PWM 的频率更新会重新建立公共相位基准。RS485 收发通过异步 FIFO 与 PCIe 访问域解耦，发送状态机负责半双工方向切换。</p>
+      </div>
+      <figure class="figure figure-native" aria-labelledby="pxie-flow-caption">
+        <ol class="capture-steps">
+          <li><strong>初始化接口</strong><span>上位机识别板卡，通过 PCIe 建立控制通路。</span></li>
+          <li><strong>分发读写请求</strong><span>寄存器逻辑将主机访问送入对应的业务模块。</span></li>
+          <li><strong>执行板级功能</strong><span>模拟量采集或更新，数字量输出保护，或进行串口收发。</span></li>
+          <li><strong>上报状态</strong><span>读回样点、输出状态、故障位或者 FIFO 状态。</span></li>
+        </ol>
+        <figcaption id="pxie-flow-caption">公共事务依次进入读写通路，板卡后台逻辑处理实际输入输出。</figcaption>
+      </figure>
+    </section>
+    <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">交流这个项目</h2>
+        <p>欢迎说明你关注的功能、接口条件或应用场景。<span class="contact-note">在 GitHub 讨论区留言时，可以带上项目名称。 </span></p>
+      </div>
+      <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+    </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>FPGA 工程笔记</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="五个 FPGA 项目的公开介绍，涵盖高速采集、示波触发、相位解算、PXIe 测控及网络回读。">
+  <meta name="theme-color" content="#112638">
+  <title>FPGA 工程笔记 · 项目作品集</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>FPGA 工程笔记</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="#projects">项目</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <h1 id="home-title">FPGA 工程<br>作品集</h1>
+          <p>介绍我做过的五个 FPGA 产品工程，涵盖信号采集、实时处理、精密测控与主机回读。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">浏览项目 <span aria-hidden="true">↓</span></a>
+            <a class="hero-contact" href="#contact">联系交流 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <a class="hero-preview" href="projects/oscilloscope.html" aria-label="查看四通道 250 MSPS 示波器采集卡详情">
+          <img src="assets/oscilloscope-architecture.png" width="2200" height="1400" alt="" decoding="async">
+          <span class="preview-caption"><span>四通道 250 MSPS 示波器采集卡</span><span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+    <div class="wrap main-wrap">
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-head"><h2 id="projects-title">项目</h2><p>从原始信号到主机数据的系统结构与实现细节。</p></div>
+        <div class="project-grid">
+        <a class="project-card feature-card" href="projects/optical-acquisition.html" aria-labelledby="card-optical-acquisition">
+          <div class="project-cover">
+          <div class="teaser" aria-hidden="true">
+            <div class="teaser-lane"><span>A</span><strong>AD9625</strong><span>→</span><strong>JESD204B</strong><span>→</span><strong>DDR3</strong></div>
+            <div class="teaser-lane"><span>B</span><strong>AD9625</strong><span>→</span><strong>JESD204B</strong><span>→</span><strong>DDR3</strong></div>
+            <div class="teaser-link">分块回读 <span aria-hidden="true">↓</span> SFP+ · 10GBASE-R</div>
+          </div></div>
+          <div class="project-copy">
+            <p class="project-type">高速采集与光纤回读</p>
+            <h3 id="card-optical-acquisition">双通道 2.5 GS/s 万兆光口采集卡</h3>
+            <p class="project-summary">两路 AD9625 在共同窗口内采样，独立 DDR3 存储，采集完成后通过万兆光口分块回读。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>Virtex-7</li><li>双 DDR3</li><li>JESD204B</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+        <a class="project-card" href="projects/oscilloscope.html" aria-labelledby="card-oscilloscope">
+          <div class="project-cover"><img src="assets/oscilloscope-architecture.png" width="2200" height="1400" alt="" decoding="async"></div>
+          <div class="project-copy">
+            <p class="project-type">示波与触发</p>
+            <h3 id="card-oscilloscope">四通道 250 MSPS 示波器采集卡</h3>
+            <p class="project-summary">四路源同步 LVDS 接收，支持采样训练、平均抽取和软硬触发，波形从 DDR3 环形缓存经 PCIe 回读。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>Kintex-7</li><li>源同步 LVDS</li><li>DDR3 环形缓存</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+        <a class="project-card" href="projects/phase-measurement.html" aria-labelledby="card-phase-measurement">
+          <div class="project-cover"><img src="assets/phase-measurement-architecture.png" width="2600" height="1259" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-copy">
+            <p class="project-type">实时信号处理</p>
+            <h3 id="card-phase-measurement">四通道同步采集与实时相位解算</h3>
+            <p class="project-summary">四路同步采样经块平均和通道对齐交给 CORDIC，相位一支实时输出，另一支随采样数据写入 DDR3。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>Kintex-7</li><li>CORDIC</li><li>相位解缠绕</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+        <a class="project-card" href="projects/pxie-instrumentation.html" aria-labelledby="card-pxie-instrumentation">
+          <div class="project-cover public-cover pxie-cover"><div class="public-thumbnail" aria-hidden="true"><div class="thumb-route"><strong>PXIe</strong><span>→</span><strong>AXI-Lite</strong><span>→</span><strong>板卡 I/O</strong></div><div class="thumb-caption">模拟量 · 数字量 · PWM · RS485</div></div></div>
+          <div class="project-copy">
+            <p class="project-type">模块化测控</p>
+            <h3 id="card-pxie-instrumentation">PXIe 多功能测控板卡</h3>
+            <p class="project-summary">八个板卡工程复用 PCIe 与寄存器访问架构，覆盖模拟输入输出、数字输入输出、PWM 和 RS485。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>PXIe</li><li>AXI-Lite</li><li>模拟与数字 I/O</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+        <a class="project-card" href="projects/gigabit-acquisition.html" aria-labelledby="card-gigabit-acquisition">
+          <div class="project-cover public-cover gigabit-cover"><div class="public-thumbnail" aria-hidden="true"><div class="thumb-route"><strong>AD9680</strong><span>→</span><strong>DDR3</strong><span>→</span><strong>1GbE</strong></div><div class="thumb-caption">双路 JESD204B · UDP 回读</div></div></div>
+          <div class="project-copy">
+            <p class="project-type">高速采集与网络回读</p>
+            <h3 id="card-gigabit-acquisition">双通道千兆以太网采集卡</h3>
+            <p class="project-summary">双 AD9680 通过 JESD204B 接入 Kintex-7，先将两路采样写入 DDR3，再交织、分包并经千兆 UDP 回传。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>Kintex-7</li><li>JESD204B</li><li>GMII/RGMII</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+        </div>
+      </section>
+    <section class="contact-panel" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">项目交流</h2>
+        <p>如果你想了解某个工程的实现细节，或想讨论一个具体需求，欢迎在 GitHub 讨论区留言。<span class="contact-note">使用 GitHub 账号即可发起讨论。 </span></p>
+      </div>
+      <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+    </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>FPGA 工程笔记</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
