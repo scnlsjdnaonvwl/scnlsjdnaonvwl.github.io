@@ -63,14 +63,12 @@
         <p>软件触发由主机寄存器发起。硬件触发可来自外部输入、通道阈值边沿或 PXI 板间触发。触发时记录写指针，继续保留指定数量的触发后样点。主机根据指针和剩余采样量，从环形地址还原触发前后的波形。</p>
         <p>四路以 250 MSPS 直通并按 16 位存储时，计算得到样点载荷为 2.0 GB/s。DDR 写入负责承接采样流，实际 PCIe 波形回读吞吐量还取决于仲裁、传输和主机读取方式。</p>
       </div>
-      <figure class="figure figure-native" aria-labelledby="scope-flow-caption">
-        <ol class="capture-steps">
-          <li><strong>源同步训练</strong><span>配置时钟与 ADC，扫描采样延时，选择稳定接收区间。</span></li>
-          <li><strong>建立缓存</strong><span>转换样点格式，按配置抽取，四路分别循环写 DDR3。</span></li>
-          <li><strong>锁存触发位置</strong><span>触发到达时保存写指针，继续保留指定数量的后触发样点。</span></li>
-          <li><strong>重建波形</strong><span>上位机使用触发位置和采集长度，通过 PCIe 回读并恢复时间顺序。</span></li>
-        </ol>
-        <figcaption id="scope-flow-caption">从源同步接口训练到触发前后波形的读回。</figcaption>
+      <figure class="figure figure-image">
+        <a href="../assets/oscilloscope-flow-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="示波器上电、接口训练、触发定位、DDR3 写入和 PCIe 回读的详细流程图，查看大图，新窗口">
+          <img src="../assets/oscilloscope-flow-public.png" width="2200" height="1880" alt="示波器上电、接口训练、触发定位、DDR3 写入和 PCIe 回读的详细流程图" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>示波器上电、接口训练、触发定位、DDR3 写入和 PCIe 回读的详细流程图</figcaption>
       </figure>
     </section>
     <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">

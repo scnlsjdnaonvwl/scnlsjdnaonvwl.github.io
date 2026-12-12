@@ -42,17 +42,12 @@
         <p>LMK04828 提供采样时钟、GT 参考时钟和 SYSREF。FPGA 通过 SPI 配置时钟芯片和两片 ADC。每片 ADC 提供一路有效数据流，通过四个 GTX 通道完成接收。</p>
         <p>链路对齐后按 JESD 字节次序重组样点。采集数据按 16 位样本组织，每个有效字时钟周期交付一路 128 位数据。</p>
       </div>
-      <figure class="figure figure-native" aria-labelledby="gigabit-overview-caption">
-        <div class="native-lanes one-lane">
-          <div class="native-lane">
-            <div class="native-node"><span>采样</span><strong>2 × AD9680</strong><small>各一路采样流</small></div>
-            <div class="native-node"><span>接收</span><strong>JESD204B</strong><small>两路 GTX 接收</small></div>
-            <div class="native-node"><span>缓存</span><strong>DDR3</strong><small>两路 AXI4 写入</small></div>
-            <div class="native-node"><span>回读</span><strong>1GbE UDP</strong><small>样本交织与分包</small></div>
-          </div>
-        </div>
-        <div class="native-tail"><strong>采集控制</strong><span>软件命令或外部触发</span><span aria-hidden="true">→</span><span>采集窗口</span></div>
-        <figcaption id="gigabit-overview-caption">两路采样在板上独立存储，再汇入同一千兆网口。</figcaption>
+      <figure class="figure figure-image">
+        <a href="../assets/gigabit-acquisition-architecture-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="双路 AD9680、JESD204B、DDR3 缓存与千兆网口的详细结构图，查看大图，新窗口">
+          <img src="../assets/gigabit-acquisition-architecture-public.png" width="2400" height="1450" alt="双路 AD9680、JESD204B、DDR3 缓存与千兆网口的详细结构图" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>双路 AD9680、JESD204B、DDR3 缓存与千兆网口的详细结构图</figcaption>
       </figure>
     </section>
     <section id="capture" class="detail-section" aria-labelledby="heading-capture">
@@ -61,14 +56,12 @@
         <p>主机可以用 UDP 命令立即采集，也可布防等待前端或背板触发。通过触发门控后，两路 128 位数据分别进入异步 FIFO，到 DDR 用户时钟域扩展为 256 位。</p>
         <p>两路 AXI4 Master 共用 DDR3 控制器，写入各自的地址区域。每次突发写入 512 字节。达到配置采集量后，状态机结束写入，再进入回读阶段。</p>
       </div>
-      <figure class="figure figure-native" aria-labelledby="gigabit-flow-caption">
-        <ol class="capture-steps">
-          <li><strong>配置采样链</strong><span>建立时钟、ADC 和两路 JESD204B 接收。</span></li>
-          <li><strong>等待触发</strong><span>通过软件立即发起，或等待板上外部触发。</span></li>
-          <li><strong>突发写入</strong><span>两个通道分别跨入存储域，经 AXI4 向 DDR3 写入。</span></li>
-          <li><strong>交织与回传</strong><span>采后回读两路样本，交织后按 UDP 包发送。</span></li>
-        </ol>
-        <figcaption id="gigabit-flow-caption">采样和网络回读以 DDR3 缓存为交接点。</figcaption>
+      <figure class="figure figure-image">
+        <a href="../assets/gigabit-acquisition-flow-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="千兆采集卡从上电、命令触发到采后 UDP 回读的详细流程图，查看大图，新窗口">
+          <img src="../assets/gigabit-acquisition-flow-public.png" width="2400" height="1700" alt="千兆采集卡从上电、命令触发到采后 UDP 回读的详细流程图" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>千兆采集卡从上电、命令触发到采后 UDP 回读的详细流程图</figcaption>
       </figure>
     </section>
     <section id="udp" class="detail-section" aria-labelledby="heading-udp">

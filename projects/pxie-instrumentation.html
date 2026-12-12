@@ -42,17 +42,12 @@
         <p>板卡使用 XDMA 接入 PXIe 主机。主机的 AXI-Lite 事务经过 AXI BRAM Controller，转换为板上统一的 32 位寄存器访问。每个工程在业务侧完成请求译码、控制值保持、状态回读或 FIFO 收发。</p>
         <p>主机访问沿用同一套结构，各板卡的具体业务功能见下表。</p>
       </div>
-      <figure class="figure figure-native" aria-labelledby="pxie-overview-caption">
-        <div class="native-lanes one-lane">
-          <div class="native-lane">
-            <div class="native-node"><span>主机</span><strong>PXIe</strong><small>控制及状态轮询</small></div>
-            <div class="native-node"><span>总线</span><strong>PCIe Gen2 ×4</strong><small>XDMA</small></div>
-            <div class="native-node"><span>读写通路</span><strong>AXI-Lite</strong><small>32 位寄存器</small></div>
-            <div class="native-node"><span>板卡</span><strong>功能逻辑</strong><small>采集、输出与通信</small></div>
-          </div>
-        </div>
-        <div class="native-tail"><strong>功能板卡</strong><span>模拟量输入输出</span><span>数字量输入输出</span><span>PWM 与 RS485</span></div>
-        <figcaption id="pxie-overview-caption">主机访问走一套公共链路，采集、输出和通信由各板卡实现。</figcaption>
+      <figure class="figure figure-image">
+        <a href="../assets/pxie-instrumentation-architecture-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="公共 PCIe 架构与五个代表性 PXIe 测控板卡的详细结构图，查看大图，新窗口">
+          <img src="../assets/pxie-instrumentation-architecture-public.png" width="2880" height="2208" alt="公共 PCIe 架构与五个代表性 PXIe 测控板卡的详细结构图" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>公共 PCIe 架构与五个代表性 PXIe 测控板卡的详细结构图</figcaption>
       </figure>
     </section>
     <section id="boards" class="detail-section" aria-labelledby="heading-boards">
@@ -76,14 +71,12 @@
         <p>模拟量采集通过异步 FIFO 隔离随路采样时钟和系统时钟。输出板按通道更新 DAC。数字输出板独立处理每路故障反馈，故障锁存后关断该路，反馈恢复且收到清除请求时才解除锁存。</p>
         <p>PWM 的频率更新会重新建立公共相位基准。RS485 收发通过异步 FIFO 与 PCIe 访问域解耦，发送状态机负责半双工方向切换。</p>
       </div>
-      <figure class="figure figure-native" aria-labelledby="pxie-flow-caption">
-        <ol class="capture-steps">
-          <li><strong>初始化接口</strong><span>上位机识别板卡，通过 PCIe 建立控制通路。</span></li>
-          <li><strong>分发读写请求</strong><span>寄存器逻辑将主机访问送入对应的业务模块。</span></li>
-          <li><strong>执行板级功能</strong><span>模拟量采集或更新，数字量输出保护，或进行串口收发。</span></li>
-          <li><strong>上报状态</strong><span>读回样点、输出状态、故障位或者 FIFO 状态。</span></li>
-        </ol>
-        <figcaption id="pxie-flow-caption">公共事务依次进入读写通路，板卡后台逻辑处理实际输入输出。</figcaption>
+      <figure class="figure figure-image">
+        <a href="../assets/pxie-instrumentation-flow-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="PXIe 主机事务、模拟和数字量处理及串口通信的详细流程图，查看大图，新窗口">
+          <img src="../assets/pxie-instrumentation-flow-public.png" width="3360" height="2568" alt="PXIe 主机事务、模拟和数字量处理及串口通信的详细流程图" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>PXIe 主机事务、模拟和数字量处理及串口通信的详细流程图</figcaption>
       </figure>
     </section>
     <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">

@@ -42,13 +42,12 @@
         <p>底板上的 LMK04828 为两片 ADC 与 FPGA 提供采样和同步所需时钟。每片 AD9625 通过六条 6.25 Gb/s 的 JESD204B Lane 接入 Virtex-7 GTH。链路对齐和解包后，每路在 156.25 MHz 字时钟下交付 16 个 12 位样点。</p>
         <p>两个采集通路共享启动事件。各自的异步 FIFO 将样点送入对应的 DDR3 控制器，打包逻辑生成 256 位 AXI4 数据，尾拍用字节掩码限制实际写入范围。</p>
       </div>
-      <figure class="figure figure-native" aria-labelledby="nova-architecture-caption">
-        <div class="native-lanes">
-          <div class="native-lane"><div class="native-node"><span>通道 A</span><strong>AD9625</strong><small>2.5 GS/s · 12 位</small></div><div class="native-node"><span>链路接收</span><strong>JESD204B</strong><small>GTH · 6 条 Lane</small></div><div class="native-node"><span>跨域与打包</span><strong>采集窗口</strong><small>异步 FIFO · AXI4</small></div><div class="native-node"><span>独立存储</span><strong>DDR3 A</strong><small>1333 MT/s</small></div></div>
-          <div class="native-lane native-lane-b"><div class="native-node"><span>通道 B</span><strong>AD9625</strong><small>2.5 GS/s · 12 位</small></div><div class="native-node"><span>链路接收</span><strong>JESD204B</strong><small>GTH · 6 条 Lane</small></div><div class="native-node"><span>跨域与打包</span><strong>采集窗口</strong><small>异步 FIFO · AXI4</small></div><div class="native-node"><span>独立存储</span><strong>DDR3 B</strong><small>1333 MT/s</small></div></div>
-        </div>
-        <div class="native-tail"><strong>采后从双 DDR3 回读</strong><span aria-hidden="true">→</span><span>V7AQ + CRC32C</span><span aria-hidden="true">→</span><span>SFP+ 万兆光口</span></div>
-        <figcaption id="nova-architecture-caption">公开版结构图。双路独立存储，共用上位机回读接口。</figcaption>
+      <figure class="figure figure-image">
+        <a href="../assets/optical-acquisition-architecture-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="双通道高速采集卡从板级初始化、双 DDR3 缓存到万兆光口的详细结构图，查看大图，新窗口">
+          <img src="../assets/optical-acquisition-architecture-public.png" width="3840" height="3010" alt="双通道高速采集卡从板级初始化、双 DDR3 缓存到万兆光口的详细结构图" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>双通道高速采集卡从板级初始化、双 DDR3 缓存到万兆光口的详细结构图</figcaption>
       </figure>
     </section>
     <section id="window" class="detail-section" aria-labelledby="heading-window">
@@ -64,14 +63,12 @@
         <p>控制和数据复用 SFP+ 的 10GBASE-R 链路，应用层使用 V7AQ UDP 协议。主机按通道和块号请求数据。应用包有 32 字节头，常规数据载荷是 1,024 字节，最后一块按剩余字节数截取。</p>
         <p>采集编号、块偏移和 CRC32C 用来检查回包与重组。主机发现缺块时，从同一份已存窗口补读。新窗口和旧回包由采集编号区分。</p>
       </div>
-      <figure class="figure figure-native" aria-labelledby="nova-flow-caption">
-        <ol class="capture-steps">
-          <li><strong>检查状态</strong><span>主机发出 STATUS，确认时钟、采样链路和 DDR 就绪。</span></li>
-          <li><strong>共同启动</strong><span>START 携带采集编号和时长。双路就绪后进入同一个采集窗口。</span></li>
-          <li><strong>并行写入</strong><span>按有效样点截取窗口。双 DDR 写完后核对样点数、字节数与错误状态。</span></li>
-          <li><strong>回读与补读</strong><span>FETCH 按通道读取，主机校验数据块并从同一窗口补读缺块。</span></li>
-        </ol>
-        <figcaption id="nova-flow-caption">公开版流程图。采集完成与主机收齐数据是两个独立状态。</figcaption>
+      <figure class="figure figure-image">
+        <a href="../assets/optical-acquisition-flow-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="万兆光口采集任务的双路启动、存储、分块读取和校验流程图，查看大图，新窗口">
+          <img src="../assets/optical-acquisition-flow-public.png" width="3840" height="3690" alt="万兆光口采集任务的双路启动、存储、分块读取和校验流程图" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>万兆光口采集任务的双路启动、存储、分块读取和校验流程图</figcaption>
       </figure>
     </section>
     <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
