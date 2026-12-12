@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我设计了带两路模拟输入和 USB-C 接口的采集板，并为它编写了配套 FPGA 逻辑和 Windows 上位机。采集板通过 FMC 接到 Kintex-7 核心板，把两路采样、DDR 缓存、USB 回读和图形显示连成完整链路。">
+  <meta name="theme-color" content="#112638">
+  <title>USB 双通道采集卡（改版） · 工程笔记</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>工程笔记</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">FPGA 作品集</a>
+        <a href="../index.html#pcb-projects">PCB 作品集</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#pcb-projects"><span aria-hidden="true">←</span> PCB 数据采集卡作品集</a>
+        <h1>USB 双通道采集卡（改版）</h1>
+        <p class="detail-intro">我设计了带两路模拟输入和 USB-C 接口的采集板，并为它编写了配套 FPGA 逻辑和 Windows 上位机。采集板通过 FMC 接到 Kintex-7 核心板，把两路采样、DDR 缓存、USB 回读和图形显示连成完整链路。</p>
+        <dl class="fact-grid">
+          <div><dt>模拟输入</dt><dd>两路 SMA</dd></div>
+          <div><dt>原理图 ADC</dt><dd>AD9269BCPZ-20</dd></div>
+          <div><dt>核心板</dt><dd>Kintex-7 / DDR3</dd></div>
+          <div><dt>主机接口</dt><dd>FT601 / USB-C</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article board-article">
+      <nav class="article-nav" aria-label="本页章节">
+        <a href="#system">系统框图</a>
+        <a href="#pcb">PCB 布局与 3D</a>
+        <a href="#schematic">原理图</a>
+        <a href="#software">上位机</a>
+      </nav>
+      <section class="detail-section" id="system" aria-labelledby="system-heading">
+        <div class="prose">
+          <h2 id="system-heading">从采集命令到波形</h2>
+          <ol class="board-flow">
+            <li><strong>配置。</strong>Windows 上位机通过 FTDI D3XX 打开 FT601，按选择的采集时长向 FPGA 发送命令。</li>
+            <li><strong>采集。</strong>FPGA 在同一窗口收集 A、B 两路样点，跨时钟域后写入 DDR。</li>
+            <li><strong>回读。</strong>采集结束后，FPGA 分段读出记录，经 FT601 的 32 位 FIFO 送回 USB 主机。</li>
+            <li><strong>显示和留存。</strong>上位机按通道绘图，可缩放和平移预览，并保存原始二进制数据。</li>
+          </ol>
+        </div>
+      <figure class="figure">
+        <a class="figure-link" href="../assets/boards/usb/functional.png" target="_blank" rel="noopener" aria-label="两路 SMA 输入经双通道 ADC 和 FMC 进入 Kintex-7 与 DDR，完成采集后经 FT601 送到主机，命令同路返回 FPGA，查看原图，新窗口">
+          <img src="../assets/boards/usb/functional.png" width="1860" height="790" alt="两路 SMA 输入经双通道 ADC 和 FMC 进入 Kintex-7 与 DDR，完成采集后经 FT601 送到主机，命令同路返回 FPGA" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>实线为样本的传输方向，虚线为主机向 FPGA 下发的控制命令。</figcaption>
+      </figure>
+      </section>
+      <section class="detail-section" id="pcb" aria-labelledby="pcb-heading">
+        <div class="prose">
+          <h2 id="pcb-heading">PCB 布局与 3D 预览</h2>
+          <p>RF1 和 RF2 各自经过交流耦合、终端电阻和偏置网络后进入双通道 ADC。自绘采集板包含模拟前端、ADC 及其时钟和电源、FT601 USB 桥及 FMC 接口。FPGA 和 DDR3 位于外接核心板。</p>
+          <p>原理图 U4 标注 AD9269BCPZ-20。配套联调工程按 AD9251 的 14 位输出配置，约束文件将其 14 根数据线映射到原 AD9269 封装的第 2 至第 15 位。示例联调配置为 10 MSPS，板卡图纸与配套固件分别对应各自的器件和配置。</p>
+        </div>
+        <div class="board-figures">
+      <figure class="figure">
+        <a class="figure-link" href="../assets/boards/usb/pcb-2d.png" target="_blank" rel="noopener" aria-label="双通道板的原生 2D 画布，展示器件位置和布线，查看原图，新窗口">
+          <img src="../assets/boards/usb/pcb-2d.png" width="1109" height="915" alt="双通道板的原生 2D 画布，展示器件位置和布线" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>嘉立创 EDA 原生 2D 画布。</figcaption>
+      </figure>
+      <figure class="figure">
+        <a class="figure-link native-preview" href="../assets/boards/usb/pcb-3d.png" target="_blank" rel="noopener" aria-label="双通道板的原生 3D 预览，展示两路 SMA 接头、板载芯片和 FMC 插座，查看原图，新窗口">
+          <img src="../assets/boards/usb/pcb-3d.png" width="2160" height="1940" alt="双通道板的原生 3D 预览，展示两路 SMA 接头、板载芯片和 FMC 插座" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>嘉立创 EDA 原生 3D 模型预览。</figcaption>
+      </figure>
+        </div>
+      </section>
+      <section class="detail-section" id="schematic" aria-labelledby="schematic-heading">
+        <div class="prose">
+          <h2 id="schematic-heading">原理图</h2>
+          <p>共五页，包含电源、ADC、USB-C 接口及两页 FMC 连接。</p>
+          <a class="button button-dark board-download" href="../assets/boards/usb/schematic.pdf" target="_blank" rel="noopener">打开完整原理图 PDF <span aria-hidden="true">↗</span></a>
+        </div>
+      <figure class="figure">
+        <a class="figure-link" href="../assets/boards/usb/schematic-adc.png" target="_blank" rel="noopener" aria-label="嘉立创 EDA 导出的 USB 双通道板 ADC 原理图，包含 RF1、RF2 和 U4，查看原图，新窗口">
+          <img src="../assets/boards/usb/schematic-adc.png" width="1741" height="1234" alt="嘉立创 EDA 导出的 USB 双通道板 ADC 原理图，包含 RF1、RF2 和 U4" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>完整图纸中的 ADC 页。</figcaption>
+      </figure>
+      </section>
+      <section class="detail-section" id="software" aria-labelledby="software-heading">
+        <div class="prose">
+          <h2 id="software-heading">上位机软件</h2>
+          <p>完整的 FT601 DDR 采集工具窗口。可以查看设备与采集选项、采集状态栏、A 与 B 两路波形、时间轴，以及底部缩放、平移和保存工具。</p>
+        </div>
+      <figure class="figure host-figure">
+        <a class="figure-link" href="../assets/boards/usb/host-ui.png" target="_blank" rel="noopener" aria-label="完整的 FT601 DDR 采集上位机窗口，显示设备与采集选项、A 与 B 波形、时间轴及底部工具栏，查看原图，新窗口">
+          <img src="../assets/boards/usb/host-ui.png" width="1404" height="987" alt="完整的 FT601 DDR 采集上位机窗口，显示设备与采集选项、A 与 B 波形、时间轴及底部工具栏" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>实际软件的完整窗口截图，波形为用于演示界面的合成数据。</figcaption>
+      </figure>
+      </section>
+      <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">交流这个项目</h2>
+          <p>欢迎在 GitHub 讨论区交流板卡设计、接口或具体的采集需求。</p>
+        </div>
+        <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>工程笔记</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

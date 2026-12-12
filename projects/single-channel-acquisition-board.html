@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我设计了以 ADS807 为前端的单通道采集板，配合 Kintex-7 核心板和 Windows 上位机，从一路模拟输入完成触发采集、板端存储、以太网回读与波形回放。">
+  <meta name="theme-color" content="#112638">
+  <title>单通道千兆采集卡 · 工程笔记</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>工程笔记</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">FPGA 作品集</a>
+        <a href="../index.html#pcb-projects">PCB 作品集</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#pcb-projects"><span aria-hidden="true">←</span> PCB 数据采集卡作品集</a>
+        <h1>单通道千兆采集卡</h1>
+        <p class="detail-intro">我设计了以 ADS807 为前端的单通道采集板，配合 Kintex-7 核心板和 Windows 上位机，从一路模拟输入完成触发采集、板端存储、以太网回读与波形回放。</p>
+        <dl class="fact-grid">
+          <div><dt>采样器件</dt><dd>ADS807E · 12 位</dd></div>
+          <div><dt>配套采样配置</dt><dd>50 MSPS</dd></div>
+          <div><dt>核心板</dt><dd>Kintex-7 / DDR3</dd></div>
+          <div><dt>主机接口</dt><dd>1GbE / UDP</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article board-article">
+      <nav class="article-nav" aria-label="本页章节">
+        <a href="#system">系统框图</a>
+        <a href="#pcb">PCB 布局与 3D</a>
+        <a href="#schematic">原理图</a>
+        <a href="#software">上位机</a>
+      </nav>
+      <section class="detail-section" id="system" aria-labelledby="system-heading">
+        <div class="prose">
+          <h2 id="system-heading">从采集命令到波形</h2>
+          <ol class="board-flow">
+            <li><strong>配置与触发。</strong>主机使用 UDP 查询板端状态、设置采集时长，再发出软件触发。</li>
+            <li><strong>采样与存储。</strong>FPGA 将触发后的有限窗口样本写入 DDR3，达到设定长度后结束采集。</li>
+            <li><strong>网络回读。</strong>主机请求下载后，FPGA 从 DDR3 读出记录并分包，通过千兆 UDP 回传。</li>
+            <li><strong>回放与导出。</strong>软件将原始 ADC 码保存为 DAT，可按时间窗口查看波形和幅值，并导出 CSV。</li>
+          </ol>
+        </div>
+      <figure class="figure">
+        <a class="figure-link" href="../assets/boards/single/functional.png" target="_blank" rel="noopener" aria-label="SMA 输入经 ADS807 和 FMC 进入 FPGA 与 DDR，采后通过 KSZ9031 网口向主机回读，主机下发配置、触发和读回命令，查看原图，新窗口">
+          <img src="../assets/boards/single/functional.png" width="1860" height="790" alt="SMA 输入经 ADS807 和 FMC 进入 FPGA 与 DDR，采后通过 KSZ9031 网口向主机回读，主机下发配置、触发和读回命令" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>实线为样本的传输方向，虚线为主机向 FPGA 下发的控制命令。</figcaption>
+      </figure>
+      </section>
+      <section class="detail-section" id="pcb" aria-labelledby="pcb-heading">
+        <div class="prose">
+          <h2 id="pcb-heading">PCB 布局与 3D 预览</h2>
+          <p>SMA 输入经 ADT4-1WT+ 变压器交流耦合，将单端输入转换为送到 ADS807E 的差分信号。ADC 输出的 12 位并行数据通过 FMC 送往 FPGA。配套 FPGA 工程的采样时钟配置为 50 MHz。</p>
+          <p>板上 KSZ9031 千兆物理层芯片通过 RGMII 与 FPGA 相连，以 RJ45 接口接入主机网络。外接 Kintex-7 核心板上的 DDR3 用于保存触发窗口，让采集时序与以太网回读分开。</p>
+        </div>
+        <div class="board-figures">
+      <figure class="figure">
+        <a class="figure-link" href="../assets/boards/single/pcb-2d.png" target="_blank" rel="noopener" aria-label="单通道板的原生 2D 画布，展示 ADC、网口和板间连接布线，查看原图，新窗口">
+          <img src="../assets/boards/single/pcb-2d.png" width="1109" height="915" alt="单通道板的原生 2D 画布，展示 ADC、网口和板间连接布线" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>嘉立创 EDA 原生 2D 画布。</figcaption>
+      </figure>
+      <figure class="figure">
+        <a class="figure-link native-preview" href="../assets/boards/single/pcb-3d.png" target="_blank" rel="noopener" aria-label="单通道板的原生 3D 预览，展示 SMA 接头、千兆网口和 FMC 插座，查看原图，新窗口">
+          <img src="../assets/boards/single/pcb-3d.png" width="2160" height="1940" alt="单通道板的原生 3D 预览，展示 SMA 接头、千兆网口和 FMC 插座" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>嘉立创 EDA 原生 3D 模型预览。</figcaption>
+      </figure>
+        </div>
+      </section>
+      <section class="detail-section" id="schematic" aria-labelledby="schematic-heading">
+        <div class="prose">
+          <h2 id="schematic-heading">原理图</h2>
+          <p>共五页，包含电源、ADC、千兆以太网及两页 FMC 连接。</p>
+          <a class="button button-dark board-download" href="../assets/boards/single/schematic.pdf" target="_blank" rel="noopener">打开完整原理图 PDF <span aria-hidden="true">↗</span></a>
+        </div>
+      <figure class="figure">
+        <a class="figure-link" href="../assets/boards/single/schematic-adc.png" target="_blank" rel="noopener" aria-label="嘉立创 EDA 导出的单通道板 ADC 原理图，包含输入变压器和 ADS807E，查看原图，新窗口">
+          <img src="../assets/boards/single/schematic-adc.png" width="1741" height="1234" alt="嘉立创 EDA 导出的单通道板 ADC 原理图，包含输入变压器和 ADS807E" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>完整图纸中的 ADC 页。</figcaption>
+      </figure>
+      </section>
+      <section class="detail-section" id="software" aria-labelledby="software-heading">
+        <div class="prose">
+          <h2 id="software-heading">上位机软件</h2>
+          <p>完整的千兆 ADC 采集与回放窗口。包含网络连接、时长与触发、接收和文件操作、时间窗设置，以及波形时间轴和幅值分析区。</p>
+        </div>
+      <figure class="figure host-figure">
+        <a class="figure-link" href="../assets/boards/single/host-ui.png" target="_blank" rel="noopener" aria-label="完整的千兆 ADC 采集与回放工具窗口，包含网络控制、采集参数、接收状态、文件与波形区，查看原图，新窗口">
+          <img src="../assets/boards/single/host-ui.png" width="1384" height="987" alt="完整的千兆 ADC 采集与回放工具窗口，包含网络控制、采集参数、接收状态、文件与波形区" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>实际软件的完整窗口截图，波形为用于演示界面的合成数据。</figcaption>
+      </figure>
+      </section>
+      <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">交流这个项目</h2>
+          <p>欢迎在 GitHub 讨论区交流板卡设计、接口或具体的采集需求。</p>
+        </div>
+        <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>工程笔记</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

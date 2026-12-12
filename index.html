@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="五个 FPGA 项目的公开介绍，涵盖高速采集、示波触发、相位解算、PXIe 测控及网络回读。">
+  <meta name="description" content="我的 FPGA 工程与自绘 PCB 数据采集卡作品集，包含系统框图、板卡图纸和上位机界面。">
   <meta name="theme-color" content="#112638">
-  <title>FPGA 工程笔记 · 项目作品集</title>
+  <title>工程笔记 · FPGA 与 PCB 作品集</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>FPGA 工程笔记</span></a>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>工程笔记</span></a>
       <nav class="site-nav" aria-label="网站导航">
-        <a href="#projects">项目</a>
+        <a href="#projects">FPGA 作品集</a>
+        <a href="#pcb-projects">PCB 作品集</a>
         <a href="#contact">联系</a>
       </nav>
     </div>
@@ -23,11 +24,11 @@
     <section class="hero" aria-labelledby="home-title">
       <div class="wrap hero-inner">
         <div class="hero-text">
-          <h1 id="home-title">FPGA 工程<br>作品集</h1>
-          <p>介绍我做过的五个 FPGA 产品工程，涵盖信号采集、实时处理、精密测控与主机回读。</p>
+          <h1 id="home-title">工程笔记</h1>
+          <p>记录我做过的 FPGA 工程和亲手设计的两块 PCB 数据采集卡。每个项目都有独立页面，可查看系统实现、设计图纸或上位机界面。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">浏览项目 <span aria-hidden="true">↓</span></a>
-            <a class="hero-contact" href="#contact">联系交流 <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="#projects">FPGA 作品集 <span aria-hidden="true">↓</span></a>
+            <a class="hero-contact" href="#pcb-projects">PCB 作品集 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <a class="hero-preview" href="projects/oscilloscope.html" aria-label="查看四通道 250 MSPS 示波器采集卡详情">
@@ -38,7 +39,7 @@
     </section>
     <div class="wrap main-wrap">
       <section id="projects" aria-labelledby="projects-title">
-        <div class="section-head"><h2 id="projects-title">项目</h2><p>从原始信号到主机数据的系统结构与实现细节。</p></div>
+        <div class="section-head"><h2 id="projects-title">FPGA 作品集</h2><p>从原始信号到主机数据的系统结构与实现细节。</p></div>
         <div class="project-grid">
         <a class="project-card feature-card" href="projects/optical-acquisition.html" aria-labelledby="card-optical-acquisition">
           <div class="project-cover"><img src="assets/optical-acquisition-architecture-public.png" width="3840" height="3010" alt="" loading="lazy" decoding="async"></div>
@@ -92,6 +93,29 @@
         </a>
         </div>
       </section>
+    <section class="portfolio-section" id="pcb-projects" aria-labelledby="pcb-projects-title">
+      <div class="section-head"><h2 id="pcb-projects-title">PCB 数据采集卡作品集</h2><p>从原理图、PCB 布局到 FPGA 采集和上位机回放。</p></div>
+      <div class="project-grid board-grid">
+        <a class="project-card board-card" href="projects/usb-acquisition-board.html" aria-labelledby="card-usb-board">
+          <div class="project-cover native-preview"><img src="assets/boards/usb/pcb-3d.png" width="2160" height="1940" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-copy">
+            <h3 id="card-usb-board">USB 双通道采集卡（改版）</h3>
+            <p class="project-summary">两路模拟输入接入板载 ADC，外接 FPGA 核心板先把样本写入 DDR，再经 FT601 向主机回读。上位机显示 A、B 两路波形。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>双通道 ADC</li><li>FMC</li><li>FT601 / USB-C</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+        <a class="project-card board-card" href="projects/single-channel-acquisition-board.html" aria-labelledby="card-single-board">
+          <div class="project-cover native-preview"><img src="assets/boards/single/pcb-3d.png" width="2160" height="1940" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-copy">
+            <h3 id="card-single-board">单通道千兆采集卡</h3>
+            <p class="project-summary">ADS807 把一路模拟信号转为 12 位样本。上位机通过 UDP 设置和触发采集，采集完成后可下载、回放波形。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>ADS807</li><li>DDR3</li><li>1GbE / UDP</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
     <section class="contact-panel" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">项目交流</h2>
@@ -103,7 +127,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>FPGA 工程笔记</span>
+      <span>工程笔记</span>
       <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
