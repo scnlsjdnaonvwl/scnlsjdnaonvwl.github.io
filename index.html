@@ -6,8 +6,9 @@
   <meta name="description" content="我的 FPGA 工程与自绘 PCB 数据采集卡作品集，包含系统框图、板卡图纸和上位机界面。">
   <meta name="theme-color" content="#112638">
   <title>工程笔记 · FPGA 与 PCB 作品集</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script src="motion.js" defer></script>
+  <script src="project-carousel.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -32,17 +33,27 @@
             <a class="hero-contact" href="#pcb-projects">PCB 作品集 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <a class="hero-preview" href="projects/oscilloscope.html" aria-label="查看四通道 250 MSPS 示波器采集卡详情">
-          <img src="assets/oscilloscope-architecture.png" width="2200" height="1400" alt="" decoding="async">
-          <span class="preview-caption"><span>四通道 250 MSPS 示波器采集卡</span><span aria-hidden="true">→</span></span>
-        </a>
+        <div class="hero-preview" role="region" aria-label="项目图片" aria-roledescription="轮播">
+          <div class="preview-track" id="project-preview-track">
+            <figure class="preview-slide">
+              <img src="assets/optical-acquisition-flow-public.png" width="3840" height="3690" alt="双通道 2.5 GS/s 万兆光口采集卡流程框图" decoding="async">
+              <figcaption class="preview-caption">双通道 2.5 GS/s 万兆光口采集卡</figcaption>
+            </figure>
+          </div>
+          <div class="preview-controls" role="group" aria-label="图片轮播控制" hidden>
+            <button type="button" class="preview-step" data-step="-1" aria-controls="project-preview-track">上一张</button>
+            <span class="preview-position" aria-live="off"></span>
+            <button type="button" class="preview-step" data-step="1" aria-controls="project-preview-track">下一张</button>
+            <button type="button" class="preview-toggle">暂停轮播</button>
+          </div>
+        </div>
       </div>
     </section>
     <div class="wrap main-wrap">
       <section id="projects" aria-labelledby="projects-title">
         <div class="section-head"><h2 id="projects-title">FPGA 作品集</h2><p>从原始信号到主机数据的系统结构与实现细节。</p></div>
         <div class="project-grid">
-        <a class="project-card feature-card" href="projects/optical-acquisition.html" aria-labelledby="card-optical-acquisition">
+        <a class="project-card feature-card" href="projects/optical-acquisition.html" data-preview-image="assets/optical-acquisition-flow-public.png" aria-labelledby="card-optical-acquisition">
           <div class="project-cover"><img src="assets/optical-acquisition-architecture-public.png" width="3840" height="3010" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">高速采集与光纤回读</p>
@@ -52,7 +63,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card" href="projects/oscilloscope.html" aria-labelledby="card-oscilloscope">
+        <a class="project-card" href="projects/oscilloscope.html" data-preview-image="assets/oscilloscope-flow-public.png" aria-labelledby="card-oscilloscope">
           <div class="project-cover"><img src="assets/oscilloscope-architecture.png" width="2200" height="1400" alt="" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">示波与触发</p>
@@ -62,7 +73,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card" href="projects/phase-measurement.html" aria-labelledby="card-phase-measurement">
+        <a class="project-card" href="projects/phase-measurement.html" data-preview-image="assets/phase-measurement-flow-public.png" aria-labelledby="card-phase-measurement">
           <div class="project-cover"><img src="assets/phase-measurement-architecture.png" width="2600" height="1259" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">实时信号处理</p>
@@ -72,7 +83,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card" href="projects/pxie-instrumentation.html" aria-labelledby="card-pxie-instrumentation">
+        <a class="project-card" href="projects/pxie-instrumentation.html" data-preview-image="assets/pxie-instrumentation-flow-public.png" aria-labelledby="card-pxie-instrumentation">
           <div class="project-cover"><img src="assets/pxie-instrumentation-architecture-public.png" width="2880" height="2208" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">模块化测控</p>
@@ -82,7 +93,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card" href="projects/gigabit-acquisition.html" aria-labelledby="card-gigabit-acquisition">
+        <a class="project-card" href="projects/gigabit-acquisition.html" data-preview-image="assets/gigabit-acquisition-flow-public.png" aria-labelledby="card-gigabit-acquisition">
           <div class="project-cover"><img src="assets/gigabit-acquisition-architecture-public.png" width="2400" height="1450" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">高速采集与网络回读</p>
