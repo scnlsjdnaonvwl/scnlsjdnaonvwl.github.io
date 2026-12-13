@@ -389,6 +389,88 @@ img { display: block; width: 100%; height: auto; }
 .esp32-photo-quarter img { width: 132.719%; rotate: -90deg; }
 .esp32-photo-half img { rotate: 180deg; }
 
+.esp32-product-gallery .esp32-photo {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 48% 28%, #f2f6f7, #c7d5de 85%);
+}
+.esp32-product-gallery .esp32-photo::before {
+  content: "";
+  position: absolute;
+  inset: 78% 12% 3%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #52677765, transparent 68%);
+  filter: blur(9px);
+}
+.esp32-photo-cutout {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(var(--photo-outline));
+  transform: scale(0.92);
+}
+.esp32-photo-cutout img {
+  filter: saturate(0.91) contrast(0.93) brightness(1.05);
+}
+.esp32-photo-cutout::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 47% at var(--photo-highlight, 56% 12%), #1e262f2b, transparent 91%),
+    linear-gradient(var(--photo-light, 155deg), transparent 57%, #eff8ff13);
+}
+.esp32-photo-case {
+  --photo-highlight: 63% 14%;
+  --photo-outline:
+    40.6% 5.4%, 78.8% 5.2%, 79.3% 9.6%, 85.7% 9.0%, 88.1% 10.4%,
+    88.1% 27.7%, 89.0% 34.5%, 90.3% 36.2%, 90.4% 92.2%, 89.0% 95.8%,
+    86.3% 96.0%, 14.2% 95.1%, 12.5% 93.5%, 11.9% 90.7%, 13.0% 29.1%,
+    14.9% 26.9%, 30.8% 26.7%, 30.9% 11.2%, 32.0% 9.3%, 39.3% 9.1%;
+}
+.esp32-photo-carrier {
+  --photo-outline:
+    12.1% 17.2%, 85.1% 17.2%, 87.2% 18.7%, 87.2% 30.0%, 87.0% 45.7%,
+    83.7% 46.6%, 83.7% 54.6%, 87.0% 56.3%, 87.1% 85.3%, 85.4% 87.0%,
+    11.5% 85.4%, 10.5% 83.6%, 10.5% 19.4%;
+}
+.esp32-photo-wifi {
+  --photo-light: 200deg;
+  --photo-outline:
+    12.6% 14.4%, 85.3% 14.5%, 87.3% 16.0%, 87.3% 43.6%, 84.7% 45.4%,
+    85.0% 53.0%, 87.6% 54.6%, 87.4% 84.0%, 85.4% 85.7%, 11.7% 84.9%,
+    10.2% 82.7%, 11.0% 16.7%;
+}
+.esp32-photo-connected {
+  --photo-light: 196deg;
+  --photo-outline:
+    14.1% 13.4%, 91.7% 12.9%, 93.3% 14.5%, 93.5% 44.3%, 90.5% 46%,
+    91.0% 52.2%, 93.6% 53.5%, 93.7% 85.0%, 91.2% 86.0%, 12.7% 85.0%,
+    11.4% 82.4%, 12.1% 15.8%;
+}
+.esp32-photo-menu {
+  --photo-outline:
+    12.2% 12.1%, 91.8% 9.4%, 94.6% 10.9%, 96.1% 13.8%, 96.1% 84.1%,
+    94.2% 88.7%, 12.0% 92.1%, 10.0% 89.3%, 9.4% 85.6%, 9.4% 17.3%;
+}
+.esp32-photo-assembly {
+  --photo-light: 105deg;
+  --photo-highlight: 28% 27%;
+  --photo-outline:
+    12.4% 21.1%, 89.0% 15.7%, 91.8% 16.9%, 93.1% 20.5%, 93.4% 88.4%,
+    91.1% 92.8%, 13.1% 94.2%, 12.1% 91.7%, 10.8% 25.2%;
+}
+
+.esp32-design-boards { max-width: 1080px; }
+.esp32-design-board { margin-top: 1.65rem; }
+.esp32-design-board + .esp32-design-board { margin-top: 2.3rem; }
+.esp32-design-board h3 { margin: 0 0 0.35rem; font-size: 1.28rem; }
+.esp32-design-board .board-download { margin-top: 0.65rem; }
+.esp32-design-boards .figure-link img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+.esp32-panel-enclosure { max-width: 1080px; }
+
 @media (max-width: 950px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feature-card .project-cover { min-height: 215px; }

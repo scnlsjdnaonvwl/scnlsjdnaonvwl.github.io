@@ -6,7 +6,7 @@
   <meta name="description" content="以自绘底板装配 ESP32-S3 核心板、麦克风、TFT 与扬声器，支持小智对话和本地语音唤醒。">
   <meta name="theme-color" content="#112638">
   <title>ESP32-S3 小智语音终端 · WEN的个人博客</title>
-  <link rel="stylesheet" href="../styles.css?v=5">
+  <link rel="stylesheet" href="../styles.css?v=6">
   <script src="../motion.js" defer></script>
 </head>
 <body>
@@ -41,6 +41,8 @@
       <nav class="article-nav" aria-label="本页章节">
         <a href="#architecture">语音与回复流程</a>
         <a href="#deployment">设备与服务</a>
+        <a href="#board-design">原理图与 PCB</a>
+        <a href="#enclosure-design">3D 打印外壳</a>
         <a href="#gallery">成品实拍</a>
       </nav>
       <section class="detail-section" id="architecture" aria-labelledby="architecture-title">
@@ -64,23 +66,87 @@
           <p>设备连上 Wi-Fi 后完成小智绑定。同网段浏览器也可查看状态、操作灯光与文字对话。后续固件加入设备端 MCP 灯效、USB 摄像头预览与抓拍。可选的邮件服务在局域网电脑上运行，负责草稿和发信，终端负责显示草稿或提供照片。</p>
         </div>
       </section>
+      <section class="detail-section esp32-design-boards" id="board-design" aria-labelledby="board-design-title">
+        <div class="prose"><h2 id="board-design-title">原理图与 PCB</h2></div>
+        <div class="esp32-design-board">
+          <div class="prose">
+            <h3>ESP32-S3 语音终端底板</h3>
+            <p>底板为核心板与音频、显示和按键外设提供接口。两页原理图分别展示供电、核心板接线及外设。</p>
+            <a class="button button-dark board-download" href="../assets/esp32/design/s3-base/schematic.pdf" target="_blank" rel="noopener">打开完整原理图 PDF <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="board-figures">
+            <figure class="figure">
+              <a class="figure-link native-preview" href="../assets/esp32/design/s3-base/pcb-2d.png" target="_blank" rel="noopener" aria-label="ESP32-S3 语音终端底板的 2D 布局及布线，查看原图，新窗口">
+                <img src="../assets/esp32/design/s3-base/pcb-2d.png" width="1109" height="915" alt="ESP32-S3 语音终端底板的 2D 布局及布线" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>嘉立创 EDA 原生 2D 画布。</figcaption>
+            </figure>
+            <figure class="figure">
+              <a class="figure-link native-preview" href="../assets/esp32/design/s3-base/pcb-3d.png" target="_blank" rel="noopener" aria-label="ESP32-S3 语音终端底板的三维视图，查看原图，新窗口">
+                <img src="../assets/esp32/design/s3-base/pcb-3d.png" width="2160" height="1782" alt="ESP32-S3 语音终端底板的三维视图" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>嘉立创 EDA 原生 3D 视图。</figcaption>
+            </figure>
+          </div>
+          <div class="board-figures">
+            <figure class="figure">
+              <a class="figure-link" href="../assets/esp32/design/s3-base/schematic-1.png" target="_blank" rel="noopener" aria-label="ESP32-S3 语音终端底板的第 1 页 · 供电与核心板，查看原图，新窗口">
+                <img src="../assets/esp32/design/s3-base/schematic-1.png" width="2400" height="1701" alt="ESP32-S3 语音终端底板的第 1 页 · 供电与核心板" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>第 1 页 · 供电与核心板。</figcaption>
+            </figure>
+            <figure class="figure">
+              <a class="figure-link" href="../assets/esp32/design/s3-base/schematic-2.png" target="_blank" rel="noopener" aria-label="ESP32-S3 语音终端底板的第 2 页 · TFT、音频、摄像头与按键，查看原图，新窗口">
+                <img src="../assets/esp32/design/s3-base/schematic-2.png" width="2400" height="1701" alt="ESP32-S3 语音终端底板的第 2 页 · TFT、音频、摄像头与按键" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>第 2 页 · TFT、音频、摄像头与按键。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="detail-section esp32-panel-enclosure" id="enclosure-design" aria-labelledby="enclosure-design-title">
+        <div class="prose">
+          <h2 id="enclosure-design-title">3D 打印外壳</h2>
+          <p>v9 上盖保留屏幕、麦克风、扬声器、按键和指示灯等开口。分解视图可以看到载板、外设和卡扣的装配位置。</p>
+        </div>
+        <div class="board-figures">
+            <figure class="figure">
+              <a class="figure-link" href="../assets/esp32/design/s3-case/assembled.png" target="_blank" rel="noopener" aria-label="小智语音终端外壳的装配视图，查看原图，新窗口">
+                <img src="../assets/esp32/design/s3-case/assembled.png" width="1400" height="1170" alt="小智语音终端外壳的装配视图" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>按原 Fusion STL 导出渲染的 v9 装配图。</figcaption>
+            </figure>
+            <figure class="figure">
+              <a class="figure-link" href="../assets/esp32/design/s3-case/exploded.png" target="_blank" rel="noopener" aria-label="小智语音终端外壳的分解视图，查看原图，新窗口">
+                <img src="../assets/esp32/design/s3-case/exploded.png" width="1400" height="1170" alt="小智语音终端外壳的分解视图" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>v9 上盖与底壳的分解图，彩色模块为装配参考。</figcaption>
+            </figure>
+        </div>
+      </section>
       <section class="detail-section" id="gallery" aria-labelledby="gallery-title">
         <div class="prose"><h2 id="gallery-title">成品实拍</h2></div>
-        <div class="esp32-gallery">
+        <div class="esp32-gallery esp32-product-gallery">
           <figure class="figure">
-            <div class="esp32-photo"><img src="../assets/esp32/s3-case.webp" width="1296" height="1728" alt="ESP32-S3 终端装上黑色打印上盖，能看到扬声器、屏幕窗、圆形麦克风和按键开口" loading="lazy" decoding="async"></div>
+            <div class="esp32-photo"><div class="esp32-photo-cutout esp32-photo-case"><img src="../assets/esp32/s3-case.webp" width="1296" height="1728" alt="ESP32-S3 终端装上黑色打印上盖，能看到扬声器、屏幕窗、圆形麦克风和按键开口" loading="lazy" decoding="async"></div></div>
             <figcaption>上盖装配状态，扬声器固定在壳体上。</figcaption>
           </figure>
           <figure class="figure">
-            <div class="esp32-photo esp32-photo-quarter"><img src="../assets/esp32/s3-carrier.webp" width="1728" height="1302" alt="拆开上盖后的绿底板、ESP32-S3 核心板、TFT、麦克风和功放模块" loading="lazy" decoding="async"></div>
+            <div class="esp32-photo esp32-photo-quarter"><div class="esp32-photo-cutout esp32-photo-carrier"><img src="../assets/esp32/s3-carrier.webp" width="1728" height="1302" alt="拆开上盖后的绿底板、ESP32-S3 核心板、TFT、麦克风和功放模块" loading="lazy" decoding="async"></div></div>
             <figcaption>底板装配细节。核心板、麦克风、TFT 与功放安装在同一载板上。</figcaption>
           </figure>
           <figure class="figure">
-            <div class="esp32-photo esp32-photo-quarter"><img src="../assets/esp32/s3-wifi.webp" width="1728" height="1302" alt="上电后的终端，TFT 显示 Wi-Fi 已连接、正在查询小智设备状态" loading="lazy" decoding="async"></div>
+            <div class="esp32-photo esp32-photo-quarter"><div class="esp32-photo-cutout esp32-photo-wifi"><img src="../assets/esp32/s3-wifi.webp" width="1728" height="1302" alt="上电后的终端，TFT 显示 Wi-Fi 已连接、正在查询小智设备状态" loading="lazy" decoding="async"></div></div>
             <figcaption>上电联网，TFT 提示 Wi-Fi 已连接并查询设备状态。</figcaption>
           </figure>
           <figure class="figure">
-            <div class="esp32-photo esp32-photo-quarter"><img src="../assets/esp32/s3-connected.webp" width="1728" height="1302" alt="终端彩屏显示小智连接成功与 PTT 对话操作说明" loading="lazy" decoding="async"></div>
+            <div class="esp32-photo esp32-photo-quarter"><div class="esp32-photo-cutout esp32-photo-connected"><img src="../assets/esp32/s3-connected.webp" width="1728" height="1302" alt="终端彩屏显示小智连接成功与 PTT 对话操作说明" loading="lazy" decoding="async"></div></div>
             <figcaption>小智连接成功，TFT 显示按住说话、松开和打断播放的操作提示。</figcaption>
           </figure>
         </div>

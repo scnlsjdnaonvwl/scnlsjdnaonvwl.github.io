@@ -6,7 +6,7 @@
   <meta name="description" content="用自绘 ESP32 核心板和底板做的三键 OLED 桌面终端，支持计时、灯光、中文留言、频谱和蓝牙媒体遥控。">
   <meta name="theme-color" content="#112638">
   <title>ESP32 桌面终端 · WEN的个人博客</title>
-  <link rel="stylesheet" href="../styles.css?v=5">
+  <link rel="stylesheet" href="../styles.css?v=6">
   <script src="../motion.js" defer></script>
 </head>
 <body>
@@ -41,6 +41,8 @@
       <nav class="article-nav" aria-label="本页章节">
         <a href="#hardware">系统结构</a>
         <a href="#functions">本地与联网功能</a>
+        <a href="#board-design">原理图与 PCB</a>
+        <a href="#enclosure-design">3D 打印外壳</a>
         <a href="#gallery">成品实拍</a>
       </nav>
       <section class="detail-section" id="hardware" aria-labelledby="hardware-title">
@@ -65,15 +67,104 @@
           <p>Windows 工具采集电脑正在播放的音频，把 16 段频谱经 Wi-Fi 发给终端，由 OLED 和灯光显示。蓝牙媒体遥控由板端按键独立触发，可向已配对的手机或电脑发送播放、切歌和音量命令。</p>
         </div>
       </section>
+      <section class="detail-section esp32-design-boards" id="board-design" aria-labelledby="board-design-title">
+        <div class="prose"><h2 id="board-design-title">原理图与 PCB</h2></div>
+        <div class="esp32-design-board">
+          <div class="prose">
+            <h3>ESP32 核心板</h3>
+            <p>ESP32-WROOM-32E、USB 转串口、稳压和启动电路集中在这块板上。</p>
+            <a class="button button-dark board-download" href="../assets/esp32/design/desktop-core/schematic.pdf" target="_blank" rel="noopener">打开完整原理图 PDF <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="board-figures">
+            <figure class="figure">
+              <a class="figure-link native-preview" href="../assets/esp32/design/desktop-core/pcb-2d.png" target="_blank" rel="noopener" aria-label="ESP32 核心板的 2D 布局及布线，查看原图，新窗口">
+                <img src="../assets/esp32/design/desktop-core/pcb-2d.png" width="1109" height="915" alt="ESP32 核心板的 2D 布局及布线" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>嘉立创 EDA 原生 2D 画布。</figcaption>
+            </figure>
+            <figure class="figure">
+              <a class="figure-link native-preview" href="../assets/esp32/design/desktop-core/pcb-3d.png" target="_blank" rel="noopener" aria-label="ESP32 核心板的三维视图，查看原图，新窗口">
+                <img src="../assets/esp32/design/desktop-core/pcb-3d.png" width="2160" height="1782" alt="ESP32 核心板的三维视图" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>嘉立创 EDA 原生 3D 视图。</figcaption>
+            </figure>
+          </div>
+          <div class="esp32-schematic">
+            <figure class="figure">
+              <a class="figure-link" href="../assets/esp32/design/desktop-core/schematic-1.png" target="_blank" rel="noopener" aria-label="ESP32 核心板的核心板单页原理图，查看原图，新窗口">
+                <img src="../assets/esp32/design/desktop-core/schematic-1.png" width="2400" height="1701" alt="ESP32 核心板的核心板单页原理图" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>核心板单页原理图。</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="esp32-design-board">
+          <div class="prose">
+            <h3>桌面终端底板</h3>
+            <p>排针连接核心板，三颗 LED、按键和 OLED 接口布置在底板。</p>
+            <a class="button button-dark board-download" href="../assets/esp32/design/desktop-base/schematic.pdf" target="_blank" rel="noopener">打开完整原理图 PDF <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="board-figures">
+            <figure class="figure">
+              <a class="figure-link native-preview" href="../assets/esp32/design/desktop-base/pcb-2d.png" target="_blank" rel="noopener" aria-label="桌面终端底板的 2D 布局及布线，查看原图，新窗口">
+                <img src="../assets/esp32/design/desktop-base/pcb-2d.png" width="1109" height="915" alt="桌面终端底板的 2D 布局及布线" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>嘉立创 EDA 原生 2D 画布。</figcaption>
+            </figure>
+            <figure class="figure">
+              <a class="figure-link native-preview" href="../assets/esp32/design/desktop-base/pcb-3d.png" target="_blank" rel="noopener" aria-label="桌面终端底板的三维视图，查看原图，新窗口">
+                <img src="../assets/esp32/design/desktop-base/pcb-3d.png" width="2160" height="1782" alt="桌面终端底板的三维视图" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>嘉立创 EDA 原生 3D 视图。</figcaption>
+            </figure>
+          </div>
+          <div class="esp32-schematic">
+            <figure class="figure">
+              <a class="figure-link" href="../assets/esp32/design/desktop-base/schematic-1.png" target="_blank" rel="noopener" aria-label="桌面终端底板的底板单页原理图，查看原图，新窗口">
+                <img src="../assets/esp32/design/desktop-base/schematic-1.png" width="2400" height="1701" alt="桌面终端底板的底板单页原理图" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>底板单页原理图。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="detail-section esp32-panel-enclosure" id="enclosure-design" aria-labelledby="enclosure-design-title">
+        <div class="prose">
+          <h2 id="enclosure-design-title">3D 打印外壳</h2>
+          <p>底盒台阶支撑 PCB。上盖有 OLED 和 LED 观察口，底盒前侧留出按键操作口与 USB-C 插头空间。</p>
+        </div>
+        <div class="board-figures">
+            <figure class="figure">
+              <a class="figure-link" href="../assets/esp32/design/desktop-case/assembled.png" target="_blank" rel="noopener" aria-label="桌面终端外壳的装配视图，查看原图，新窗口">
+                <img src="../assets/esp32/design/desktop-case/assembled.png" width="1400" height="1030" alt="桌面终端外壳的装配视图" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>按原 Fusion 建模脚本生成的装配视图。</figcaption>
+            </figure>
+            <figure class="figure">
+              <a class="figure-link" href="../assets/esp32/design/desktop-case/exploded.png" target="_blank" rel="noopener" aria-label="桌面终端外壳的分解视图，查看原图，新窗口">
+                <img src="../assets/esp32/design/desktop-case/exploded.png" width="1400" height="1030" alt="桌面终端外壳的分解视图" loading="lazy" decoding="async">
+                <span aria-hidden="true">查看原图 ↗</span>
+              </a>
+              <figcaption>分解视图展示底盒、卡扣内沿及上盖开口。</figcaption>
+            </figure>
+        </div>
+      </section>
       <section class="detail-section" id="gallery" aria-labelledby="gallery-title">
         <div class="prose"><h2 id="gallery-title">成品实拍</h2></div>
-        <div class="esp32-gallery">
+        <div class="esp32-gallery esp32-product-gallery">
           <figure class="figure">
-            <div class="esp32-photo esp32-photo-half"><img src="../assets/esp32/desktop-menu.webp" width="1728" height="1302" alt="ESP32 桌面终端放在黑色打印底盒内，右侧 OLED 显示时钟、秒表、Wi-Fi 和灯光菜单" loading="lazy" decoding="async"></div>
+            <div class="esp32-photo esp32-photo-half"><div class="esp32-photo-cutout esp32-photo-menu"><img src="../assets/esp32/desktop-menu.webp" width="1728" height="1302" alt="ESP32 桌面终端放在黑色打印底盒内，右侧 OLED 显示时钟、秒表、Wi-Fi 和灯光菜单" loading="lazy" decoding="async"></div></div>
             <figcaption>上电后，OLED 显示时钟、秒表、Wi-Fi 和灯光菜单。</figcaption>
           </figure>
           <figure class="figure">
-            <div class="esp32-photo esp32-photo-half"><img src="../assets/esp32/desktop-assembly.webp" width="1728" height="1302" alt="桌面终端中的自绘核心板、OLED、三个按键及 LED 的安装位置" loading="lazy" decoding="async"></div>
+            <div class="esp32-photo esp32-photo-half"><div class="esp32-photo-cutout esp32-photo-assembly"><img src="../assets/esp32/desktop-assembly.webp" width="1728" height="1302" alt="桌面终端中的自绘核心板、OLED、三个按键及 LED 的安装位置" loading="lazy" decoding="async"></div></div>
             <figcaption>显示模块、核心板和三个实体按键固定在同一块底板上。</figcaption>
           </figure>
         </div>
