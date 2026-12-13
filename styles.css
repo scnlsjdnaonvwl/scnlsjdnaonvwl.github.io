@@ -310,6 +310,7 @@ img { display: block; width: 100%; height: auto; }
 }
 .figure figcaption { color: var(--muted); font-size: 0.87rem; padding: 0.74rem 0.92rem; border-top: 1px solid #e0e8e6; }
 .figure-link { display: grid; color: var(--accent); background: #edf3f4; }
+.figure-link.studio-photo { background: #fff; }
 .figure-link:focus-visible { outline-offset: -4px; }
 .figure-link img { border-bottom: 1px solid var(--line); }
 .figure-link span { justify-self: end; padding: 0.4rem 0.9rem; font-size: 0.86rem; font-weight: 700; }
