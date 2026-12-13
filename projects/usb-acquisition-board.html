@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="我设计了带两路模拟输入和 USB-C 接口的采集板，并为它编写了配套 FPGA 逻辑和 Windows 上位机。采集板通过 FMC 接到 Kintex-7 核心板，把两路采样、DDR 缓存、USB 回读和图形显示连成完整链路。">
+  <meta name="description" content="我设计了带两路模拟输入和 USB 3.0 Type-A 数据口的采集板，并为它编写了配套 FPGA 逻辑和 Windows 上位机。采集板通过 FMC 接到 Kintex-7 核心板，把两路采样、DDR 缓存、USB 回读和图形显示连成完整链路。">
   <meta name="theme-color" content="#112638">
   <title>USB 双通道采集卡 · WEN的个人博客</title>
   <link rel="stylesheet" href="../styles.css?v=5">
@@ -29,12 +29,12 @@
       <div class="wrap detail-head-inner">
         <a class="back-link" href="../index.html#pcb-projects"><span aria-hidden="true">←</span> PCB 数据采集卡作品集</a>
         <h1>USB 双通道采集卡</h1>
-        <p class="detail-intro">我设计了带两路模拟输入和 USB-C 接口的采集板，并为它编写了配套 FPGA 逻辑和 Windows 上位机。采集板通过 FMC 接到 Kintex-7 核心板，把两路采样、DDR 缓存、USB 回读和图形显示连成完整链路。</p>
+        <p class="detail-intro">我设计了带两路模拟输入和 USB 3.0 Type-A 数据口的采集板，并为它编写了配套 FPGA 逻辑和 Windows 上位机。采集板通过 FMC 接到 Kintex-7 核心板，把两路采样、DDR 缓存、USB 回读和图形显示连成完整链路。</p>
         <dl class="fact-grid">
           <div><dt>模拟输入</dt><dd>两路 SMA</dd></div>
           <div><dt>原理图 ADC</dt><dd>AD9269BCPZ-20</dd></div>
           <div><dt>核心板</dt><dd>Kintex-7 / DDR3</dd></div>
-          <div><dt>主机接口</dt><dd>FT601 / USB-C</dd></div>
+          <div><dt>主机接口</dt><dd>FT601 / USB-A</dd></div>
         </dl>
       </div>
     </div>
@@ -42,6 +42,7 @@
       <nav class="article-nav" aria-label="本页章节">
         <a href="#system">系统框图</a>
         <a href="#pcb">PCB 布局与 3D</a>
+        <a href="#photos">实物照片</a>
         <a href="#schematic">原理图</a>
         <a href="#software">上位机</a>
       </nav>
@@ -86,10 +87,32 @@
       </figure>
         </div>
       </section>
+      <section class="detail-section" id="photos" aria-labelledby="photos-heading">
+        <div class="prose">
+          <h2 id="photos-heading">实物照片</h2>
+          <p>焊接完成后的板卡正反面。照片做了背景清理和光照校正。</p>
+        </div>
+        <div class="board-figures">
+          <figure class="figure">
+            <a class="figure-link" href="../assets/boards/usb/assembled-front.jpg" target="_blank" rel="noopener" aria-label="USB 双通道采集卡正面，两路 SMA 输入、ADC 与 FT601，查看大图，新窗口">
+              <img src="../assets/boards/usb/assembled-front.jpg" width="2100" height="1620" alt="USB 双通道采集卡正面，两路 SMA 输入、ADC 与 FT601" loading="lazy" decoding="async">
+              <span aria-hidden="true">查看大图 ↗</span>
+            </a>
+            <figcaption>正面，两路 SMA 输入、ADC 与 FT601</figcaption>
+          </figure>
+          <figure class="figure">
+            <a class="figure-link" href="../assets/boards/usb/assembled-back.jpg" target="_blank" rel="noopener" aria-label="USB 双通道采集卡背面，USB 3.0 Type-A 数据口与电源电路，查看大图，新窗口">
+              <img src="../assets/boards/usb/assembled-back.jpg" width="2100" height="1620" alt="USB 双通道采集卡背面，USB 3.0 Type-A 数据口与电源电路" loading="lazy" decoding="async">
+              <span aria-hidden="true">查看大图 ↗</span>
+            </a>
+            <figcaption>背面，USB 3.0 Type-A 数据口与电源电路</figcaption>
+          </figure>
+        </div>
+      </section>
       <section class="detail-section" id="schematic" aria-labelledby="schematic-heading">
         <div class="prose">
           <h2 id="schematic-heading">原理图</h2>
-          <p>共五页，包含电源、ADC、USB-C 接口及两页 FMC 连接。</p>
+          <p>共五页，包含电源、ADC、USB 3.0 Type-A 数据接口及两页 FMC 连接。</p>
           <a class="button button-dark board-download" href="../assets/boards/usb/schematic.pdf" target="_blank" rel="noopener">打开完整原理图 PDF <span aria-hidden="true">↗</span></a>
         </div>
       <figure class="figure">
