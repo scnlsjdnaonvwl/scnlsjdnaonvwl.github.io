@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我做了一个 Windows 桌面工作台，用网线连接实验室的鼎阳示波器，在电脑上查看当前采集波形和读数，并远程调整通道、时基和触发。">
+  <meta name="theme-color" content="#112638">
+  <title>SIGLENT 示波器工作台 · WEN的个人博客</title>
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>WEN的个人博客</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">FPGA 作品集</a>
+        <a href="../index.html#pcb-projects">PCB 作品集</a>
+        <a href="../index.html#software-projects">上位机软件</a>
+        <a href="../index.html#esp32-projects">ESP32 作品集</a>
+        <a href="../index.html#debug-tools" aria-current="true">辅助调试工具</a>
+        <a href="../index.html#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#debug-tools"><span aria-hidden="true">←</span> 辅助调试工具</a>
+        <h1>SIGLENT 示波器工作台</h1>
+        <p class="detail-intro">我做了一个 Windows 桌面工作台，用网线连接实验室的鼎阳示波器，在电脑上查看当前采集波形和读数，并远程调整通道、时基和触发。</p>
+        <dl class="fact-grid">
+          <div><dt>适配系列</dt><dd>SIGLENT SDS1000X HD</dd></div>
+          <div><dt>实机联调</dt><dd>SDS1204X HD</dd></div>
+          <div><dt>连接方式</dt><dd>有线 LAN · TCP 5025</dd></div>
+          <div><dt>桌面平台</dt><dd>Windows x64</dd></div>
+        </dl>
+        <div class="hero-actions">
+          <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/siglent-scope-workbench/releases/latest/download/ScopeWorkbench-Windows-x64.zip">下载 Windows 64 位版 <span aria-hidden="true">↓</span></a>
+          <a class="back-link" href="https://github.com/scnlsjdnaonvwl/siglent-scope-workbench">查看 GitHub 开源仓库 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <article class="wrap article board-article">
+      <nav class="article-nav" aria-label="本页章节">
+        <a href="#connection">连接仪器</a>
+        <a href="#workflow">软件流程</a>
+        <a href="#interface">软件界面</a>
+        <a href="#automation">脚本联调</a>
+      </nav>
+      <section class="detail-section" id="connection" aria-labelledby="heading-connection">
+        <div class="prose">
+          <h2 id="heading-connection">如何连接仪器</h2>
+          <p>下载并解压完整的便携包，双击 <strong>ScopeWorkbench.exe</strong>。</p>
+          <ol>
+            <li>用网线把电脑的有线网口接到示波器背面的 <strong>LAN</strong> 口，也可以把两台设备接入同一个交换机。</li>
+            <li>让电脑和示波器的 IPv4 地址处在同一子网。在示波器的 LAN 设置页查看它的 IPv4 地址。</li>
+            <li>在工作台输入该地址，点 <strong>连接</strong>。在较小的有线网段也可以先试 <strong>自动发现</strong>。</li>
+          </ol>
+          <p>同网段连接直接使用 SCPI TCP 5025。如果要用跨网段直连功能，需要电脑上另行安装可访问的 Npcap 或 WinPcap。<a href="https://siglentna.com/resources/documents/digital-oscilloscopes/">SIGLENT 手册与编程指南</a></p>
+        </div>
+      </section>
+      <section class="detail-section" id="workflow" aria-labelledby="heading-workflow">
+        <div class="prose">
+          <h2 id="heading-workflow">软件流程</h2>
+          <p>软件先确认型号，再通过后台线程读取选中通道的采集帧。波形描述块给出比例、偏移和时间间隔，工作台据此换算二进制采样值并刷新图形。修改设置后，界面回填仪器实际采用的参数。</p>
+        </div>
+        <figure class="figure figure-image">
+          <a class="figure-link" href="../assets/tools/siglent-scope-workbench/flow.svg" target="_blank" rel="noopener" aria-label="SDS1000X HD 示波器通过有线 LAN 接入工作台的流程图，包含波形读取、采样转换和参数读回，查看原图，新窗口">
+            <img src="../assets/tools/siglent-scope-workbench/flow.svg" width="1320" height="820" alt="SDS1000X HD 示波器通过有线 LAN 接入工作台的流程图，包含波形读取、采样转换和参数读回" loading="lazy" decoding="async">
+            <span aria-hidden="true">查看原图 ↗</span>
+          </a>
+          <figcaption>读取和写入共用 SCPI 会话，波形显示和设置确认都使用仪器回传的数据。</figcaption>
+        </figure>
+      </section>
+      <section class="detail-section" id="interface" aria-labelledby="heading-interface">
+        <div class="prose">
+          <h2 id="heading-interface">软件界面</h2>
+        </div>
+        <figure class="figure figure-image">
+          <a class="figure-link" href="../assets/tools/siglent-scope-workbench/interface.png" target="_blank" rel="noopener" aria-label="完整的示波器工作台原生界面，显示实时波形、测量读数、通道开关和触发设置，查看原图，新窗口">
+            <img src="../assets/tools/siglent-scope-workbench/interface.png" width="1300" height="780" alt="完整的示波器工作台原生界面，显示实时波形、测量读数、通道开关和触发设置" loading="lazy" decoding="async">
+            <span aria-hidden="true">查看原图 ↗</span>
+          </a>
+          <figcaption>原生界面的离线演示。波形与读数使用合成样本。</figcaption>
+        </figure>
+      </section>
+      <section class="detail-section" id="automation" aria-labelledby="heading-automation">
+        <div class="prose">
+          <h2 id="heading-automation">用于脚本联调</h2>
+          <p>仓库提供 Python 驱动和 JSON 命令行，可查询通道状态、调整设置并导出波形数据。配合 <a href='rigol-dg4062-control.html'>DG4062 信号发生器控制</a>，可由脚本设置信号源，在示波器取得新采集帧后读取结果。</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>WEN的个人博客</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

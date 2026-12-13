@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我用这套工具从 Windows 电脑控制普源 DG4062，为板卡和示波器联调提供测试信号。一个窗口可以管理 CH1、CH2 的波形参数和输出状态。">
+  <meta name="theme-color" content="#112638">
+  <title>DG4062 信号发生器控制 · WEN的个人博客</title>
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>WEN的个人博客</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">FPGA 作品集</a>
+        <a href="../index.html#pcb-projects">PCB 作品集</a>
+        <a href="../index.html#software-projects">上位机软件</a>
+        <a href="../index.html#esp32-projects">ESP32 作品集</a>
+        <a href="../index.html#debug-tools" aria-current="true">辅助调试工具</a>
+        <a href="../index.html#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#debug-tools"><span aria-hidden="true">←</span> 辅助调试工具</a>
+        <h1>DG4062 信号发生器控制</h1>
+        <p class="detail-intro">我用这套工具从 Windows 电脑控制普源 DG4062，为板卡和示波器联调提供测试信号。一个窗口可以管理 CH1、CH2 的波形参数和输出状态。</p>
+        <dl class="fact-grid">
+          <div><dt>实机联调</dt><dd>RIGOL DG4062</dd></div>
+          <div><dt>控制接口</dt><dd>USB DEVICE · SCPI</dd></div>
+          <div><dt>连接依赖</dt><dd>NI-VISA 64 位</dd></div>
+          <div><dt>桌面平台</dt><dd>Windows x64</dd></div>
+        </dl>
+        <div class="hero-actions">
+          <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/rigol-dg4062-control/releases/latest/download/DG4062Control-Windows-x64.zip">下载 Windows 64 位版 <span aria-hidden="true">↓</span></a>
+          <a class="back-link" href="https://github.com/scnlsjdnaonvwl/rigol-dg4062-control">查看 GitHub 开源仓库 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <article class="wrap article board-article">
+      <nav class="article-nav" aria-label="本页章节">
+        <a href="#connection">连接仪器</a>
+        <a href="#workflow">软件流程</a>
+        <a href="#interface">软件界面</a>
+        <a href="#automation">脚本联调</a>
+      </nav>
+      <section class="detail-section" id="connection" aria-labelledby="heading-connection">
+        <div class="prose">
+          <h2 id="heading-connection">如何连接仪器</h2>
+          <p>下载并解压完整的便携包，双击 <strong>DG4062Control.exe</strong>。</p>
+          <ol>
+            <li>用 USB 数据线把电脑接到 DG4062 背面的 <strong>USB DEVICE</strong> 口。</li>
+            <li>在仪器上选择 <strong>Utility → I/O Config → USB Dev → PC</strong>。</li>
+            <li>在 Windows 安装系统兼容的 <strong>64 位 NI-VISA</strong> 和 USB 仪器支持，再打开工具点 <strong>查找 USB</strong>。找到一台匹配设备时，工具会自动连接并读回两路状态。</li>
+          </ol>
+          <p>如果连接了多台 DG4062，选择对应的 VISA 资源后再点连接。<a href="https://www.ni.com/en/support/downloads/drivers/download.ni-visa.html">NI-VISA 下载</a> · <a href="https://www.rigol.com/dam/global/downloads/brochures/en/user-manual/waveform-generators/DG4000_UserGuide_EN.pdf#page=184">RIGOL 用户指南</a></p>
+        </div>
+      </section>
+      <section class="detail-section" id="workflow" aria-labelledby="heading-workflow">
+        <div class="prose">
+          <h2 id="heading-workflow">软件流程</h2>
+          <p>后台线程通过 NI-VISA 枚举 USB 仪器，打开会话后核验 DG4062 的身份并读取两路参数。界面支持正弦、方波、斜波、脉冲、噪声和直流。参数写入和输出开关分别提交，每次操作后读回结果。</p>
+        </div>
+        <figure class="figure figure-image">
+          <a class="figure-link" href="../assets/tools/rigol-dg4062-control/flow.svg" target="_blank" rel="noopener" aria-label="DG4062 双通道控制流程图，涵盖 USB VISA 资源发现、身份校验、参数写入和输出读回，查看原图，新窗口">
+            <img src="../assets/tools/rigol-dg4062-control/flow.svg" width="1320" height="820" alt="DG4062 双通道控制流程图，涵盖 USB VISA 资源发现、身份校验、参数写入和输出读回" loading="lazy" decoding="async">
+            <span aria-hidden="true">查看原图 ↗</span>
+          </a>
+          <figcaption>连接时读回两路状态。参数和输出操作按所选通道分别确认。</figcaption>
+        </figure>
+      </section>
+      <section class="detail-section" id="interface" aria-labelledby="heading-interface">
+        <div class="prose">
+          <h2 id="heading-interface">软件界面</h2>
+        </div>
+        <figure class="figure figure-image">
+          <a class="figure-link" href="../assets/tools/rigol-dg4062-control/interface.png" target="_blank" rel="noopener" aria-label="完整的 DG4062 原生控制界面，包含 USB 连接区、CH1 和 CH2 的参数与输出按钮，查看原图，新窗口">
+            <img src="../assets/tools/rigol-dg4062-control/interface.png" width="1050" height="520" alt="完整的 DG4062 原生控制界面，包含 USB 连接区、CH1 和 CH2 的参数与输出按钮" loading="lazy" decoding="async">
+            <span aria-hidden="true">查看原图 ↗</span>
+          </a>
+          <figcaption>原生界面的离线演示。两路面板使用模拟仪器状态。</figcaption>
+        </figure>
+      </section>
+      <section class="detail-section" id="automation" aria-labelledby="heading-automation">
+        <div class="prose">
+          <h2 id="heading-automation">用于脚本联调</h2>
+          <p>仓库里的 Python 接口和 JSON 命令行可以查询双通道状态，也能在联调脚本里设置波形。用 BNC 线将所选输出接到示波器输入，再由 <a href='siglent-scope-workbench.html'>SIGLENT 示波器工作台</a> 读取采集结果。</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>WEN的个人博客</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

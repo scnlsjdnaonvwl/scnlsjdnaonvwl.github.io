@@ -20,6 +20,7 @@
         <a href="#pcb-projects">PCB 作品集</a>
         <a href="#software-projects">上位机软件</a>
         <a href="#esp32-projects">ESP32 作品集</a>
+        <a href="#debug-tools">辅助调试工具</a>
         <a href="#contact">联系</a>
       </nav>
     </div>
@@ -35,6 +36,7 @@
             <a class="hero-contact" href="#pcb-projects">PCB 作品集 <span aria-hidden="true">↓</span></a>
             <a class="hero-contact" href="#software-projects">上位机软件 <span aria-hidden="true">↓</span></a>
             <a class="hero-contact" href="#esp32-projects">ESP32 作品集 <span aria-hidden="true">↓</span></a>
+            <a class="hero-contact" href="#debug-tools">辅助调试工具 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="hero-preview" role="region" aria-label="项目图片" aria-roledescription="轮播">
@@ -168,6 +170,29 @@
             <p class="project-summary">把麦克风、TFT 和扬声器集成到自绘底板，通过 PTT 或本地唤醒与小智对话。</p>
             <ul class="project-tags" aria-label="技术关键词"><li>ESP32-S3</li><li>I²S / Opus</li><li>WebSocket</li></ul>
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="portfolio-section" id="debug-tools" aria-labelledby="debug-tools-title">
+      <div class="section-head"><h2 id="debug-tools-title">辅助调试工具</h2><p>面向台架联调的两套开源仪器控制软件。</p></div>
+      <div class="project-grid board-grid">
+        <a class="project-card board-card" href="projects/siglent-scope-workbench.html" aria-labelledby="card-siglent-scope-workbench">
+          <div class="project-cover"><img src="assets/tools/siglent-scope-workbench/flow.svg" width="1320" height="820" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-copy">
+            <h3 id="card-siglent-scope-workbench">SIGLENT 示波器工作台</h3>
+            <p class="project-summary">通过网线连接鼎阳 SDS1000X HD 系列，实时查看采集波形，设置通道、时基与触发并读回确认。</p>
+            <ul class="project-tags" aria-label="适配与连接"><li>SDS1204X HD 实机联调</li><li>有线 LAN</li><li>SCPI</li></ul>
+            <span class="card-action" aria-hidden="true">项目与下载 <span>→</span></span>
+          </div>
+        </a>
+        <a class="project-card board-card" href="projects/rigol-dg4062-control.html" aria-labelledby="card-rigol-dg4062-control">
+          <div class="project-cover"><img src="assets/tools/rigol-dg4062-control/flow.svg" width="1320" height="820" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-copy">
+            <h3 id="card-rigol-dg4062-control">DG4062 信号发生器控制</h3>
+            <p class="project-summary">通过 USB 控制普源 DG4062，在同一窗口设置并核对 CH1、CH2 的波形参数和输出状态。</p>
+            <ul class="project-tags" aria-label="适配与连接"><li>RIGOL DG4062</li><li>USB DEVICE</li><li>NI-VISA</li></ul>
+            <span class="card-action" aria-hidden="true">项目与下载 <span>→</span></span>
           </div>
         </a>
       </div>
