@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="记录我的 FPGA 工程、自绘 PCB 数据采集卡和上位机软件，包含系统框图、板卡图纸和软件界面。">
+  <meta name="description" content="记录我的 FPGA 工程、自绘 PCB 数据采集卡、上位机软件和 ESP32 作品，包含流程框图、软件界面和实物照片。">
   <meta name="theme-color" content="#112638">
-  <title>WEN的个人博客 · FPGA、PCB 与上位机软件作品集</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <title>WEN的个人博客 · FPGA、PCB、上位机软件与 ESP32 作品集</title>
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="motion.js" defer></script>
   <script src="project-carousel.js" defer></script>
 </head>
@@ -19,6 +19,7 @@
         <a href="#projects">FPGA 作品集</a>
         <a href="#pcb-projects">PCB 作品集</a>
         <a href="#software-projects">上位机软件</a>
+        <a href="#esp32-projects">ESP32 作品集</a>
         <a href="#contact">联系</a>
       </nav>
     </div>
@@ -28,11 +29,12 @@
       <div class="wrap hero-inner">
         <div class="hero-text">
           <h1 id="home-title">WEN的个人博客</h1>
-          <p>这里记录我做过的 FPGA 工程、亲手设计的 PCB 数据采集卡，以及配套的上位机软件。每个项目都有独立页面，可查看系统结构、图纸或软件界面。</p>
+          <p>这里记录我做过的 FPGA 工程、自绘 PCB 数据采集卡、上位机软件和 ESP32 终端。点开各个项目，可查看流程框图、板卡图纸、软件界面或实物照片。</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">FPGA 作品集 <span aria-hidden="true">↓</span></a>
             <a class="hero-contact" href="#pcb-projects">PCB 作品集 <span aria-hidden="true">↓</span></a>
             <a class="hero-contact" href="#software-projects">上位机软件 <span aria-hidden="true">↓</span></a>
+            <a class="hero-contact" href="#esp32-projects">ESP32 作品集 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="hero-preview" role="region" aria-label="项目图片" aria-roledescription="轮播">
@@ -140,6 +142,31 @@
             <h3 id="card-qt-udp-daq">Qt UDP 数据采集上位机</h3>
             <p class="project-summary">用 Qt 控制配套 FPGA 采集板。各板把采样写入 DDR 后错峰回读，上位机按缺口补传，保存原始记录并按窗口回放波形。</p>
             <ul class="project-tags" aria-label="技术关键词"><li>Qt Widgets</li><li>UDP 选择性补传</li><li>分段回放</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="portfolio-section" id="esp32-projects" aria-labelledby="esp32-projects-title">
+      <div class="section-head"><h2 id="esp32-projects-title">ESP32 作品集</h2><p>从自绘 PCB 到固件和 3D 打印装配。</p></div>
+      <div class="project-grid board-grid">
+        <a class="project-card" href="projects/esp32-desktop-terminal.html" aria-labelledby="card-esp32-desktop">
+          <div class="project-cover"><img src="assets/esp32/desktop-architecture.png" width="1640" height="1030" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-copy">
+            <p class="project-type">自绘核心板与底板</p>
+            <h3 id="card-esp32-desktop">ESP32 桌面终端</h3>
+            <p class="project-summary">三键 OLED 小终端，可计时、调灯和查看中文留言，配套 Windows 频谱工具与蓝牙媒体遥控。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>ESP-IDF</li><li>I²C OLED</li><li>Wi-Fi / BLE</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+        <a class="project-card" href="projects/esp32-s3-xiaozhi-terminal.html" aria-labelledby="card-esp32-s3">
+          <div class="project-cover"><img src="assets/esp32/s3-architecture.png" width="1640" height="1030" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-copy">
+            <p class="project-type">自绘载板与语音交互</p>
+            <h3 id="card-esp32-s3">ESP32-S3 小智语音终端</h3>
+            <p class="project-summary">把麦克风、TFT 和扬声器集成到自绘底板，通过 PTT 或本地唤醒与小智对话。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>ESP32-S3</li><li>I²S / Opus</li><li>WebSocket</li></ul>
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>

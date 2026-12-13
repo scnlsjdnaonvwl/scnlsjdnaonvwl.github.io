@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用自绘 ESP32 核心板和底板做的三键 OLED 桌面终端，支持计时、灯光、中文留言、频谱和蓝牙媒体遥控。">
+  <meta name="theme-color" content="#112638">
+  <title>ESP32 桌面终端 · WEN的个人博客</title>
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>WEN的个人博客</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">FPGA 作品集</a>
+        <a href="../index.html#pcb-projects">PCB 作品集</a>
+        <a href="../index.html#software-projects">上位机软件</a>
+        <a href="../index.html#esp32-projects">ESP32 作品集</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#esp32-projects"><span aria-hidden="true">←</span> ESP32 作品集</a>
+        <h1>ESP32 桌面终端</h1>
+        <p class="detail-intro">我从核心板和底板画起，配上 OLED 和打印外壳，做了一台三键桌面终端。一开始用它看时间和调灯，后来又加入了局域网留言、电脑音频频谱和蓝牙媒体遥控。</p>
+        <dl class="fact-grid">
+          <div><dt>核心板</dt><dd>ESP32-WROOM-32E</dd></div>
+          <div><dt>屏幕</dt><dd>128 × 64 I²C OLED</dd></div>
+          <div><dt>操作</dt><dd>三键 · RGB · 三颗 LED</dd></div>
+          <div><dt>固件</dt><dd>ESP-IDF</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article board-article">
+      <nav class="article-nav" aria-label="本页章节">
+        <a href="#hardware">系统结构</a>
+        <a href="#functions">本地与联网功能</a>
+        <a href="#gallery">成品实拍</a>
+      </nav>
+      <section class="detail-section" id="hardware" aria-labelledby="hardware-title">
+        <div class="prose">
+          <h2 id="hardware-title">可拆装的核心板与底板</h2>
+          <p>核心板集成 USB-C、CH343 串口和板载 RGB，经两侧排针和底板连接。底板将 GPIO 分给三个按键和三颗 LED，并提供 OLED 的 I²C 接口。两块 PCB 都由我绘制。</p>
+          <p>外壳通过台阶托住底板，给 USB 插头、OLED 和按键留出操作空间。按键输入经过软件消抖，菜单和显示复用同一套板端交互。</p>
+        </div>
+        <figure class="figure">
+          <a class="figure-link" href="../assets/esp32/desktop-architecture.png" target="_blank" rel="noopener" aria-label="查看高清流程框图，新窗口">
+            <img src="../assets/esp32/desktop-architecture.png" width="1640" height="1030" alt="从 USB-C 到自绘核心板、OLED 底板和 ESP-IDF 应用的信号与功能框图" decoding="async">
+            <span aria-hidden="true">查看原图 ↗</span>
+          </a>
+          <figcaption>三条功能链分别由板上按键、局域网浏览器和 Windows 频谱工具发起。</figcaption>
+        </figure>
+      </section>
+      <section class="detail-section" id="functions" aria-labelledby="functions-title">
+        <div class="prose">
+          <h2 id="functions-title">从板上菜单到局域网</h2>
+          <p>三个按键可进入时钟、秒表、番茄钟和反应小游戏。时钟联网后同步时间，秒表和番茄钟退出页面后仍可计时。</p>
+          <p>同一个局域网里的手机或电脑可以打开终端网页，精确调节 RGB 的颜色和亮度，或提交中文留言。OLED 会同步状态，并按段显示留言。另有一个小智短文本实验入口，板端连接官方服务，收到回复后在 OLED 上分页。</p>
+          <p>Windows 工具采集电脑正在播放的音频，把 16 段频谱经 Wi-Fi 发给终端，由 OLED 和灯光显示。蓝牙媒体遥控由板端按键独立触发，可向已配对的手机或电脑发送播放、切歌和音量命令。</p>
+        </div>
+      </section>
+      <section class="detail-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="prose"><h2 id="gallery-title">成品实拍</h2></div>
+        <div class="esp32-gallery">
+          <figure class="figure">
+            <div class="esp32-photo esp32-photo-half"><img src="../assets/esp32/desktop-menu.webp" width="1728" height="1302" alt="ESP32 桌面终端放在黑色打印底盒内，右侧 OLED 显示时钟、秒表、Wi-Fi 和灯光菜单" loading="lazy" decoding="async"></div>
+            <figcaption>上电后，OLED 显示时钟、秒表、Wi-Fi 和灯光菜单。</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="esp32-photo esp32-photo-half"><img src="../assets/esp32/desktop-assembly.webp" width="1728" height="1302" alt="桌面终端中的自绘核心板、OLED、三个按键及 LED 的安装位置" loading="lazy" decoding="async"></div>
+            <figcaption>显示模块、核心板和三个实体按键固定在同一块底板上。</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">交流这个项目</h2>
+          <p>欢迎交流这台终端的硬件设计、装配和固件实现。</p>
+        </div>
+        <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>WEN的个人博客</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -79,7 +79,7 @@ img { display: block; width: 100%; height: auto; }
 }
 .brand-mark::before { left: -4px; }
 .brand-mark::after { right: -4px; }
-.site-nav { display: flex; gap: clamp(1rem, 4vw, 2rem); align-items: center; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(0.65rem, 3vw, 2rem); align-items: center; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.94rem; font-weight: 650; }
 .site-nav a:hover, .back-link:hover, .footer-inner a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.25em; }
 
@@ -360,6 +360,35 @@ img { display: block; width: 100%; height: auto; }
 .board-flow { padding-left: 1.45rem; margin: 0.75rem 0 0; color: #324958; }
 .board-flow li + li { margin-top: 0.42rem; }
 
+.esp32-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.24rem;
+  max-width: 1000px;
+}
+.esp32-gallery .figure { margin: 0; }
+.esp32-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #122638;
+}
+.esp32-photo-half { aspect-ratio: 1728 / 1302; }
+.esp32-photo-quarter { aspect-ratio: 1302 / 1728; }
+.esp32-photo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+  filter: saturate(0.93);
+}
+.esp32-photo-quarter img { width: 132.719%; rotate: -90deg; }
+.esp32-photo-half img { rotate: 180deg; }
+
 @media (max-width: 950px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feature-card .project-cover { min-height: 215px; }
@@ -389,10 +418,10 @@ img { display: block; width: 100%; height: auto; }
 @media (max-width: 560px) {
   .header-inner { flex-wrap: wrap; gap: 0 0.8rem; padding-block: 0.35rem; }
   .brand { min-height: 40px; }
-  .site-nav { gap: 0.35rem 0.85rem; flex-wrap: wrap; }
+  .site-nav { gap: 0.35rem 0.85rem; justify-content: flex-start; }
   .site-nav a { min-height: 40px; font-size: 0.85rem; }
   .portfolio-section { margin-top: 2.55rem; }
-  .board-grid, .board-figures { grid-template-columns: 1fr; }
+  .board-grid, .board-figures, .esp32-gallery { grid-template-columns: 1fr; }
   .board-figures { gap: 0; }
   .board-figures .figure-link img { aspect-ratio: auto; height: auto; }
 }

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="以自绘底板装配 ESP32-S3 核心板、麦克风、TFT 与扬声器，支持小智对话和本地语音唤醒。">
+  <meta name="theme-color" content="#112638">
+  <title>ESP32-S3 小智语音终端 · WEN的个人博客</title>
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>WEN的个人博客</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">FPGA 作品集</a>
+        <a href="../index.html#pcb-projects">PCB 作品集</a>
+        <a href="../index.html#software-projects">上位机软件</a>
+        <a href="../index.html#esp32-projects">ESP32 作品集</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#esp32-projects"><span aria-hidden="true">←</span> ESP32 作品集</a>
+        <h1>ESP32-S3 小智语音终端</h1>
+        <p class="detail-intro">我画了一块底板，把现成的 ESP32-S3 核心板、麦克风、屏幕和扬声器装到同一个打印外壳里。按住 PTT 就能说话，回复从扬声器播出，同时显示在 TFT 上。</p>
+        <dl class="fact-grid">
+          <div><dt>核心板</dt><dd>ESP32-S3 N16R8</dd></div>
+          <div><dt>交互</dt><dd>PTT · 本地唤醒</dd></div>
+          <div><dt>屏幕</dt><dd>ST7735S · 128 × 160</dd></div>
+          <div><dt>对话连接</dt><dd>Wi-Fi · WebSocket</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article board-article">
+      <nav class="article-nav" aria-label="本页章节">
+        <a href="#architecture">语音与回复流程</a>
+        <a href="#deployment">设备与服务</a>
+        <a href="#gallery">成品实拍</a>
+      </nav>
+      <section class="detail-section" id="architecture" aria-labelledby="architecture-title">
+        <div class="prose">
+          <h2 id="architecture-title">从按下 PTT 到听见回复</h2>
+          <p>底板用 MCP23017 扩展按键和指示灯。按住 PTT 后，INMP441 通过 I²S 采集声音。固件把音频编码为 Opus，交给发送队列，经加密 WebSocket 传给小智官方服务。</p>
+          <p>回复声音在板端解码，经 MAX98357A 功放驱动扬声器。文字同步到 TFT 和局域网页，长回复可翻页。WakeNet 在设备上做本地唤醒，固件也处理连续接话和 PTT 打断。</p>
+        </div>
+        <figure class="figure">
+          <a class="figure-link" href="../assets/esp32/s3-architecture.png" target="_blank" rel="noopener" aria-label="查看高清流程框图，新窗口">
+            <img src="../assets/esp32/s3-architecture.png" width="1640" height="1030" alt="ESP32-S3 的底板按键、I²S 麦克风和区分设备端与官方服务的音频对话流程图" decoding="async">
+            <span aria-hidden="true">查看原图 ↗</span>
+          </a>
+          <figcaption>设备负责唤醒、音频编解码和显示，小智官方服务负责语音识别与对话回复。</figcaption>
+        </figure>
+      </section>
+      <section class="detail-section" id="deployment" aria-labelledby="deployment-title">
+        <div class="prose">
+          <h2 id="deployment-title">载板、外壳与扩展</h2>
+          <p>我为现成的核心板和外设绘制四层载板，并设计了可拆装的打印外壳。上盖留出显示窗、麦克风和按键开口，扬声器固定在上盖，侧面可以接电源和外接摄像头。</p>
+          <p>设备连上 Wi-Fi 后完成小智绑定。同网段浏览器也可查看状态、操作灯光与文字对话。后续固件加入设备端 MCP 灯效、USB 摄像头预览与抓拍。可选的邮件服务在局域网电脑上运行，负责草稿和发信，终端负责显示草稿或提供照片。</p>
+        </div>
+      </section>
+      <section class="detail-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="prose"><h2 id="gallery-title">成品实拍</h2></div>
+        <div class="esp32-gallery">
+          <figure class="figure">
+            <div class="esp32-photo"><img src="../assets/esp32/s3-case.webp" width="1296" height="1728" alt="ESP32-S3 终端装上黑色打印上盖，能看到扬声器、屏幕窗、圆形麦克风和按键开口" loading="lazy" decoding="async"></div>
+            <figcaption>上盖装配状态，扬声器固定在壳体上。</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="esp32-photo esp32-photo-quarter"><img src="../assets/esp32/s3-carrier.webp" width="1728" height="1302" alt="拆开上盖后的绿底板、ESP32-S3 核心板、TFT、麦克风和功放模块" loading="lazy" decoding="async"></div>
+            <figcaption>底板装配细节。核心板、麦克风、TFT 与功放安装在同一载板上。</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="esp32-photo esp32-photo-quarter"><img src="../assets/esp32/s3-wifi.webp" width="1728" height="1302" alt="上电后的终端，TFT 显示 Wi-Fi 已连接、正在查询小智设备状态" loading="lazy" decoding="async"></div>
+            <figcaption>上电联网，TFT 提示 Wi-Fi 已连接并查询设备状态。</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="esp32-photo esp32-photo-quarter"><img src="../assets/esp32/s3-connected.webp" width="1728" height="1302" alt="终端彩屏显示小智连接成功与 PTT 对话操作说明" loading="lazy" decoding="async"></div>
+            <figcaption>小智连接成功，TFT 显示按住说话、松开和打断播放的操作提示。</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">交流这个项目</h2>
+          <p>欢迎交流这台终端的硬件设计、装配和固件实现。</p>
+        </div>
+        <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>WEN的个人博客</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
