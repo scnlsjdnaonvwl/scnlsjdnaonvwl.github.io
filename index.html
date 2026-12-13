@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="我的 FPGA 工程与自绘 PCB 数据采集卡作品集，包含系统框图、板卡图纸和上位机界面。">
+  <meta name="description" content="记录我的 FPGA 工程、自绘 PCB 数据采集卡和上位机软件，包含系统框图、板卡图纸和软件界面。">
   <meta name="theme-color" content="#112638">
-  <title>工程笔记 · FPGA 与 PCB 作品集</title>
+  <title>工程笔记 · FPGA、PCB 与上位机软件作品集</title>
   <link rel="stylesheet" href="styles.css?v=3">
   <script src="motion.js" defer></script>
   <script src="project-carousel.js" defer></script>
@@ -18,6 +18,7 @@
       <nav class="site-nav" aria-label="网站导航">
         <a href="#projects">FPGA 作品集</a>
         <a href="#pcb-projects">PCB 作品集</a>
+        <a href="#software-projects">上位机软件</a>
         <a href="#contact">联系</a>
       </nav>
     </div>
@@ -27,10 +28,11 @@
       <div class="wrap hero-inner">
         <div class="hero-text">
           <h1 id="home-title">工程笔记</h1>
-          <p>记录我做过的 FPGA 工程和亲手设计的两块 PCB 数据采集卡。每个项目都有独立页面，可查看系统实现、设计图纸或上位机界面。</p>
+          <p>这里记录我做过的 FPGA 工程、亲手设计的 PCB 数据采集卡，以及配套的上位机软件。每个项目都有独立页面，可查看系统结构、图纸或软件界面。</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">FPGA 作品集 <span aria-hidden="true">↓</span></a>
             <a class="hero-contact" href="#pcb-projects">PCB 作品集 <span aria-hidden="true">↓</span></a>
+            <a class="hero-contact" href="#software-projects">上位机软件 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="hero-preview" role="region" aria-label="项目图片" aria-roledescription="轮播">
@@ -111,7 +113,7 @@
         <a class="project-card board-card" href="projects/usb-acquisition-board.html" aria-labelledby="card-usb-board">
           <div class="project-cover native-preview"><img src="assets/boards/usb/pcb-3d.png" width="2160" height="1940" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
-            <h3 id="card-usb-board">USB 双通道采集卡（改版）</h3>
+            <h3 id="card-usb-board">USB 双通道采集卡</h3>
             <p class="project-summary">两路模拟输入接入板载 ADC，外接 FPGA 核心板先把样本写入 DDR，再经 FT601 向主机回读。上位机显示 A、B 两路波形。</p>
             <ul class="project-tags" aria-label="技术关键词"><li>双通道 ADC</li><li>FMC</li><li>FT601 / USB-C</li></ul>
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
@@ -123,6 +125,21 @@
             <h3 id="card-single-board">单通道千兆采集卡</h3>
             <p class="project-summary">ADS807 把一路模拟信号转为 12 位样本。上位机通过 UDP 设置和触发采集，采集完成后可下载、回放波形。</p>
             <ul class="project-tags" aria-label="技术关键词"><li>ADS807</li><li>DDR3</li><li>1GbE / UDP</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="portfolio-section" id="software-projects" aria-labelledby="software-projects-title">
+      <div class="section-head"><h2 id="software-projects-title">上位机软件作品集</h2><p>从板卡控制、可靠回读到桌面波形分析。</p></div>
+      <div class="project-grid board-grid">
+        <a class="project-card feature-card" href="projects/qt-udp-daq-host.html" data-preview-image="assets/software/qt-udp-daq/reliable-flow.png" aria-labelledby="card-qt-udp-daq">
+          <div class="project-cover"><img src="assets/software/qt-udp-daq/software-architecture.png" width="1880" height="1020" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-copy">
+            <p class="project-type">采集控制与波形分析</p>
+            <h3 id="card-qt-udp-daq">Qt UDP 数据采集上位机</h3>
+            <p class="project-summary">用 Qt 控制配套 FPGA 采集板。各板把采样写入 DDR 后错峰回读，上位机按缺口补传，保存原始记录并按窗口回放波形。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>Qt Widgets</li><li>UDP 选择性补传</li><li>分段回放</li></ul>
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向 FPGA 采集板的 Windows Qt 上位机，支持多板卡错峰回读、选择性补传、原始数据归档和分段波形回放。">
+  <meta name="theme-color" content="#112638">
+  <title>Qt UDP 数据采集上位机 · 工程笔记</title>
+  <link rel="stylesheet" href="../styles.css?v=3">
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>工程笔记</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">FPGA 作品集</a>
+        <a href="../index.html#pcb-projects">PCB 作品集</a>
+        <a href="../index.html#software-projects">上位机软件</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#software-projects"><span aria-hidden="true">←</span> 上位机软件作品集</a>
+        <h1>Qt UDP 数据采集上位机</h1>
+        <p class="detail-intro">这套上位机始于我的本科毕业设计，后来继续完善了可靠回读和大文件分段回放。它把板卡自检、触发、数据保存和波形分析放在一个 Qt 桌面界面里。</p>
+        <dl class="fact-grid">
+          <div><dt>桌面平台</dt><dd>Windows · Qt Widgets</dd></div>
+          <div><dt>联网方式</dt><dd>QUdpSocket</dd></div>
+          <div><dt>数据组织</dt><dd>多板卡 · 每板四路</dd></div>
+          <div><dt>本地记录</dt><dd>RAW / JSON</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article board-article">
+      <nav class="article-nav" aria-label="本页章节">
+        <a href="#architecture">系统结构</a>
+        <a href="#recovery">可靠采集流程</a>
+        <a href="#playback">分段回放与导出</a>
+        <a href="#interface">界面演示</a>
+      </nav>
+      <section class="detail-section" id="architecture" aria-labelledby="heading-architecture">
+        <div class="prose">
+          <h2 id="heading-architecture">界面控制与独立接收进程</h2>
+          <p>主窗口负责选板卡、设置采集时长和触发方式，以及查看进度。普通「开始」按钮通过 QProcess 启动独立的接收进程。接收进程处理 UDP 和文件写入，并将各阶段状态送回界面。</p>
+          <p>在采集开始前，软件检查链路、板卡参数和总磁盘空间。确认各板就绪后，可批量发出软件启动命令，也可等待共同外部触发。各板完成 DDR 记录后，上位机再发放网络发送许可。</p>
+        </div>
+      <figure class="figure figure-image">
+        <a class="figure-link" href="../assets/software/qt-udp-daq/software-architecture.png" target="_blank" rel="noopener" aria-label="Qt 主窗口、接收进程、板端 DDR 和原始文件之间的结构图，查看原图，新窗口">
+          <img src="../assets/software/qt-udp-daq/software-architecture.png" width="1880" height="1020" alt="Qt 主窗口、接收进程、板端 DDR 和原始文件之间的结构图" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>采集命令和进度在窗口与接收进程之间传递，原始记录用于后续分段回放。</figcaption>
+      </figure>
+      </section>
+      <section class="detail-section" id="recovery" aria-labelledby="heading-recovery">
+        <div class="prose">
+          <h2 id="heading-recovery">多板卡错峰回读与选择性补传</h2>
+          <p>首轮为各板轮流分配发送窗口。同一时刻只给一张板发送许可，等该窗口发送状态确认后再切换。上位机按会话、许可范围、包号和 CRC32 核验报文，并按包号写入对应文件偏移。</p>
+          <p>首轮结束后，软件按板卡逐轮补发缺失区间的请求。文件和采集记录全部提交后才释放板端 DDR。若中断时板卡仍保留同一会话的记录，可依据保存的缺口清单继续补齐。</p>
+        </div>
+      <figure class="figure figure-image">
+        <a class="figure-link" href="../assets/software/qt-udp-daq/reliable-flow.png" target="_blank" rel="noopener" aria-label="从链路预检、全卡触发、错峰回读到缺口补传及文件提交的流程图，查看原图，新窗口">
+          <img src="../assets/software/qt-udp-daq/reliable-flow.png" width="1880" height="1250" alt="从链路预检、全卡触发、错峰回读到缺口补传及文件提交的流程图" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>数据收齐时提交文件并释放板端 DDR。达到重试上限时，程序保留可用于检查和续收的记录。</figcaption>
+      </figure>
+      </section>
+      <section class="detail-section" id="playback" aria-labelledby="heading-playback">
+        <div class="prose">
+          <h2 id="heading-playback">分段回放、校准与导出</h2>
+          <p>完整的 RAW 记录保留每板四路交织样本。回放时选择一张板和起始样点，只读入所选区间，每通道单次最多 20 万点。横轴保留相对于采集起点的时间。</p>
+          <p>显示时可按通道使用线性校准系数，把原始 ADC 码换算成显示值，使用 QCustomPlot 缩放和查看多路波形。历史 DAT/INI 文件有单独的 CSV 导出流程。</p>
+        </div>
+      </section>
+      <section class="detail-section" id="interface" aria-labelledby="heading-interface">
+        <div class="prose">
+          <h2 id="heading-interface">上位机界面</h2>
+          <p>左侧配置触发和采集参数、查看运行日志，右侧选择通道并显示波形。界面演示使用软件自己的记录回放入口读取合成样本。</p>
+        </div>
+      <figure class="figure figure-image host-figure">
+        <a class="figure-link" href="../assets/software/qt-udp-daq/host-ui.png" target="_blank" rel="noopener" aria-label="Qt 上位机的完整主界面，包含工具栏、输入设置、日志、通道控制和四路波形，查看原图，新窗口">
+          <img src="../assets/software/qt-udp-daq/host-ui.png" width="1680" height="1030" alt="Qt 上位机的完整主界面，包含工具栏、输入设置、日志、通道控制和四路波形" loading="lazy" decoding="async">
+          <span aria-hidden="true">查看原图 ↗</span>
+        </a>
+        <figcaption>Qt 原生界面的离线演示。四路波形来自合成记录。</figcaption>
+      </figure>
+      </section>
+      <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">交流这个项目</h2>
+          <p>欢迎在 GitHub 讨论区交流采集软件、板卡配套或具体的数据回读需求。</p>
+        </div>
+        <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>工程笔记</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
