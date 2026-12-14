@@ -11,14 +11,15 @@
     const source = card.dataset.previewImage || cover?.getAttribute('src');
     if (!title || !source) continue;
 
-    const slide = document.createElement('figure');
+    const slide = document.createElement('a');
+    slide.href = card.href;
     slide.className = 'preview-slide';
     const image = document.createElement('img');
     image.loading = slides.length ? 'lazy' : 'eager';
     image.decoding = 'async';
     image.src = source;
-    image.alt = title + '的项目展示图';
-    const caption = document.createElement('figcaption');
+    image.alt = '';
+    const caption = document.createElement('span');
     caption.className = 'preview-caption';
     caption.textContent = title;
     slide.append(image, caption);
@@ -53,6 +54,9 @@
 
   function updateCounter() {
     selectedSlide = currentSlide();
+    slides.forEach((slide, index) => {
+      slide.tabIndex = index === selectedSlide ? 0 : -1;
+    });
     const position = (selectedSlide + 1) + ' / ' + slides.length;
     if (counter.textContent !== position) counter.textContent = position;
   }
@@ -70,7 +74,7 @@
 
   function schedule() {
     clearTimeout(timer);
-    const reading = document.activeElement === track ||
+    const reading = track.contains(document.activeElement) ||
       (hoverPointer.matches && track.matches(':hover'));
     if (!playing || !visible || document.hidden || reading) return;
 
@@ -100,9 +104,12 @@
   track.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    browse(event.key === 'ArrowLeft' ? -1 : 1);
+    const direction = event.key === 'ArrowLeft' ? -1 : 1;
+    const next = (currentSlide() + direction + slides.length) % slides.length;
+    browse(direction);
+    slides[next].focus({ preventScroll: true });
   });
-  for (const event of ['pointerenter', 'pointerleave', 'pointerdown', 'focus', 'blur']) {
+  for (const event of ['pointerenter', 'pointerleave', 'pointerdown', 'focusin', 'focusout']) {
     track.addEventListener(event, schedule);
   }
   document.addEventListener('visibilitychange', schedule);
@@ -133,7 +140,7 @@
     window.addEventListener('resize', alignSlide);
   }
 
-  track.tabIndex = 0;
+  track.setAttribute('role', 'group');
   track.setAttribute('aria-label', '用左右方向键切换项目展示图');
   controls.hidden = false;
   updateCounter();

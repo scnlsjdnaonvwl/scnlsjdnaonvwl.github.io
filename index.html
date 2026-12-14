@@ -6,9 +6,9 @@
   <meta name="description" content="记录我的 FPGA 工程、自绘 PCB 数据采集卡、上位机软件和 ESP32 作品，包含流程框图、软件界面和实物照片。">
   <meta name="theme-color" content="#112638">
   <title>WEN的个人博客 · FPGA、PCB、上位机软件与 ESP32 作品集</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="motion.js" defer></script>
-  <script src="project-carousel.js" defer></script>
+  <script src="project-carousel.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -31,6 +31,19 @@
         <div class="hero-text">
           <h1 id="home-title">WEN的个人博客</h1>
           <p>此博客记录本人硕士期间所做过的 FPGA 工程、自绘 PCB 数据采集卡、上位机软件和 ESP32 终端。点开各个项目，可查看各项目的流程框图、板卡图纸、软件界面或实物照片。欢迎交流！</p>
+          <section class="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">技术能力概览</h2>
+            <dl>
+              <dt>FPGA 开发</dt><dd>Verilog、Vivado、跨时钟域、时序约束</dd>
+              <dt>高速采集</dt><dd>ADC / DAC、JESD204B、LVDS、DDR3</dd>
+              <dt>数据传输</dt><dd>PCIe / XDMA、千兆与万兆以太网、USB 3.0</dd>
+              <dt>硬件设计</dt><dd>嘉立创 EDA、原理图、PCB 布局布线</dd>
+              <dt>上位机</dt><dd>C++、Qt、Python、波形显示与分析</dd>
+              <dt>嵌入式</dt><dd>ESP32、ESP-IDF、Wi-Fi、BLE、I²S</dd>
+              <dt>结构设计</dt><dd>Fusion 360、参数化建模、3D 打印</dd>
+              <dt>仪器联调</dt><dd>示波器、信号发生器、SCPI、VISA</dd>
+            </dl>
+          </section>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">FPGA 作品集 <span aria-hidden="true">↓</span></a>
             <a class="hero-contact" href="#pcb-projects">PCB 作品集 <span aria-hidden="true">↓</span></a>
@@ -41,10 +54,10 @@
         </div>
         <div class="hero-preview" role="region" aria-label="项目图片" aria-roledescription="轮播">
           <div class="preview-track" id="project-preview-track">
-            <figure class="preview-slide">
-              <img src="assets/optical-acquisition-flow-public.png" width="3840" height="3690" alt="双通道 2.5 GS/s 万兆光口采集卡流程框图" decoding="async">
-              <figcaption class="preview-caption">双通道 2.5 GS/s 万兆光口采集卡</figcaption>
-            </figure>
+            <a class="preview-slide" href="projects/optical-acquisition.html">
+              <img src="assets/optical-acquisition-flow-public.png" width="3840" height="3690" alt="" decoding="async">
+              <span class="preview-caption">双通道 2.5 GS/s 万兆光口采集卡</span>
+            </a>
           </div>
           <div class="preview-controls" role="group" aria-label="图片轮播控制" hidden>
             <button type="button" class="preview-step" data-step="-1" aria-controls="project-preview-track">上一张</button>
