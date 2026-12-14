@@ -40,7 +40,7 @@
       </div>
     </div>
     <article class="wrap article">
-      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">公共 PCIe 与业务逻辑</a><a href="#boards">八个板卡工程的功能</a><a href="#schematics">底板原理图</a><a href="#flow">采集、保护和通信流程</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">公共 PCIe 与业务逻辑</a><a href="#boards">八个板卡工程的功能</a><a href="#schematics">底板原理图</a><a href="#schematic-pdf">完整 PDF</a><a href="#flow">采集、保护和通信流程</a></nav>
     <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
       <div class="prose">
         <h2 id="heading-architecture">公共 PCIe 与业务逻辑</h2>
@@ -75,35 +75,35 @@
       <div class="prose"><p>八个 FPGA 工程共用一套主机寄存器访问方式。下面选取三块板的电路，分别看寄存器写入如何改变模拟输出、外部开关状态如何读回，以及 PWM 和串口信号如何接到外部设备。</p></div>
       <div class="board-figures">
         <figure class="figure">
-          <a class="figure-link" href="../assets/fpga-schematics/pxie-dac.png" target="_blank" rel="noopener" aria-label="PXIe-A5676 模拟量输出板 · 第 4 页，新窗口查看高清局部">
-            <img src="../assets/fpga-schematics/pxie-dac.webp" width="899" height="651" loading="lazy" decoding="async" alt="PXIe-A5676 模拟量输出板 · 第 4 页">
+          <a class="figure-link" href="../assets/fpga-schematics/pxie-dac.png" target="_blank" rel="noopener" aria-label="PXIe-A5676 模拟量输出板 · 第4页，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/pxie-dac.webp" width="899" height="651" loading="lazy" decoding="async" alt="PXIe-A5676 模拟量输出板 · 第4页">
             <span aria-hidden="true">查看高清局部 ↗</span>
           </a>
-          <figcaption>PXIe-A5676 模拟量输出板 · 第 4 页。FPGA 通过 DA_SYNC、DA_SCLK 和 DA_SDI 写入 AD5676R，图右的八路输出分别对应可设置的模拟通道。</figcaption>
+          <figcaption>PXIe-A5676 模拟量输出板 · 第4页。FPGA 通过 DA_SYNC、DA_SCLK 和 DA_SDI 写入 AD5676R，图右的八路输出分别对应可设置的模拟通道。</figcaption>
         </figure>
         <figure class="figure">
-          <a class="figure-link" href="../assets/fpga-schematics/pxie-din.png" target="_blank" rel="noopener" aria-label="PXIe-D3201 数字量输入板 · 第 2 页，新窗口查看高清局部">
-            <img src="../assets/fpga-schematics/pxie-din.webp" width="900" height="526" loading="lazy" decoding="async" alt="PXIe-D3201 数字量输入板 · 第 2 页">
+          <a class="figure-link" href="../assets/fpga-schematics/pxie-din.png" target="_blank" rel="noopener" aria-label="PXIe-D3201 数字量输入板 · 第2页，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/pxie-din.webp" width="900" height="526" loading="lazy" decoding="async" alt="PXIe-D3201 数字量输入板 · 第2页">
             <span aria-hidden="true">查看高清局部 ↗</span>
           </a>
-          <figcaption>PXIe-D3201 数字量输入板 · 第 2 页。图中两路输入经过限流电阻和 CT817C 光耦，转换到 3.3 V 逻辑侧。FPGA 汇集 32 路输入状态供主机读取。</figcaption>
+          <figcaption>PXIe-D3201 数字量输入板 · 第2页。图中两路输入经过限流电阻和 CT817C 光耦，转换到 3.3 V 逻辑侧。FPGA 汇集 32 路输入状态供主机读取。</figcaption>
         </figure>
       </div>
       <div class="prose"><p>PXIe-C2342 混合通信板同时提供八路 PWM 和三路半双工 RS485。下图分别选取前四路 PWM 的隔离电路和第一路串口的收发电路。</p></div>
       <div class="board-figures">
         <figure class="figure">
-          <a class="figure-link" href="../assets/fpga-schematics/pxie-pwm.png" target="_blank" rel="noopener" aria-label="PXIe-C2342 · 第 3 页，PWM 数字隔离，新窗口查看高清局部">
-            <img src="../assets/fpga-schematics/pxie-pwm.webp" width="899" height="800" loading="lazy" decoding="async" alt="PXIe-C2342 · 第 3 页，PWM 数字隔离">
+          <a class="figure-link" href="../assets/fpga-schematics/pxie-pwm.png" target="_blank" rel="noopener" aria-label="PXIe-C2342 · 第3页，PWM 数字隔离，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/pxie-pwm.webp" width="899" height="800" loading="lazy" decoding="async" alt="PXIe-C2342 · 第3页，PWM 数字隔离">
             <span aria-hidden="true">查看高清局部 ↗</span>
           </a>
-          <figcaption>PXIe-C2342 · 第 3 页，PWM 数字隔离。每片 ISO7720 传递两路 PWM，左侧接 FPGA 的 3.3 V 信号，右侧接输出级。</figcaption>
+          <figcaption>PXIe-C2342 · 第3页，PWM 数字隔离。每片 ISO7720 传递两路 PWM，左侧接 FPGA 的 3.3 V 信号，右侧接输出级。</figcaption>
         </figure>
         <figure class="figure">
-          <a class="figure-link" href="../assets/fpga-schematics/pxie-rs485.png" target="_blank" rel="noopener" aria-label="PXIe-C2342 · 第 5 页，第一路串口，新窗口查看高清局部">
-            <img src="../assets/fpga-schematics/pxie-rs485.webp" width="900" height="230" loading="lazy" decoding="async" alt="PXIe-C2342 · 第 5 页，第一路串口">
+          <a class="figure-link" href="../assets/fpga-schematics/pxie-rs485.png" target="_blank" rel="noopener" aria-label="PXIe-C2342 · 第5页，第一路串口，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/pxie-rs485.webp" width="900" height="230" loading="lazy" decoding="async" alt="PXIe-C2342 · 第5页，第一路串口">
             <span aria-hidden="true">查看高清局部 ↗</span>
           </a>
-          <figcaption>PXIe-C2342 · 第 5 页，第一路串口。图纸给出 RS485 和 RS422 接法，当前工程使用半双工 RS485，发送状态机控制收发方向。</figcaption>
+          <figcaption>PXIe-C2342 · 第5页，第一路串口。图纸给出 RS485 和 RS422 接法，当前工程使用半双工 RS485，发送状态机控制收发方向。</figcaption>
         </figure>
       </div>
     </section>
@@ -120,6 +120,14 @@
         </a>
         <figcaption>PXIe 主机事务、模拟和数字量处理及串口通信的详细流程图</figcaption>
       </figure>
+    </section>
+    <section id="schematic-pdf" class="detail-section" aria-labelledby="heading-pdf">
+      <div class="prose"><h2 id="heading-pdf">完整原理图 PDF</h2></div>
+      <div class="hero-actions">
+        <a class="button button-dark" href="../assets/fpga-schematics/pxie-analog-output.pdf" target="_blank" rel="noopener">查看模拟量输出板 PDF（11 页） <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" href="../assets/fpga-schematics/pxie-digital-input.pdf" target="_blank" rel="noopener">查看数字量输入板 PDF（9 页） <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" href="../assets/fpga-schematics/pxie-communication.pdf" target="_blank" rel="noopener">查看混合通信板 PDF（12 页） <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
     <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
       <div>

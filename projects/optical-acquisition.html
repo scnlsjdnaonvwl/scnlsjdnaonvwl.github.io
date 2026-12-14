@@ -40,7 +40,7 @@
       </div>
     </div>
     <article class="wrap article">
-      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">双链路并行采集</a><a href="#schematics">底板原理图</a><a href="#window">为什么按窗口存储</a><a href="#readback">分块读取、校验与补读</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">双链路并行采集</a><a href="#schematics">底板原理图</a><a href="#schematic-pdf">完整 PDF</a><a href="#window">为什么按窗口存储</a><a href="#readback">分块读取、校验与补读</a></nav>
     <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
       <div class="prose">
         <h2 id="heading-architecture">双链路并行采集</h2>
@@ -59,18 +59,18 @@
       <div class="prose"><h2 id="heading-schematics">底板原理图 · 从 AD9625 到 SFP+</h2></div>
       <div class="prose"><p>V1.1 采集底板负责模拟输入、采样时钟和光口连接。Virtex-7 核心板接收两片 AD9625 的数据，先写入两组 DDR3，再按主机请求通过 SFP+ 读回。采样和传输分开进行，万兆口不需要实时承载两路 ADC 的全部原始数据。</p></div>
         <figure class="figure">
-          <a class="figure-link" href="../assets/fpga-schematics/optical-adc.png" target="_blank" rel="noopener" aria-label="第 1 页 · A 路 AD9625 的采样时钟、SYSREF 和高速串行输出，新窗口查看高清局部">
-            <img src="../assets/fpga-schematics/optical-adc.webp" width="1200" height="1008" loading="lazy" decoding="async" alt="第 1 页 · A 路 AD9625 的采样时钟、SYSREF 和高速串行输出">
+          <a class="figure-link" href="../assets/fpga-schematics/optical-adc.png" target="_blank" rel="noopener" aria-label="第1页 · A 路 AD9625 的采样时钟、SYSREF 和高速串行输出，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/optical-adc.webp" width="1200" height="1008" loading="lazy" decoding="async" alt="第1页 · A 路 AD9625 的采样时钟、SYSREF 和高速串行输出">
             <span aria-hidden="true">查看高清局部 ↗</span>
           </a>
-          <figcaption>第 1 页 · A 路 AD9625 的采样时钟、SYSREF 和高速串行输出。图中列出了芯片的串行输出引脚，当前 FPGA 工程每片 ADC 使用六条 JESD204B 通道。</figcaption>
+          <figcaption>第1页 · A 路 AD9625 的采样时钟、SYSREF 和高速串行输出。图中列出了芯片的串行输出引脚，当前 FPGA 工程每片 ADC 使用六条 JESD204B 通道。</figcaption>
         </figure>
         <figure class="figure">
-          <a class="figure-link" href="../assets/fpga-schematics/optical-sfp.png" target="_blank" rel="noopener" aria-label="第 4 页 · SFP+ 模块接口，新窗口查看高清局部">
-            <img src="../assets/fpga-schematics/optical-sfp.webp" width="1199" height="433" loading="lazy" decoding="async" alt="第 4 页 · SFP+ 模块接口">
+          <a class="figure-link" href="../assets/fpga-schematics/optical-sfp.png" target="_blank" rel="noopener" aria-label="第4页 · SFP+ 模块接口，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/optical-sfp.webp" width="1199" height="433" loading="lazy" decoding="async" alt="第4页 · SFP+ 模块接口">
             <span aria-hidden="true">查看高清局部 ↗</span>
           </a>
-          <figcaption>第 4 页 · SFP+ 模块接口。高速收发差分对承载数据，旁边的低速信号用于模块控制和状态读取。主机通过同一光口发出读块请求并接收返回的数据。</figcaption>
+          <figcaption>第4页 · SFP+ 模块接口。高速收发差分对承载数据，旁边的低速信号用于模块控制和状态读取。主机通过同一光口发出读块请求并接收返回的数据。</figcaption>
         </figure>
     </section>
     <section id="window" class="detail-section" aria-labelledby="heading-window">
@@ -93,6 +93,12 @@
         </a>
         <figcaption>万兆光口采集任务的双路启动、存储、分块读取和校验流程图</figcaption>
       </figure>
+    </section>
+    <section id="schematic-pdf" class="detail-section" aria-labelledby="heading-pdf">
+      <div class="prose"><h2 id="heading-pdf">完整原理图 PDF</h2></div>
+      <div class="hero-actions">
+        <a class="button button-dark" href="../assets/fpga-schematics/optical-acquisition.pdf" target="_blank" rel="noopener">查看完整原理图 PDF（8 页） <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
     <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
       <div>

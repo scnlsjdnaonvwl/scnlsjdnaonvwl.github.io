@@ -40,7 +40,7 @@
       </div>
     </div>
     <article class="wrap article">
-      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">四路源同步接收</a><a href="#schematics">底板原理图</a><a href="#buffer">抽取、搬运与环形缓存</a><a href="#trigger">触发后如何定位波形</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">四路源同步接收</a><a href="#schematics">底板原理图</a><a href="#schematic-pdf">完整 PDF</a><a href="#buffer">抽取、搬运与环形缓存</a><a href="#trigger">触发后如何定位波形</a></nav>
     <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
       <div class="prose">
         <h2 id="heading-architecture">四路源同步接收</h2>
@@ -57,15 +57,15 @@
     </section>
     <section id="schematics" class="detail-section" aria-labelledby="heading-schematics">
       <div class="prose"><h2 id="heading-schematics">底板原理图 · 七对差分线如何传送 14 位样点</h2></div>
-      <div class="prose"><p>在《200M(1)》第 8 页，第一片 ADS4249 接收前两路模拟信号，第二片负责另外两路。以第一片的 A 通道为例，DA0_1 这一对差分线在时钟的两个边沿各传一位。七对数据线合起来，每个时钟周期正好传送一个 14 位样点。</p></div>
+      <div class="prose"><p>在原理图第8页，第一片 ADS4249 接收前两路模拟信号，第二片负责另外两路。以第一片的 A 通道为例，DA0_1 这一对差分线在时钟的两个边沿各传一位。七对数据线合起来，每个时钟周期正好传送一个 14 位样点。</p></div>
         <figure class="figure">
-          <a class="figure-link" href="../assets/fpga-schematics/scope-adc.png" target="_blank" rel="noopener" aria-label="第 8 页 · U48 的 A、B 两组 LVDS 数据与 CLKOUT 差分时钟，新窗口查看高清局部">
-            <img src="../assets/fpga-schematics/scope-adc.webp" width="1199" height="855" loading="lazy" decoding="async" alt="第 8 页 · U48 的 A、B 两组 LVDS 数据与 CLKOUT 差分时钟">
+          <a class="figure-link" href="../assets/fpga-schematics/scope-adc.png" target="_blank" rel="noopener" aria-label="第8页 · U48 的 A、B 两组 LVDS 数据与 CLKOUT 差分时钟，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/scope-adc.webp" width="1199" height="855" loading="lazy" decoding="async" alt="第8页 · U48 的 A、B 两组 LVDS 数据与 CLKOUT 差分时钟">
             <span aria-hidden="true">查看高清局部 ↗</span>
           </a>
-          <figcaption>第 8 页 · U48 的 A、B 两组 LVDS 数据与 CLKOUT 差分时钟。两片 ADC 各有自己的 CLKOUT，FPGA 分别扫描输入延时，为每组信号选择稳定的采样位置。</figcaption>
+          <figcaption>第8页 · U48 的 A、B 两组 LVDS 数据与 CLKOUT 差分时钟。两片 ADC 各有自己的 CLKOUT，FPGA 分别扫描输入延时，为每组信号选择稳定的采样位置。</figcaption>
         </figure>
-      <div class="prose"><p>版本说明：底板图第 9 页的时钟芯片标为 LMK04821，工程中的时钟配置模块名为 lmk04828_Ctrl。两处标注不同，不能仅凭模块名确定实装芯片。</p></div>
+      <div class="prose"><p>版本说明：原理图第9页的时钟芯片标为 LMK04821，工程中的时钟配置模块名为 lmk04828_Ctrl。两处标注不同，不能仅凭模块名确定实装芯片。</p></div>
     </section>
     <section id="buffer" class="detail-section" aria-labelledby="heading-buffer">
       <div class="prose">
@@ -87,6 +87,12 @@
         </a>
         <figcaption>示波器上电、接口训练、触发定位、DDR3 写入和 PCIe 回读的详细流程图</figcaption>
       </figure>
+    </section>
+    <section id="schematic-pdf" class="detail-section" aria-labelledby="heading-pdf">
+      <div class="prose"><h2 id="heading-pdf">完整原理图 PDF</h2></div>
+      <div class="hero-actions">
+        <a class="button button-dark" href="../assets/fpga-schematics/oscilloscope.pdf" target="_blank" rel="noopener">查看完整原理图 PDF（13 页） <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
     <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
       <div>
