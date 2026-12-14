@@ -12,7 +12,7 @@
     if (!title || !source) continue;
 
     const slide = document.createElement('a');
-    slide.href = card.href;
+    slide.href = card.href || card.querySelector('.card-links a').href;
     slide.className = 'preview-slide';
     const image = document.createElement('img');
     image.loading = slides.length ? 'lazy' : 'eager';

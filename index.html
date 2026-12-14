@@ -6,9 +6,9 @@
   <meta name="description" content="记录我的 FPGA 工程、自绘 PCB 数据采集卡、上位机软件和 ESP32 作品，包含流程框图、软件界面和实物照片。">
   <meta name="theme-color" content="#112638">
   <title>WEN的个人博客 · FPGA、PCB、上位机软件与 ESP32 作品集</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script src="motion.js" defer></script>
-  <script src="project-carousel.js?v=2" defer></script>
+  <script src="project-carousel.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -165,30 +165,32 @@
     <section class="portfolio-section" id="esp32-projects" aria-labelledby="esp32-projects-title">
       <div class="section-head"><h2 id="esp32-projects-title">ESP32 作品集</h2><p>从自绘 PCB 到固件和 3D 打印装配。</p></div>
       <div class="project-grid board-grid">
-        <a class="project-card" href="projects/esp32-desktop-terminal.html" aria-labelledby="card-esp32-desktop">
+        <article class="project-card" aria-labelledby="card-esp32-desktop">
           <div class="project-cover"><img src="assets/esp32/desktop-architecture.png" width="1640" height="1030" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">自绘核心板与底板</p>
             <h3 id="card-esp32-desktop">ESP32 桌面终端</h3>
             <p class="project-summary">三键 OLED 小终端，可计时、调灯和查看中文留言，配套 Windows 频谱工具与蓝牙媒体遥控。</p>
             <ul class="project-tags" aria-label="技术关键词"><li>ESP-IDF</li><li>I²C OLED</li><li>Wi-Fi / BLE</li></ul>
-            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+            <div class="card-links">
+              <a href="projects/esp32-desktop-terminal.html" aria-label="ESP32 桌面终端项目详情">项目详情 <span aria-hidden="true">→</span></a>
+              <a href="https://github.com/scnlsjdnaonvwl/esp32-desktop-terminal" aria-label="ESP32 桌面终端 GitHub 仓库">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </a>
-        <a class="project-card" href="projects/esp32-s3-xiaozhi-terminal.html" aria-labelledby="card-esp32-s3">
+        </article>
+        <article class="project-card" aria-labelledby="card-esp32-s3">
           <div class="project-cover"><img src="assets/esp32/s3-architecture.png" width="1640" height="1030" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">自绘载板与语音交互</p>
             <h3 id="card-esp32-s3">ESP32-S3 小智语音终端</h3>
             <p class="project-summary">把麦克风、TFT 和扬声器集成到自绘底板，通过 PTT 或本地唤醒与小智对话。</p>
             <ul class="project-tags" aria-label="技术关键词"><li>ESP32-S3</li><li>I²S / Opus</li><li>WebSocket</li></ul>
-            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+            <div class="card-links">
+              <a href="projects/esp32-s3-xiaozhi-terminal.html" aria-label="ESP32-S3 小智语音终端项目详情">项目详情 <span aria-hidden="true">→</span></a>
+              <a href="https://github.com/scnlsjdnaonvwl/esp32-s3-xiaozhi-terminal" aria-label="ESP32-S3 小智语音终端 GitHub 仓库">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </a>
-      </div>
-      <div class="hero-actions">
-        <a class="back-link" href="https://github.com/scnlsjdnaonvwl/esp32-desktop-terminal">桌面终端 GitHub 仓库 <span aria-hidden="true">↗</span></a>
-        <a class="back-link" href="https://github.com/scnlsjdnaonvwl/esp32-s3-xiaozhi-terminal">小智语音终端 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
     <section class="portfolio-section" id="debug-tools" aria-labelledby="debug-tools-title">

@@ -234,6 +234,19 @@ img { display: block; width: 100%; height: auto; }
 .card-action { width: 100%; margin-top: auto; padding-top: 0.45rem; color: var(--accent); font-size: 0.88rem; font-weight: 730; display: flex; justify-content: space-between; }
 .card-action span { font-size: 1.1rem; }
 .project-card:hover .card-action { text-decoration: underline; text-underline-offset: 0.22em; }
+article.project-card { position: relative; }
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  width: 100%;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+.card-links a { padding: 0.65rem 0 0.25rem; color: var(--accent); font-size: 0.88rem; font-weight: 730; text-decoration: none; }
+.card-links a:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+.card-links a:first-child::after { content: ""; position: absolute; inset: 0; }
+.card-links a:last-child { position: relative; }
 .feature-card { grid-column: span 2; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); grid-template-rows: 1fr; }
 .feature-card .project-cover {
   height: auto;
