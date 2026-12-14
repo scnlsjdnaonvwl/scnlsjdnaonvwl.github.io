@@ -8,6 +8,16 @@
   <title>ESP32-S3 小智语音终端 · WEN的个人博客</title>
   <link rel="stylesheet" href="../styles.css?v=7">
   <script src="../motion.js" defer></script>
+  <style>
+    .mail-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; list-style: none; margin: 0; padding: 1.25rem; background: #f3f7f6; }
+    .mail-flow li { position: relative; border: 1px solid var(--line); border-radius: 9px; padding: 1rem; background: white; color: #324958; font-size: .92rem; }
+    .mail-flow strong { display: block; color: var(--accent); margin-bottom: .4rem; }
+    .mail-flow li + li::before { content: "→"; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); width: 2rem; text-align: center; font-size: 1.2rem; color: var(--accent); }
+    @media (max-width: 900px) {
+      .mail-flow { grid-template-columns: 1fr; }
+      .mail-flow li + li::before { content: "↓"; left: 50%; top: -1rem; transform: translate(-50%, -50%); }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -44,7 +54,8 @@
     <article class="wrap article board-article">
       <nav class="article-nav" aria-label="本页章节">
         <a href="#architecture">语音与回复流程</a>
-        <a href="#deployment">设备与服务</a>
+        <a href="#mail">MCP 邮件服务</a>
+        <a href="#deployment">外设扩展与局域网控制</a>
         <a href="#board-design">原理图与 PCB</a>
         <a href="#enclosure-design">3D 打印外壳</a>
         <a href="#gallery">成品实拍</a>
@@ -63,11 +74,39 @@
           <figcaption>设备负责唤醒、音频编解码和显示，小智官方服务负责语音识别与对话回复。</figcaption>
         </figure>
       </section>
+      <section class="detail-section" id="mail" aria-labelledby="mail-title">
+        <div class="prose">
+          <h2 id="mail-title">MCP 邮件服务</h2>
+          <p>比如说出“给小王写封邮件，告诉他采集卡已经调通了”，小智会先起草邮件。我可以在终端的 TFT 或局域网页面上核对收件人、主题和正文，再单独说一句“确认发送”。</p>
+          <p>我把邮件服务部署在同一局域网的 Windows 电脑上。Python 程序通过小智官方 MCP 接入点接收工具调用，用本机通讯录匹配姓名或别名。电脑通过设备 ID 和配对密钥与终端通信，邮箱授权码保存在电脑端。</p>
+        </div>
+        <figure class="figure">
+          <ol class="mail-flow" aria-label="语音邮件处理流程">
+            <li><strong>01　语音输入</strong>ESP32-S3 采集语音，小智识别写信请求并调用邮件工具。</li>
+            <li><strong>02　生成草稿</strong>电脑匹配联系人、保存草稿。按要求拍照时，把终端回传的 JPEG 附在这一版草稿上。</li>
+            <li><strong>03　核对并确认</strong>终端显示草稿。用户另起一轮说“确认发送”，设备核对口令与草稿版本。</li>
+            <li><strong>04　发送邮件</strong>电脑通过 QQ 邮箱 SMTP 发出已确认的正文和附件，发送时不再拍照。</li>
+          </ol>
+          <figcaption>修改草稿、重拍或移除照片后，旧确认失效，需重新核对并确认。抓拍失败时，服务会报错，不会自动改发纯文字邮件。</figcaption>
+        </figure>
+        <div class="prose">
+          <p>文字邮件已完成联调。照片附件已在源码中实现，当前版本尚未重新用实板验证带照片的邮件能否成功发出。</p>
+          <div class="hero-actions">
+            <a class="back-link" href="https://github.com/scnlsjdnaonvwl/esp32-s3-xiaozhi-terminal/tree/main/mcp_mail">邮件服务源码与部署说明 ↗</a>
+            <a class="back-link" href="https://github.com/scnlsjdnaonvwl/esp32-s3-xiaozhi-terminal/blob/main/firmware/main/mail_bridge.c">终端邮件接口源码 ↗</a>
+          </div>
+        </div>
+      </section>
       <section class="detail-section" id="deployment" aria-labelledby="deployment-title">
         <div class="prose">
-          <h2 id="deployment-title">载板、外壳与扩展</h2>
-          <p>我为现成的核心板和外设绘制四层载板，并设计了可拆装的打印外壳。上盖留出显示窗、麦克风和按键开口，扬声器固定在上盖，侧面可以接电源和外接摄像头。</p>
-          <p>设备连上 Wi-Fi 后完成小智绑定。同网段浏览器也可查看状态、操作灯光与文字对话。后续固件加入设备端 MCP 灯效、USB 摄像头预览与抓拍。可选的邮件服务在局域网电脑上运行，负责草稿和发信，终端负责显示草稿或提供照片。</p>
+          <h2 id="deployment-title">外设扩展与局域网控制</h2>
+          <p>我为核心板和外设绘制了四层载板，设计了可拆装的打印外壳。上盖留出显示窗、麦克风和按键开口，扬声器固定在上盖，侧面可接电源和摄像头。</p>
+          <ul class="board-flow">
+            <li><strong>按键与指示灯</strong>　底板通过 MCP23017 扩展输入输出，读取按键状态并控制指示灯。</li>
+            <li><strong>语音灯控</strong>　小智通过设备端 MCP 工具控制核心板上的 RGB 灯，可以调颜色、亮度和灯效速度。</li>
+            <li><strong>摄像头</strong>　USB-A 接口可外接 UVC 摄像头，支持实时预览和单帧抓拍。即使预览关闭，邮件服务也能按请求临时启动摄像头，拍完恢复原来的预览状态。</li>
+            <li><strong>局域网网页</strong>　设备连上 Wi-Fi 并完成小智绑定后，同网段的浏览器可以查看设备状态、控制灯光、进行文字对话和核对邮件草稿。</li>
+          </ul>
         </div>
       </section>
       <section class="detail-section esp32-design-boards" id="board-design" aria-labelledby="board-design-title">
