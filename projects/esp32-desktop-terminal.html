@@ -8,6 +8,16 @@
   <title>ESP32 桌面终端 · WEN的个人博客</title>
   <link rel="stylesheet" href="../styles.css?v=7">
   <script src="../motion.js" defer></script>
+  <style>
+    .spectrum-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; list-style: none; margin: 0; padding: 1.25rem; background: #f3f7f6; }
+    .spectrum-flow li { position: relative; border: 1px solid var(--line); border-radius: 9px; padding: 1rem; background: white; color: #324958; font-size: .92rem; }
+    .spectrum-flow strong { display: block; color: var(--accent); margin-bottom: .4rem; }
+    .spectrum-flow li + li::before { content: "→"; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); width: 2rem; text-align: center; font-size: 1.2rem; color: var(--accent); }
+    @media (max-width: 900px) {
+      .spectrum-flow { grid-template-columns: 1fr; }
+      .spectrum-flow li + li::before { content: "↓"; left: 50%; top: -1rem; transform: translate(-50%, -50%); }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -45,6 +55,7 @@
       <nav class="article-nav" aria-label="本页章节">
         <a href="#hardware">系统结构</a>
         <a href="#functions">本地与联网功能</a>
+        <a href="#spectrum">Windows 音频频谱工具</a>
         <a href="#board-design">原理图与 PCB</a>
         <a href="#enclosure-design">3D 打印外壳</a>
         <a href="#gallery">成品实拍</a>
@@ -68,7 +79,36 @@
           <h2 id="functions-title">从板上菜单到局域网</h2>
           <p>三个按键可进入时钟、秒表、番茄钟和反应小游戏。时钟联网后同步时间，秒表和番茄钟退出页面后仍可计时。</p>
           <p>同一个局域网里的手机或电脑可以打开终端网页，精确调节 RGB 的颜色和亮度，或提交中文留言。OLED 会同步状态，并按段显示留言。另有一个小智短文本实验入口，板端连接官方服务，收到回复后在 OLED 上分页。</p>
-          <p>Windows 工具采集电脑正在播放的音频，把 16 段频谱经 Wi-Fi 发给终端，由 OLED 和灯光显示。蓝牙媒体遥控由板端按键独立触发，可向已配对的手机或电脑发送播放、切歌和音量命令。</p>
+          <p>蓝牙媒体遥控可以独立使用。终端按键通过 BLE 向已配对的手机或电脑发送播放、切歌和音量命令，无需启动电脑端的频谱工具。</p>
+        </div>
+      </section>
+      <section class="detail-section" id="spectrum" aria-labelledby="spectrum-title">
+        <div class="prose">
+          <h2 id="spectrum-title">Windows 音频频谱工具</h2>
+          <p>电脑播放音乐时，进入终端的 MUSIC 页面，OLED 就会显示随音乐起伏的频谱。三颗 LED 分别响应低、中、高频，板载 RGB 灯根据各频段的强度混色。</p>
+          <p>我把音频分析放在 Windows 端，用 Python 从系统播放设备读取声音。原始音频只在电脑内存中处理，程序不保存录音，ESP32 只接收频谱和电平等数据。</p>
+        </div>
+        <figure class="figure">
+          <ol class="spectrum-flow" aria-label="从电脑播放音频到终端显示频谱">
+            <li><strong>01　回环采集</strong>通过 WASAPI 读取扬声器或耳机正在播放的音频，无需麦克风。</li>
+            <li><strong>02　频谱分析</strong>对各声道分别加汉宁窗，做 4096 点 FFT，再合并声道能量，按对数频率划分为 16 段。</li>
+            <li><strong>03　局域网传输</strong>电脑按每秒 25 帧的目标速率发送 UDP 数据，每帧包含 16 段强度和整体电平。</li>
+            <li><strong>04　显示与灯效</strong>ESP32 校验会话标识和帧序号，丢弃过期数据，用最新一帧刷新 OLED 和灯光。</li>
+          </ol>
+          <figcaption>每帧的 UDP 载荷为 29 字节，包括 4 字节标识、4 字节会话令牌、4 字节序号、16 字节频段强度和 1 字节电平。</figcaption>
+        </figure>
+        <div class="prose">
+          <h3>连接与操作</h3>
+          <ol class="board-flow">
+            <li>将电脑和已烧录固件的终端接入能互访的同一局域网。USB 只需供电，在 OLED 的 WIFI 页面查看终端 IP。</li>
+            <li>首次使用时，在 <code>firmware/pc_tools</code> 目录下用 Python 3.11 创建 <code>.venv</code> 虚拟环境，并在其中安装 <code>requirements.txt</code> 列出的依赖。双击 <code>start_music.cmd</code>，填入终端 IP，点击“开始”。</li>
+            <li>进入 MUSIC 页面并在电脑上播放声音。按 K1 切换柱状图、镜像和三频段视图，按 K2 调整灵敏度，按 K3 返回菜单。</li>
+          </ol>
+          <p>电脑通过 HTTP 查询终端的页面状态。退出 MUSIC 后，工具自动暂停采集和发送，再次进入时恢复。也可以勾选“模拟频谱”，不采集声音就能测试网络和显示。</p>
+          <div class="hero-actions">
+            <a class="back-link" href="https://github.com/scnlsjdnaonvwl/esp32-desktop-terminal/tree/main/firmware/pc_tools">Windows 工具源码与使用说明 ↗</a>
+            <a class="back-link" href="https://github.com/scnlsjdnaonvwl/esp32-desktop-terminal/blob/main/firmware/main/music_stream.cpp">ESP32 频谱接收源码 ↗</a>
+          </div>
         </div>
       </section>
       <section class="detail-section esp32-design-boards" id="board-design" aria-labelledby="board-design-title">
