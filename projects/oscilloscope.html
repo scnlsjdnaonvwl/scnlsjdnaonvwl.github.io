@@ -40,11 +40,11 @@
       </div>
     </div>
     <article class="wrap article">
-      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">四路源同步接收</a><a href="#buffer">抽取、搬运与环形缓存</a><a href="#trigger">触发后如何定位波形</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">四路源同步接收</a><a href="#schematics">底板原理图</a><a href="#buffer">抽取、搬运与环形缓存</a><a href="#trigger">触发后如何定位波形</a></nav>
     <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
       <div class="prose">
         <h2 id="heading-architecture">四路源同步接收</h2>
-        <p>前端由四路可编程增益链路和两片 ADS4249 组成。FPGA 通过 SPI 配置 LMK04828、ADC、模拟前端和 DAC。每通道的七对 LVDS 经双沿采样恢复为 14 位并行值。</p>
+        <p>前端由四路可编程增益链路和两片 ADS4249 组成。FPGA 通过 SPI 配置时钟芯片、ADC、模拟前端和 DAC。每通道的七对 LVDS 经双沿采样恢复为 14 位并行值。</p>
         <p>接收端用 ADC 测试码扫描 32 个 IDELAY 档位，找出稳定接收区间并选择中间位置。两片 ADC 分别训练，以适应各自的随路时钟和板级布线。</p>
       </div>
       <figure class="figure figure-image">
@@ -54,6 +54,18 @@
         </a>
         <figcaption>四路模拟前端、双 ADS4249、Kintex-7 和 DDR3 环形缓存的工程结构</figcaption>
       </figure>
+    </section>
+    <section id="schematics" class="detail-section" aria-labelledby="heading-schematics">
+      <div class="prose"><h2 id="heading-schematics">底板原理图 · 七对差分线如何传送 14 位样点</h2></div>
+      <div class="prose"><p>在《200M(1)》第 8 页，第一片 ADS4249 接收前两路模拟信号，第二片负责另外两路。以第一片的 A 通道为例，DA0_1 这一对差分线在时钟的两个边沿各传一位。七对数据线合起来，每个时钟周期正好传送一个 14 位样点。</p></div>
+        <figure class="figure">
+          <a class="figure-link" href="../assets/fpga-schematics/scope-adc.png" target="_blank" rel="noopener" aria-label="第 8 页 · U48 的 A、B 两组 LVDS 数据与 CLKOUT 差分时钟，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/scope-adc.webp" width="1199" height="855" loading="lazy" decoding="async" alt="第 8 页 · U48 的 A、B 两组 LVDS 数据与 CLKOUT 差分时钟">
+            <span aria-hidden="true">查看高清局部 ↗</span>
+          </a>
+          <figcaption>第 8 页 · U48 的 A、B 两组 LVDS 数据与 CLKOUT 差分时钟。两片 ADC 各有自己的 CLKOUT，FPGA 分别扫描输入延时，为每组信号选择稳定的采样位置。</figcaption>
+        </figure>
+      <div class="prose"><p>版本说明：底板图第 9 页的时钟芯片标为 LMK04821，工程中的时钟配置模块名为 lmk04828_Ctrl。两处标注不同，不能仅凭模块名确定实装芯片。</p></div>
     </section>
     <section id="buffer" class="detail-section" aria-labelledby="heading-buffer">
       <div class="prose">

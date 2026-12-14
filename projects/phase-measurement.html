@@ -40,7 +40,7 @@
       </div>
     </div>
     <article class="wrap article">
-      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">同步采样与通道对齐</a><a href="#phase">从单圈相位到连续相位</a><a href="#capture">触发、组帧与 PCIe 回读</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">同步采样与通道对齐</a><a href="#schematics">底板原理图</a><a href="#phase">从单圈相位到连续相位</a><a href="#capture">触发、组帧与 PCIe 回读</a></nav>
     <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
       <div class="prose">
         <h2 id="heading-architecture">同步采样与通道对齐</h2>
@@ -54,6 +54,26 @@
         </a>
         <figcaption>四路同步采样、实时相位求解、触发存储和 PCIe 接口的工程结构</figcaption>
       </figure>
+    </section>
+    <section id="schematics" class="detail-section" aria-labelledby="heading-schematics">
+      <div class="prose"><h2 id="heading-schematics">底板原理图 · 四路输入与相位输出</h2></div>
+      <div class="prose"><p>在 DAQ_1M_V2.0 底板上，两片双通道 ADC 各自输出数据和随路时钟。相位计算需要同一时刻的四路样点，所以 FPGA 先分别接收，再等四路 FIFO 都有数据时一起读出。解算结果除了送往主机，还可转换成模拟电压。</p></div>
+      <div class="board-figures">
+        <figure class="figure">
+          <a class="figure-link" href="../assets/fpga-schematics/phase-adc.png" target="_blank" rel="noopener" aria-label="第 9 页 · 两片 ADC 的数据与 DCO 引脚，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/phase-adc.webp" width="899" height="580" loading="lazy" decoding="async" alt="第 9 页 · 两片 ADC 的数据与 DCO 引脚">
+            <span aria-hidden="true">查看高清局部 ↗</span>
+          </a>
+          <figcaption>第 9 页 · 两片 ADC 的数据与 DCO 引脚。图中标注 AD9269，另有 AD9251 适配说明。这里只说明接口连接，实装型号以板上器件为准。</figcaption>
+        </figure>
+        <figure class="figure">
+          <a class="figure-link" href="../assets/fpga-schematics/phase-dac.png" target="_blank" rel="noopener" aria-label="第 12 页 · AD9767 的 A 路并行输入，新窗口查看高清局部">
+            <img src="../assets/fpga-schematics/phase-dac.webp" width="899" height="1040" loading="lazy" decoding="async" alt="第 12 页 · AD9767 的 A 路并行输入">
+            <span aria-hidden="true">查看高清局部 ↗</span>
+          </a>
+          <figcaption>第 12 页 · AD9767 的 A 路并行输入。FPGA 把连续相位映射为 14 位码值，通过 DAC_A0 至 DAC_A13 和写时钟送入 DAC。</figcaption>
+        </figure>
+      </div>
     </section>
     <section id="phase" class="detail-section" aria-labelledby="heading-phase">
       <div class="prose">
