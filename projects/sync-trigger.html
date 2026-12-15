@@ -9,6 +9,8 @@
   <script src="../theme.js"></script>
   <link rel="stylesheet" href="../styles.css?v=9">
   <link rel="stylesheet" href="../home.css?v=6">
+  <link rel="stylesheet" href="../assets/sync-trigger/demo.css">
+  <script defer src="../assets/sync-trigger/demo.js"></script>
   <script src="../motion.js" defer></script>
 </head>
 <body>
@@ -42,7 +44,54 @@
       </div>
     </div>
     <article class="wrap article">
-      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">系统架构</a><a href="#host">Windows 上位机</a><a href="#timing">时序调度</a><a href="#hardware">配套电路</a><a href="#test">时序验证</a><a href="#schematic-pdf">完整 PDF</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="#demo" hidden>交互演示</a><a href="#architecture">系统架构</a><a href="#host">Windows 上位机</a><a href="#timing">时序调度</a><a href="#hardware">配套电路</a><a href="#test">时序验证</a><a href="#schematic-pdf">完整 PDF</a></nav>
+    <section id="demo" class="detail-section" hidden aria-labelledby="demo-title">
+      <div class="prose">
+        <h2 id="demo-title">同步触发交互演示</h2>
+        <p>点“启动触发”观察输出顺序，再把 CH2A 提前 1 μs，看看跟随它的 EX_TRIG 如何变化。</p>
+      </div>
+      <div class="tr-console">
+        <div class="tr-bar">
+          <label>预设 <select id="tr-preset">
+            <option>多通道错峰</option><option>纳秒微调</option><option>辅助触发跟随</option><option>16 路同步</option>
+          </select></label>
+          <div><button id="tr-reset">复位</button> <button id="tr-run">启动触发</button></div>
+        </div>
+        <div class="tr-layout">
+          <div class="tr-edit">
+            <div class="tr-head"><strong>通道设置</strong><span id="tr-count"></span></div>
+            <div class="tr-bank" role="group" aria-label="选择要设置的通道"></div>
+            <div class="tr-head"><button id="tr-ex">EX_TRIG</button>
+              <label>跟随 <select id="tr-ref" aria-label="辅助触发参考通道"></select></label>
+            </div>
+            <div class="tr-head tr-selected"><strong id="tr-name"></strong>
+              <label><input type="checkbox" id="tr-enable"> 参与输出</label>
+            </div>
+            <label class="tr-head"><span id="tr-label">相对延迟</span><span><input type="number" min="-32768" max="32767" step="1" id="tr-delay"> ns</span></label>
+            <input id="tr-range" type="range" min="-32768" max="32767" aria-label="调节延迟（纳秒）">
+            <div class="tr-steps">
+              <button data-step="-1000">−1 μs</button><button data-step="-1">−1 ns</button>
+              <button data-step="1">+1 ns</button><button data-step="1000">+1 μs</button>
+            </div>
+            <p id="tr-sum"></p>
+          </div>
+          <div class="tr-view">
+            <div class="tr-head"><strong>输出时序</strong><label>时间轴 <select id="tr-zoom">
+              <option value="auto">适配上升沿</option><option value="full">完整脉冲</option>
+              <option value="10000">10 μs / 格</option><option value="1000">1 μs / 格</option>
+              <option value="100">100 ns / 格</option><option value="10">10 ns / 格</option><option value="1">1 ns / 格</option>
+            </select></label></div>
+            <div class="tr-scope">
+              <div id="tr-plot"></div>
+              <div class="tr-readout"><span id="tr-state" role="status"></span><span id="tr-clock"></span></div>
+            </div>
+            <p id="tr-hint"></p>
+          </div>
+        </div>
+      </div>
+      <p class="tr-note">浏览器本地仿真 · 时间轴相对 CH1A，负值表示提前。单路偏移范围为 −32 768 至 +32 767 ns，脉宽为 1 ms。演示按逻辑时间慢放，不连接硬件，不计线缆补偿及实际通道误差。</p>
+    </section>
+
     <section id="architecture" class="detail-section">
       <div class="prose"><h2>一次触发，按不同的时刻输出</h2>
         <p>16 路主输出分为 A、B 两组，每组 8 路。CH1A 固定为时间零点，另外 15 路可以相对它提前或延后。辅助输出 EX_TRIG 可以跟随任一主通道，再叠加独立偏移。这样，改变参考通道的延时后，跟随它的设备仍能保持原来的时间差。</p>
