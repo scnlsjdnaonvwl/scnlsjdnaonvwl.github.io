@@ -6,9 +6,20 @@
   <meta name="description" content="记录我的 FPGA 工程、自绘 PCB 数据采集卡、上位机软件和 ESP32 作品，包含流程框图、软件界面和实物照片。">
   <meta name="theme-color" content="#112638">
   <title>WEN的个人博客 · FPGA、PCB、上位机软件与 ESP32 作品集</title>
+  <script>
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#071422' : '#f4faff';
+      document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === theme));
+    }
+    let initialTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try { initialTheme = localStorage.getItem('wen-theme') || initialTheme; } catch {}
+    setTheme(initialTheme);
+  </script>
   <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="home.css">
   <script src="motion.js" defer></script>
-  <script src="project-carousel.js?v=3" defer></script>
+  <script src="project-carousel.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -23,40 +34,39 @@
         <a href="#debug-tools">辅助调试工具</a>
         <a href="#contact">联系</a>
       </nav>
+      <div class="modes" role="group" aria-label="首页主题">
+        <button data-mode="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>浅色</button>
+        <button data-mode="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>深色</button>
+      </div>
+      <script>
+        setTheme(initialTheme);
+        for (const button of document.querySelectorAll('[data-mode]')) {
+          button.onclick = () => {
+            setTheme(button.dataset.mode);
+            try { localStorage.setItem('wen-theme', button.dataset.mode); } catch {}
+          };
+        }
+      </script>
     </div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="home-title">
       <div class="wrap hero-inner">
         <div class="hero-text">
-          <h1 id="home-title">WEN的个人博客</h1>
+          <div class="signal" aria-hidden="true"><svg viewBox="0 0 68 24"><path d="M0 12h13l5-6 6 12 7-16 7 20 6-14 4 4h20"/></svg> FPGA　/　PCB　/　EMBEDDED</div>
+          <h1 id="home-title"><span>WEN</span>的个人博客</h1>
           <p>此博客记录本人硕士期间所做过的 FPGA 工程、自绘 PCB 数据采集卡、上位机软件和 ESP32 终端。点开各个项目，可查看各项目的流程框图、板卡图纸、软件界面或实物照片。欢迎交流！</p>
-          <section class="skills" aria-labelledby="skills-title">
-            <h2 id="skills-title">技术能力概览</h2>
-            <dl>
-              <dt>FPGA 开发</dt><dd>Verilog、Vivado、跨时钟域、时序约束</dd>
-              <dt>高速采集</dt><dd>ADC / DAC、JESD204B、LVDS、DDR3</dd>
-              <dt>数据传输</dt><dd>PCIe / XDMA、千兆与万兆以太网、USB 3.0</dd>
-              <dt>硬件设计</dt><dd>嘉立创 EDA、原理图、PCB 布局布线</dd>
-              <dt>上位机</dt><dd>C++、Qt、Python、波形显示与分析</dd>
-              <dt>嵌入式</dt><dd>ESP32、ESP-IDF、Wi-Fi、BLE、I²S</dd>
-              <dt>结构设计</dt><dd>Fusion 360、参数化建模、3D 打印</dd>
-              <dt>仪器联调</dt><dd>示波器、信号发生器、SCPI、VISA</dd>
-            </dl>
-          </section>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">FPGA 作品集 <span aria-hidden="true">↓</span></a>
-            <a class="hero-contact" href="#pcb-projects">PCB 作品集 <span aria-hidden="true">↓</span></a>
-            <a class="hero-contact" href="#software-projects">上位机软件 <span aria-hidden="true">↓</span></a>
-            <a class="hero-contact" href="#esp32-projects">ESP32 作品集 <span aria-hidden="true">↓</span></a>
-            <a class="hero-contact" href="#debug-tools">辅助调试工具 <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="#projects">浏览作品　↓</a>
+            <a class="button secondary" href="#contact">项目交流　↗</a>
           </div>
         </div>
         <div class="hero-preview" role="region" aria-label="项目图片" aria-roledescription="轮播">
+          <div class="scope">项目预览 <span>PROJECT PREVIEW</span></div>
           <div class="preview-track" id="project-preview-track">
-            <a class="preview-slide" href="projects/optical-acquisition.html">
-              <img src="assets/previews/optical-acquisition-flow-public.768.webp" fetchpriority="high" width="3840" height="3690" alt="" decoding="async">
-              <span class="preview-caption">双通道 2.5 GS/s 万兆光口采集卡</span>
+            <a class="preview-slide" href="projects/usb-acquisition-board.html">
+              <img src="assets/previews/boards/usb/pcb-3d.768.webp" fetchpriority="high" width="2160" height="1940" alt="" decoding="async">
+              <span class="preview-caption">USB 双通道采集卡</span>
             </a>
           </div>
           <div class="preview-controls" role="group" aria-label="图片轮播控制" hidden>
@@ -69,6 +79,20 @@
       </div>
     </section>
     <div class="wrap main-wrap">
+          <section class="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">技术能力概览</h2>
+            <dl>
+              <div><dt>FPGA 开发</dt><dd>Verilog、Vivado、跨时钟域、时序约束</dd></div>
+              <div><dt>高速采集</dt><dd>ADC / DAC、JESD204B、LVDS、DDR3</dd></div>
+              <div><dt>数据传输</dt><dd>PCIe / XDMA、千兆与万兆以太网、USB 3.0</dd></div>
+              <div><dt>硬件设计</dt><dd>嘉立创 EDA、原理图、PCB 布局布线</dd></div>
+              <div><dt>上位机</dt><dd>C++、Qt、Python、波形显示与分析</dd></div>
+              <div><dt>嵌入式</dt><dd>ESP32、ESP-IDF、Wi-Fi、BLE、I²S</dd></div>
+              <div><dt>结构设计</dt><dd>Fusion 360、参数化建模、3D 打印</dd></div>
+              <div><dt>仪器联调</dt><dd>示波器、信号发生器、SCPI、VISA</dd></div>
+            </dl>
+          </section>
+
       <section id="projects" aria-labelledby="projects-title">
         <div class="section-head"><h2 id="projects-title">FPGA 作品集</h2><p>从原始信号到主机数据的系统结构与实现细节。</p></div>
         <div class="project-grid">
