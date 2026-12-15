@@ -163,12 +163,52 @@
     text('RX',490,232,blue,17,'center');
   }
 
+  // One waveform buffer read back over a single four-lane link.
+  function pcie(t) {
+    const phase=t%7;
+    const request=phase<1.4;
+    const progress=Math.max(0,Math.min(1,(phase-2.6)/3.5));
+    grid('PCIe Gen2 ×4', request?'主机发起回读':progress<1?'波形回传':'回读完成');
+    text('FPGA',72,78,mint,19,'center');
+    text('主机',468,78,blue,19,'center');
+    text('←  读取请求',270,69,amber,16,'center');
+    line(125,82,415,82,'#786040',2);
+    if (request) box(395-270*phase/1.4,77,20,10,amber,4);
+
+    for (let i=0;i<4;i++) {
+      const y=114+30*i;
+      line(120,y,420,y,'#355572',3);
+      line(398,y-5,405,y,muted,2);
+      line(398,y+5,405,y,muted,2);
+      for (let j=0;j<15;j++) {
+        const travel=(phase-1.4-j*.25)/1.2;
+        if (travel<0 || travel>1) continue;
+        box(112+296*travel,y-7,24,14,colors[i],4);
+      }
+    }
+    text('采样数据  →',270,234,white,17,'center');
+    for (const x of [20,416]) {
+      box(x,91,104,133,'#284762',11);
+      box(x+2,93,100,129,'#091b2d',10);
+      const count=x===20?92:Math.round(92*progress);
+      for (let i=0;i<count;i++) {
+        const sample=n=>157-32*Math.sin(n*.16)-9*Math.sin(n*.32);
+        line(x+6+i,sample(i),x+7+i,sample(i+1),x===20?mint:blue,2.5);
+      }
+    }
+    text('DDR3',72,249,mint,17,'center');
+    text('内存',468,249,blue,17,'center');
+    box(20,262,500,6,'#223e56',3);
+    box(20,262,500*progress,6,blue,3);
+  }
+
   const demos = [
     [acquisition,'亮点标出 ADC 对两路模拟信号等间隔采样的位置。'],
     [timing,'时钟上升沿到来时，若 EN 为高，输出 Q 锁存输入 D。'],
     [trigger,'四路脉冲共用一个起点，分别延时 0、2、4、6 μs 输出。'],
     [memory,'写入时占用增加，读出时占用减少。指针到达末尾后回到起点。'],
-    [ethernet,'FPGA 将采样数据分成 UDP 包，主机按包序号还原数据。']
+    [ethernet,'FPGA 将采样数据分成 UDP 包，主机按包序号还原数据。'],
+    [pcie,'主机发起回读，FPGA 通过 PCIe ×4 将 DDR3 中的波形数据传回主机。']
   ];
   const buttons = [...document.querySelectorAll('.lab-modes button')];
   const play = document.querySelector('#lab-play');
@@ -191,7 +231,7 @@
   }
   function select(i) {
     mode=i;
-    elapsed=i===4?2.8:1.25;
+    elapsed=i===4?2.8:i===5?(running?0:4.2):1.25;
     buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
     canvas.setAttribute('aria-label',buttons[i].textContent+'示意图');
     document.querySelector('#lab-note').textContent=demos[i][1];

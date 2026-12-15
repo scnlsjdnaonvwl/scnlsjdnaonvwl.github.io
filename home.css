@@ -154,9 +154,14 @@ body {
 .topics span { color:var(--muted); font-size:14px }
 .topics a::after { content:"↓"; color:var(--accent) }
 .topics a:hover { color:var(--accent); background:var(--wash) }
-.lab-modes { display:flex; flex-wrap:wrap; gap:5px; margin:2px 0 14px }
+.hero-text p a { color:var(--accent); font-weight:650; text-decoration:underline; text-underline-offset:.2em; white-space:nowrap }
+.hero-text p a:hover { color:var(--blue) }
+.lab-modes { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; margin:2px 0 14px }
 .hero-preview button { cursor:pointer; font:600 14px var(--sans); background:transparent; border:1px solid transparent; border-radius:9px; color:var(--muted); padding:8px 6px; min-height:38px }
-.lab-modes button { flex:1 0 auto }
+.lab-modes button { padding-inline:1px }
+@media(max-width:1150px) {
+  .lab-modes { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
 .hero-preview button:hover { border-color:var(--accent) }
 .lab-modes button[aria-pressed=true] { background:var(--glow); color:var(--accent); border-color:var(--accent) }
 #lab { width:100%; height:auto; display:block; border-radius:12px; background:#071626 }
@@ -175,6 +180,6 @@ body {
   .topics svg { width:15px }
   .topics span,.topics a::after { display:none }
   .hero-inner { grid-template-columns:minmax(0,1fr); padding-block:24px }
-  .lab-modes button { flex-basis:28% }
+  .lab-modes button { padding-inline:0 }
   #lab-note { min-height:3.2em }
 }
