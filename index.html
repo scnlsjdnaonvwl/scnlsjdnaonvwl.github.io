@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#112638">
   <title>WEN的个人博客 · FPGA、PCB、上位机软件与 ESP32 作品集</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=9">
-  <link rel="stylesheet" href="home.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="home.css?v=4">
   <script src="motion.js" defer></script>
-  <script src="project-carousel.js?v=5" defer></script>
+  <script src="signal-lab.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -33,27 +33,28 @@
         <div class="hero-text">
           <div class="signal" aria-hidden="true"><svg viewBox="0 0 68 24"><path d="M0 12h13l5-6 6 12 7-16 7 20 6-14 4 4h20"/></svg> FPGA　/　PCB　/　EMBEDDED</div>
           <h1 id="home-title"><span>WEN</span>的个人博客</h1>
-          <p>此博客记录本人硕士期间所做过的 FPGA 工程、自绘 PCB 数据采集卡、上位机软件和 ESP32 终端。点开各个项目，可查看各项目的流程框图、板卡图纸、软件界面或实物照片。欢迎交流！</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">浏览作品　↓</a>
-            <a class="button secondary" href="#contact">项目交流　↗</a>
-          </div>
+          <p>这里记录了我硕士期间五个方向的工程实践。</p>
+          <nav class="topics" aria-label="浏览作品分类">
+            <a href="#projects"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><strong>FPGA 作品集</strong><span>高速采集、时序控制与信号处理</span></a>
+            <a href="#pcb-projects"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 8h6l5 5h7M8 21v-6h2M16 3v5h5"/></svg><strong>PCB 作品集</strong><span>自绘采集卡的原理图、布局与实物</span></a>
+            <a href="#software-projects"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v14H2zM8 21h8M12 18v3M5 11h3l2-4 4 8 2-4h3"/></svg><strong>上位机软件</strong><span>采集控制、数据存储与波形回放</span></a>
+            <a href="#esp32-projects"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8Q12-1 22 8M5 12Q12 5 19 12M8 16Q12 12 16 16M11 20h2"/></svg><strong>ESP32 作品集</strong><span>嵌入式终端与语音交互</span></a>
+            <a href="#debug-tools"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h5m4 0h9M7 4h4v4H7zM14 10h4v4h-4zM8 16h4v4H8z"/></svg><strong>辅助调试工具</strong><span>示波器与信号发生器联调</span></a>
+          </nav>
         </div>
-        <div class="hero-preview" role="region" aria-label="项目图片" aria-roledescription="轮播">
-          <div class="scope">项目预览 <span>PROJECT PREVIEW</span></div>
-          <div class="preview-track" id="project-preview-track">
-            <a class="preview-slide" href="projects/optical-acquisition.html">
-              <img src="assets/previews/optical-acquisition-flow-public.768.webp" fetchpriority="high" width="3840" height="3690" alt="" decoding="async">
-              <span class="preview-caption">双通道 2.5 GS/s 万兆光口采集卡</span>
-            </a>
+        <section class="hero-preview" aria-label="信号与数据演示">
+          <div class="scope">信号与数据 <span>SIGNAL LAB</span></div>
+          <div class="lab-modes" role="group" aria-label="选择演示">
+            <button aria-pressed="true">高速采集</button>
+            <button aria-pressed="false">FPGA 时序</button>
+            <button aria-pressed="false">同步触发</button>
+            <button aria-pressed="false">DDR 缓存</button>
+            <button aria-pressed="false">网口传输</button>
           </div>
-          <div class="preview-controls" role="group" aria-label="图片轮播控制" hidden>
-            <button type="button" class="preview-step" data-step="-1" aria-controls="project-preview-track">上一张</button>
-            <span class="preview-position" aria-live="off"></span>
-            <button type="button" class="preview-step" data-step="1" aria-controls="project-preview-track">下一张</button>
-            <button type="button" class="preview-toggle">暂停轮播</button>
-          </div>
-        </div>
+          <canvas id="lab" width="1080" height="560" role="img" aria-describedby="lab-note">信号采集与传输动态图</canvas>
+          <p id="lab-note" aria-live="polite"></p>
+          <div class="lab-footer">原理演示 · 模拟数据<button id="lab-play" aria-controls="lab">暂停演示</button></div>
+        </section>
       </div>
     </section>
     <div class="wrap main-wrap">
@@ -74,7 +75,7 @@
       <section id="projects" aria-labelledby="projects-title">
         <div class="section-head"><h2 id="projects-title">FPGA 作品集</h2><p>从原始信号到主机数据的系统结构与实现细节。</p></div>
         <div class="project-grid">
-        <a class="project-card" href="projects/optical-acquisition.html" data-preview-image="assets/previews/optical-acquisition-flow-public.768.webp" aria-labelledby="card-optical-acquisition">
+        <a class="project-card" href="projects/optical-acquisition.html" aria-labelledby="card-optical-acquisition">
           <div class="project-cover"><img src="assets/covers/optical-acquisition.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">高速采集与光纤回读</p>
@@ -84,7 +85,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card" href="projects/sync-trigger.html" data-preview-image="assets/sync-trigger/architecture.svg" aria-labelledby="card-sync-trigger">
+        <a class="project-card" href="projects/sync-trigger.html" aria-labelledby="card-sync-trigger">
           <div class="project-cover"><img src="assets/covers/sync-trigger.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">多设备同步与时序控制</p>
@@ -94,7 +95,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card" href="projects/oscilloscope.html" data-preview-image="assets/previews/oscilloscope-flow-public.768.webp" aria-labelledby="card-oscilloscope">
+        <a class="project-card" href="projects/oscilloscope.html" aria-labelledby="card-oscilloscope">
           <div class="project-cover"><img src="assets/covers/oscilloscope.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">示波与触发</p>
@@ -104,7 +105,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card" href="projects/phase-measurement.html" data-preview-image="assets/previews/phase-measurement-flow-public.768.webp" aria-labelledby="card-phase-measurement">
+        <a class="project-card" href="projects/phase-measurement.html" aria-labelledby="card-phase-measurement">
           <div class="project-cover"><img src="assets/covers/phase-measurement.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">实时信号处理</p>
@@ -114,7 +115,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card" href="projects/pxie-instrumentation.html" data-preview-image="assets/previews/pxie-instrumentation-flow-public.768.webp" aria-labelledby="card-pxie-instrumentation">
+        <a class="project-card" href="projects/pxie-instrumentation.html" aria-labelledby="card-pxie-instrumentation">
           <div class="project-cover"><img src="assets/covers/pxie-instrumentation.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">模块化测控</p>
@@ -124,7 +125,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card" href="projects/gigabit-acquisition.html" data-preview-image="assets/previews/gigabit-acquisition-flow-public.768.webp" aria-labelledby="card-gigabit-acquisition">
+        <a class="project-card" href="projects/gigabit-acquisition.html" aria-labelledby="card-gigabit-acquisition">
           <div class="project-cover"><img src="assets/covers/gigabit-acquisition.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">高速采集与网络回读</p>
@@ -139,7 +140,7 @@
     <section class="portfolio-section" id="pcb-projects" aria-labelledby="pcb-projects-title">
       <div class="section-head"><h2 id="pcb-projects-title">PCB 数据采集卡作品集</h2><p>从原理图、PCB 布局到 FPGA 采集和上位机回放。</p></div>
       <div class="project-grid board-grid">
-        <a class="project-card board-card" href="projects/usb-acquisition-board.html" data-preview-image="assets/previews/boards/usb/pcb-3d.768.webp" aria-labelledby="card-usb-board">
+        <a class="project-card board-card" href="projects/usb-acquisition-board.html" aria-labelledby="card-usb-board">
           <div class="project-cover"><img src="assets/covers/usb-board.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <h3 id="card-usb-board">USB 双通道采集卡</h3>
@@ -148,7 +149,7 @@
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card board-card" href="projects/single-channel-acquisition-board.html" data-preview-image="assets/previews/boards/single/pcb-3d.768.webp" aria-labelledby="card-single-board">
+        <a class="project-card board-card" href="projects/single-channel-acquisition-board.html" aria-labelledby="card-single-board">
           <div class="project-cover"><img src="assets/covers/single-board.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <h3 id="card-single-board">单通道千兆采集卡</h3>
@@ -162,7 +163,7 @@
     <section class="portfolio-section" id="software-projects" aria-labelledby="software-projects-title">
       <div class="section-head"><h2 id="software-projects-title">上位机软件作品集</h2><p>从板卡控制、可靠回读到桌面波形分析。</p></div>
       <div class="project-grid board-grid">
-        <a class="project-card feature-card" href="projects/qt-udp-daq-host.html" data-preview-image="assets/previews/software/qt-udp-daq/reliable-flow.768.webp" aria-labelledby="card-qt-udp-daq">
+        <a class="project-card feature-card" href="projects/qt-udp-daq-host.html" aria-labelledby="card-qt-udp-daq">
           <div class="project-cover"><img src="assets/covers/qt-udp-daq.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">采集控制与波形分析</p>
@@ -177,7 +178,7 @@
     <section class="portfolio-section" id="esp32-projects" aria-labelledby="esp32-projects-title">
       <div class="section-head"><h2 id="esp32-projects-title">ESP32 作品集</h2><p>从自绘 PCB 到固件和 3D 打印装配。</p></div>
       <div class="project-grid board-grid">
-        <article class="project-card" data-preview-image="assets/previews/esp32/desktop-architecture.768.webp" aria-labelledby="card-esp32-desktop">
+        <article class="project-card" aria-labelledby="card-esp32-desktop">
           <div class="project-cover"><img src="assets/covers/esp32-desktop.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">自绘核心板与底板</p>
@@ -190,7 +191,7 @@
             </div>
           </div>
         </article>
-        <article class="project-card" data-preview-image="assets/previews/esp32/s3-architecture.768.webp" aria-labelledby="card-esp32-s3">
+        <article class="project-card" aria-labelledby="card-esp32-s3">
           <div class="project-cover"><img src="assets/covers/esp32-s3.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">自绘载板与语音交互</p>
@@ -208,7 +209,7 @@
     <section class="portfolio-section" id="debug-tools" aria-labelledby="debug-tools-title">
       <div class="section-head"><h2 id="debug-tools-title">辅助调试工具</h2><p>面向台架联调的两套开源仪器控制软件。</p></div>
       <div class="project-grid board-grid">
-        <a class="project-card board-card" href="projects/siglent-scope-workbench.html" data-preview-image="assets/tools/siglent-scope-workbench/flow.svg" aria-labelledby="card-siglent-scope-workbench">
+        <a class="project-card board-card" href="projects/siglent-scope-workbench.html" aria-labelledby="card-siglent-scope-workbench">
           <div class="project-cover"><img src="assets/covers/siglent-scope-workbench.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <h3 id="card-siglent-scope-workbench">SIGLENT 示波器工作台</h3>
@@ -217,7 +218,7 @@
             <span class="card-action" aria-hidden="true">项目与下载 <span>→</span></span>
           </div>
         </a>
-        <a class="project-card board-card" href="projects/rigol-dg4062-control.html" data-preview-image="assets/tools/rigol-dg4062-control/flow.svg" aria-labelledby="card-rigol-dg4062-control">
+        <a class="project-card board-card" href="projects/rigol-dg4062-control.html" aria-labelledby="card-rigol-dg4062-control">
           <div class="project-cover"><img src="assets/covers/rigol-dg4062-control.svg" width="760" height="380" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <h3 id="card-rigol-dg4062-control">DG4062 信号发生器控制</h3>
