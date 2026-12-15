@@ -15,7 +15,7 @@
     slide.href = card.href || card.querySelector('.card-links a').href;
     slide.className = 'preview-slide';
     const image = document.createElement('img');
-    image.loading = slide.href === track.querySelector('a')?.href ? 'eager' : 'lazy';
+    image.loading = slides.length ? 'lazy' : 'eager';
     image.decoding = 'async';
     image.src = source;
     image.alt = '';
@@ -31,8 +31,6 @@
     return;
   }
 
-  const first = slides.findIndex(slide => slide.href === track.querySelector('a')?.href);
-  if (first > 0) slides.unshift(slides.splice(first, 1)[0]);
   track.replaceChildren(...slides);
   if (slides.length === 1) return;
 
