@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>从上位机指令到 17 路同步触发输出</title>
+<rect x="0" y="0" width="1440" height="960" fill="#edf3f8" rx="0" stroke="none"/>
+<rect x="0" y="0" width="1440" height="128" fill="#10253a" rx="0" stroke="none"/>
+<rect x="0" y="0" width="1440" height="6" fill="#42bda9" rx="0" stroke="none"/>
+<text x="42" y="43" font-size="19" fill="#85e2d5" font-weight="600">同步触发系统   /   Kintex-7   ·   Vivado 2019.2</text>
+<text x="40" y="99" font-size="39" fill="white" font-weight="700">从上位机指令到 17 路同步触发输出</text>
+<path d="M1010 85h50V48h84v37h60V48h84v37h104" fill="none" stroke="#4bc9b7" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="28" y="148" width="1384" height="240" fill="#f8fbfd" rx="18" stroke="#d2e1e9"/>
+<text x="51" y="187" font-size="24" fill="#3b536a" font-weight="700">01   通信与命令解析</text>
+<text x="882" y="186" font-size="18" fill="#50677c" font-weight="400">Windows  →  触发信号板  →  FPGA</text>
+<rect x="48" y="207" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="48" y="208" width="6" height="158" fill="#00776e" rx="3" stroke="none"/>
+<text x="67" y="244" font-size="23" fill="#00776e" font-weight="700">Windows 上位机</text>
+<text x="67" y="278" font-size="19" fill="#10253a" font-weight="400">选择串口或 UDP</text>
+<text x="67" y="309" font-size="19" fill="#10253a" font-weight="400">设置通道偏移与辅助参考</text>
+<text x="67" y="340" font-size="19" fill="#10253a" font-weight="400">勾选本次输出通道</text>
+<path d="M360 287h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="392" y="207" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="392" y="208" width="6" height="158" fill="#2451ac" rx="3" stroke="none"/>
+<text x="411" y="244" font-size="23" fill="#2451ac" font-weight="700">两种物理接口</text>
+<text x="411" y="278" font-size="19" fill="#10253a" font-weight="400">USB-C → CH342K</text>
+<text x="411" y="309" font-size="19" fill="#10253a" font-weight="400">以太网 → CH9121T</text>
+<text x="411" y="340" font-size="19" fill="#10253a" font-weight="400">两路 UART 独立接收</text>
+<path d="M704 287h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="736" y="207" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="736" y="208" width="6" height="158" fill="#694398" rx="3" stroke="none"/>
+<text x="755" y="244" font-size="23" fill="#694398" font-weight="700">双路命令解析</text>
+<text x="755" y="278" font-size="19" fill="#10253a" font-weight="400">各自保存解析状态</text>
+<text x="755" y="309" font-size="19" fill="#10253a" font-weight="400">识别步进、参考与 OUT</text>
+<text x="755" y="340" font-size="19" fill="#10253a" font-weight="400">回显分别返回原接口</text>
+<path d="M1048 287h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="1080" y="207" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="1080" y="208" width="6" height="158" fill="#a55310" rx="3" stroke="none"/>
+<text x="1099" y="244" font-size="23" fill="#a55310" font-weight="700">配置寄存器</text>
+<text x="1099" y="278" font-size="19" fill="#10253a" font-weight="400">CH1A 固定为零点</text>
+<text x="1099" y="309" font-size="19" fill="#10253a" font-weight="400">其余通道累加有符号偏移</text>
+<text x="1099" y="340" font-size="19" fill="#10253a" font-weight="400">保存 EX_TRIG 参考索引</text>
+<rect x="28" y="406" width="1384" height="240" fill="#f8fbfd" rx="18" stroke="#d2e1e9"/>
+<text x="51" y="445" font-size="24" fill="#3b536a" font-weight="700">02   本次触发的参数准备</text>
+<text x="882" y="444" font-size="18" fill="#50677c" font-weight="400">系统时钟域  →  500 MHz 输出时钟域</text>
+<rect x="48" y="465" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="48" y="466" width="6" height="158" fill="#00776e" rx="3" stroke="none"/>
+<text x="67" y="502" font-size="23" fill="#00776e" font-weight="700">锁存输出选择</text>
+<text x="67" y="536" font-size="19" fill="#10253a" font-weight="400">OUT 命令确定本次通道</text>
+<text x="67" y="567" font-size="19" fill="#10253a" font-weight="400">17 位掩码逐路选通</text>
+<text x="67" y="598" font-size="19" fill="#10253a" font-weight="400">同时到达时串口优先</text>
+<path d="M360 545h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="392" y="465" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="392" y="466" width="6" height="158" fill="#2451ac" rx="3" stroke="none"/>
+<text x="411" y="502" font-size="23" fill="#2451ac" font-weight="700">计算相对时刻</text>
+<text x="411" y="536" font-size="19" fill="#10253a" font-weight="400">主通道沿用独立偏移</text>
+<text x="411" y="567" font-size="19" fill="#10253a" font-weight="400">辅助通道参考任一主通道</text>
+<text x="411" y="598" font-size="19" fill="#10253a" font-weight="400">再叠加自身偏移</text>
+<path d="M704 545h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="736" y="465" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="736" y="466" width="6" height="158" fill="#694398" rx="3" stroke="none"/>
+<text x="755" y="502" font-size="23" fill="#694398" font-weight="700">统一等待基准</text>
+<text x="755" y="536" font-size="19" fill="#10253a" font-weight="400">加入共同等待量</text>
+<text x="755" y="567" font-size="19" fill="#10253a" font-weight="400">允许相对 CH1A 提前输出</text>
+<text x="755" y="598" font-size="19" fill="#10253a" font-weight="400">拆分整周期数和半周期位</text>
+<path d="M1048 545h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="1080" y="465" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="1080" y="466" width="6" height="158" fill="#a55310" rx="3" stroke="none"/>
+<text x="1099" y="502" font-size="23" fill="#a55310" font-weight="700">跨时钟域传递</text>
+<text x="1099" y="536" font-size="19" fill="#10253a" font-weight="400">锁存计数参数与掩码</text>
+<text x="1099" y="567" font-size="19" fill="#10253a" font-weight="400">翻转标志同步至输出域</text>
+<text x="1099" y="598" font-size="19" fill="#10253a" font-weight="400">检测到变化后统一装载</text>
+<rect x="28" y="664" width="1384" height="240" fill="#f8fbfd" rx="18" stroke="#d2e1e9"/>
+<text x="51" y="703" font-size="24" fill="#3b536a" font-weight="700">03   逐路并行调度</text>
+<text x="882" y="702" font-size="18" fill="#50677c" font-weight="400">CH1A – CH8A   /   CH1B – CH8B   /   EX_TRIG</text>
+<rect x="48" y="723" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="48" y="724" width="6" height="158" fill="#00776e" rx="3" stroke="none"/>
+<text x="67" y="760" font-size="23" fill="#00776e" font-weight="700">通道倒计时</text>
+<text x="67" y="794" font-size="19" fill="#10253a" font-weight="400">选中通道从同一事件起算</text>
+<text x="67" y="825" font-size="19" fill="#10253a" font-weight="400">每个整周期为 2 ns</text>
+<text x="67" y="856" font-size="19" fill="#10253a" font-weight="400">各路独立等待到期</text>
+<path d="M360 803h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="392" y="723" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="392" y="724" width="6" height="158" fill="#2451ac" rx="3" stroke="none"/>
+<text x="411" y="760" font-size="23" fill="#2451ac" font-weight="700">半周期选择</text>
+<text x="411" y="794" font-size="19" fill="#10253a" font-weight="400">偶数纳秒对齐上升沿</text>
+<text x="411" y="825" font-size="19" fill="#10253a" font-weight="400">奇数纳秒对齐下降沿</text>
+<text x="411" y="856" font-size="19" fill="#10253a" font-weight="400">保持起止边沿相位一致</text>
+<path d="M704 803h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="736" y="723" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="736" y="724" width="6" height="158" fill="#694398" rx="3" stroke="none"/>
+<text x="755" y="760" font-size="23" fill="#694398" font-weight="700">ODDR 双沿输出</text>
+<text x="755" y="794" font-size="19" fill="#10253a" font-weight="400">D1 与 D2 分别控制半周期</text>
+<text x="755" y="825" font-size="19" fill="#10253a" font-weight="400">500 MHz 时钟驱动</text>
+<text x="755" y="856" font-size="19" fill="#10253a" font-weight="400">标称步进 1 ns</text>
+<path d="M1048 803h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="1080" y="723" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
+<rect x="1080" y="724" width="6" height="158" fill="#a55310" rx="3" stroke="none"/>
+<text x="1099" y="760" font-size="23" fill="#a55310" font-weight="700">定宽触发脉冲</text>
+<text x="1099" y="794" font-size="19" fill="#10253a" font-weight="400">16 路主输出 + 1 路辅助</text>
+<text x="1099" y="825" font-size="19" fill="#10253a" font-weight="400">高电平保持 500 000 周期</text>
+<text x="1099" y="856" font-size="19" fill="#10253a" font-weight="400">标称脉宽 1 ms</text>
+<text x="42" y="943" font-size="18" fill="#52677b" font-weight="400">时序基准为同次触发中的 CH1A 输出沿。主机通信耗时与通道间相对延时分别计算。</text>
+</svg>

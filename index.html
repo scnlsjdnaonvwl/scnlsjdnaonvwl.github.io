@@ -72,13 +72,23 @@
       <section id="projects" aria-labelledby="projects-title">
         <div class="section-head"><h2 id="projects-title">FPGA 作品集</h2><p>从原始信号到主机数据的系统结构与实现细节。</p></div>
         <div class="project-grid">
-        <a class="project-card feature-card" href="projects/optical-acquisition.html" data-preview-image="assets/previews/optical-acquisition-flow-public.768.webp" aria-labelledby="card-optical-acquisition">
+        <a class="project-card" href="projects/optical-acquisition.html" data-preview-image="assets/previews/optical-acquisition-flow-public.768.webp" aria-labelledby="card-optical-acquisition">
           <div class="project-cover"><img src="assets/previews/optical-acquisition-architecture-public.768.webp" width="3840" height="3010" alt="" loading="lazy" decoding="async"></div>
           <div class="project-copy">
             <p class="project-type">高速采集与光纤回读</p>
             <h3 id="card-optical-acquisition">双通道 2.5 GS/s 万兆光口采集卡</h3>
             <p class="project-summary">两路 AD9625 在共同窗口内采样，独立 DDR3 存储，采集完成后通过万兆光口分块回读。</p>
             <ul class="project-tags" aria-label="技术关键词"><li>Virtex-7</li><li>双 DDR3</li><li>JESD204B</li></ul>
+            <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
+          </div>
+        </a>
+        <a class="project-card" href="projects/sync-trigger.html" aria-labelledby="card-sync-trigger">
+          <div class="project-cover"><img src="assets/sync-trigger/architecture.svg" width="1440" height="960" loading="lazy" decoding="async" alt=""></div>
+          <div class="project-copy">
+            <p class="project-type">多设备同步与时序控制</p>
+            <h3 id="card-sync-trigger">FPGA 多通道可编程同步触发系统</h3>
+            <p class="project-summary">用 Windows 上位机设置 16 路主输出和一路辅助触发的相对时刻，支持 1 μs 粗调与 1 ns 细调。</p>
+            <ul class="project-tags" aria-label="技术关键词"><li>Kintex-7</li><li>ODDR</li><li>UART / UDP</li></ul>
             <span class="card-action" aria-hidden="true">项目详情 <span>→</span></span>
           </div>
         </a>

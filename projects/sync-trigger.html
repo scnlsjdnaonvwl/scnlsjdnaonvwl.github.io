@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="为配合双通道万兆光口采集卡联调，我编写了 FPGA 触发逻辑和 Windows 上位机。各台设备接到不同的触发输出后，我可以在电脑上改变它们的启动顺序和时间间隔，无需重新接线或烧录位流。">
+  <meta name="theme-color" content="#112638">
+  <title>FPGA 多通道可编程同步触发系统 · WEN的个人博客</title>
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>WEN的个人博客</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">FPGA 作品集</a>
+        <a href="../index.html#pcb-projects">PCB 作品集</a>
+        <a href="../index.html#software-projects">上位机软件</a>
+        <a href="../index.html#esp32-projects">ESP32 作品集</a>
+        <a href="../index.html#debug-tools">辅助调试工具</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> FPGA 作品集</a>
+        <p class="project-type">多设备同步与时序控制</p>
+        <h1>FPGA 多通道可编程同步触发系统</h1>
+        <p class="detail-intro">为配合双通道万兆光口采集卡联调，我编写了 FPGA 触发逻辑和 Windows 上位机。各台设备接到不同的触发输出后，我可以在电脑上改变它们的启动顺序和时间间隔，无需重新接线或烧录位流。</p>
+        <dl class="fact-grid">
+          <div><dt>FPGA</dt><dd>Kintex-7 XC7K325T</dd></div>
+          <div><dt>触发输出</dt><dd>16 路主输出 + 1 路辅助</dd></div>
+          <div><dt>最小调节步进</dt><dd>1 ns</dd></div>
+          <div><dt>标称脉宽</dt><dd>1 ms</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article">
+      <nav class="article-nav" aria-label="本页章节"><a href="#architecture">系统架构</a><a href="#host">Windows 上位机</a><a href="#timing">时序调度</a><a href="#hardware">配套电路</a><a href="#test">时序验证</a><a href="#schematic-pdf">完整 PDF</a></nav>
+    <section id="architecture" class="detail-section">
+      <div class="prose"><h2>一次触发，按不同的时刻输出</h2>
+        <p>16 路主输出分为 A、B 两组，每组 8 路。CH1A 固定为时间零点，另外 15 路可以相对它提前或延后。辅助输出 EX_TRIG 可以跟随任一主通道，再叠加独立偏移。这样，改变参考通道的延时后，跟随它的设备仍能保持原来的时间差。</p>
+        <p>电脑通过串口或 UDP 发送控制命令。FPGA 为两路入口分别保存命令解析状态，收到 OUT 后一次锁存通道选择和延时参数。选中的通道从同一次事件开始计时，避免逐条发送命令时的通信间隔影响输出次序。</p>
+      </div>
+      <figure class="figure">
+        <a class="figure-link" target="_blank" rel="noopener" href="../assets/sync-trigger/architecture.svg">
+          <img src="../assets/sync-trigger/architecture.svg" width="1440" height="960" alt="系统框图" loading="lazy" decoding="async">
+          <span>查看大图 ↗</span>
+        </a>
+        <figcaption>系统框图。上位机配置触发参数，FPGA 完成命令解析、跨时钟域传递和 17 路并行输出调度。</figcaption>
+      </figure>
+    </section>
+    <section id="host" class="detail-section">
+      <div class="prose"><h2>Windows 上位机 · 从选通道到发出脉冲</h2>
+        <p>我用 Python 和 Tkinter 编写了控制界面，并打包为 Windows 可执行程序。连接区可以选择串口或网口 UDP。串口模式下选择 COM 口和波特率，网络模式下填写电脑和板卡两端的 IP 地址与端口。</p>
+        <p>界面左右两列对应板上的 A、B 两组输出。每行可按 ±1 μs 粗调、±1 ns 细调，通过“输出”选择是否参加下一次触发。底部单独设置 EX_TRIG 的参考通道，通信记录区显示发送命令和接收回显。</p>
+      </div>
+      <figure class="figure">
+        <a class="figure-link" target="_blank" rel="noopener" href="../assets/sync-trigger/ui.png">
+          <img src="../assets/sync-trigger/ui.png" width="1100" height="760" alt="上位机实际运行界面" loading="lazy" decoding="async">
+          <span>查看大图 ↗</span>
+        </a>
+        <figcaption>上位机实际运行界面。截图来自配套 Python 源码，处于未连接状态。</figcaption>
+      </figure>
+      <div class="prose"><h3>示例：让辅助输出比 CH3B 晚 1 ns</h3>
+        <ol class="board-flow">
+          <li>从零偏移开始，给 CH3B 先加 1 μs，再加 1 ns，得到相对 CH1A 的 +1001 ns。</li>
+          <li>将 EX_TRIG 的参考设为 CH3B，辅助偏移设为 +1 ns。</li>
+          <li>选中 CH1A、CH3B 和 EX_TRIG，点击“OUT 触发已选通道”。三路设定的相对时刻依次为 0、1001 和 1002 ns。</li>
+        </ol>
+        <p>“累计显示归零”只清除电脑端的显示值。板内参数仍然保留，联调时需要结合通信回显和实际波形确认输出。</p>
+      </div>
+    </section>
+    <section id="timing" class="detail-section">
+      <div class="prose"><h2>500 MHz 时钟如何实现 1 ns 步进</h2>
+        <p>为允许部分通道先于 CH1A 输出，逻辑在各路偏移上加了共同的 65 536 ns 等待量。以 +3 ns 为例，相比参考通道，它需要多等一个 2 ns 整周期，再推迟半个周期。</p>
+        <p>我用整周期倒计时决定在哪个周期输出，用最低位选择 ODDR 的上升沿或下降沿。脉冲结束时沿用相同的边沿相位，保持 500 000 个时钟周期的高电平。</p>
+      </div>
+      <figure class="figure">
+        <a class="figure-link" target="_blank" rel="noopener" href="../assets/sync-trigger/timing.svg">
+          <img src="../assets/sync-trigger/timing.svg" width="1440" height="710" alt="时序示意图" loading="lazy" decoding="async">
+          <span>查看大图 ↗</span>
+        </a>
+        <figcaption>时序示意图。把同一路的偏移从 0 调到 +1 ns、+2 ns，可以看到脉冲起点依次落在相邻的时钟边沿。</figcaption>
+      </figure>
+    </section>
+    <section id="hardware" class="detail-section">
+      <div class="prose"><h2>配套触发信号板 · 两种命令入口</h2>
+        <p>本项目使用已有的触发信号板。原理图第1页给出 LMK04828 时钟电路，第2、3页分别展示 USB 与以太网接口。两种接口最终都把控制指令交给 FPGA 内的 UART 接收逻辑。</p>
+      </div>
+      <div class="board-figures">
+      <figure class="figure">
+        <a class="figure-link" target="_blank" rel="noopener" href="../assets/sync-trigger/usb.png">
+          <img src="../assets/sync-trigger/usb.webp" width="1050" height="404" alt="原理图第2页 · USB-C 与 CH342K" loading="lazy" decoding="async">
+          <span>查看大图 ↗</span>
+        </a>
+        <figcaption>原理图第2页 · USB-C 与 CH342K。上位机通过虚拟串口收发指令。</figcaption>
+      </figure>
+      <figure class="figure">
+        <a class="figure-link" target="_blank" rel="noopener" href="../assets/sync-trigger/ethernet.png">
+          <img src="../assets/sync-trigger/ethernet.webp" width="1050" height="482" alt="原理图第3页 · CH9121T 与以太网接口" loading="lazy" decoding="async">
+          <span>查看大图 ↗</span>
+        </a>
+        <figcaption>原理图第3页 · CH9121T 与以太网接口。网络模块负责 UDP 与串口之间的数据转发。</figcaption>
+      </figure>
+      </div>
+    </section>
+    <section id="test" class="detail-section">
+      <div class="prose"><h2>如何验证通道间的时间差</h2>
+        <p>板上用 ILA 核对串口和网口两种入口的粗调、细调及组合偏移。RTL 仿真分别检查了上升沿和下降沿启动时的脉冲宽度。</p>
+        <p>实测时用 CH1A 触发示波器，固定探头和衰减，将时基设为 1 ns/格。CH3B 依次设为 0、+1 和 +2 ns 时，两路上升沿从基本重合变为相差约一格、两格。这个结果反映了相邻设置的边沿位移，不能据此把所有通道的绝对同步误差定为 1 ns。</p>
+      </div>
+      <div class="hero-actions"><a class="back-link" href="optical-acquisition.html">配套项目 · 双通道 2.5 GS/s 万兆光口采集卡 →</a></div>
+    </section>
+    <section id="schematic-pdf" class="detail-section">
+      <div class="prose"><h2>完整原理图 PDF</h2></div>
+      <a class="button button-dark board-download" href="../assets/sync-trigger/trigger.pdf" target="_blank" rel="noopener">查看触发信号板原理图 PDF（6 页） ↗</a>
+    </section>
+    <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">交流这个项目</h2>
+        <p>欢迎说明你关注的功能、接口条件或应用场景。<span class="contact-note">在 GitHub 讨论区留言时，可以带上项目名称。 </span></p>
+      </div>
+      <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+    </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>WEN的个人博客</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
