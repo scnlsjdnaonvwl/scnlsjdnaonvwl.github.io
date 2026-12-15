@@ -6,18 +6,9 @@
   <meta name="description" content="记录我的 FPGA 工程、自绘 PCB 数据采集卡、上位机软件和 ESP32 作品，包含流程框图、软件界面和实物照片。">
   <meta name="theme-color" content="#112638">
   <title>WEN的个人博客 · FPGA、PCB、上位机软件与 ESP32 作品集</title>
-  <script>
-    function setTheme(theme) {
-      document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#071422' : '#f4faff';
-      document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === theme));
-    }
-    let initialTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    try { initialTheme = localStorage.getItem('wen-theme') || initialTheme; } catch {}
-    setTheme(initialTheme);
-  </script>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css?v=9">
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home.css?v=2">
   <script src="motion.js" defer></script>
   <script src="project-carousel.js?v=4" defer></script>
 </head>
@@ -34,19 +25,6 @@
         <a href="#debug-tools">辅助调试工具</a>
         <a href="#contact">联系</a>
       </nav>
-      <div class="modes" role="group" aria-label="首页主题">
-        <button data-mode="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>浅色</button>
-        <button data-mode="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>深色</button>
-      </div>
-      <script>
-        setTheme(initialTheme);
-        for (const button of document.querySelectorAll('[data-mode]')) {
-          button.onclick = () => {
-            setTheme(button.dataset.mode);
-            try { localStorage.setItem('wen-theme', button.dataset.mode); } catch {}
-          };
-        }
-      </script>
     </div>
   </header>
   <main id="main">
