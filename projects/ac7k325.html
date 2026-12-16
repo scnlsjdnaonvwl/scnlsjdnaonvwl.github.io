@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从原理图与 PCB 布局了解 AC7K325 核心板的 FPGA、DDR3、时钟、供电与板间接口。">
+  <meta name="theme-color" content="#112638">
+  <title>AC7K325 核心板 · WEN的个人博客</title>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../home.css?v=6">
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>WEN的个人博客</span></a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a href="../index.html#projects">FPGA 作品集</a>
+        <a href="../index.html#pcb-projects">PCB 作品集</a>
+        <a href="../index.html#software-projects">上位机软件</a>
+        <a href="../index.html#esp32-projects">ESP32 作品集</a>
+        <a href="../index.html#debug-tools">辅助调试工具</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="detail-header">
+      <div class="wrap detail-head-inner">
+        <a class="back-link" href="../index.html#projects" title="返回FPGA 作品集"><span aria-hidden="true">←</span> <span class="return-name">FPGA 作品集</span></a>
+        <p class="project-type">FPGA 工程与采集底板共用平台</p>
+        <h1>AC7K325 核心板</h1>
+        <p class="detail-intro">在我的采集、同步触发和 PXIe 测控工程中，底板负责接入不同的外设，核心板提供可编程逻辑和高速缓存。以示波器为例，底板上的 ADC 把模拟信号转换成数字样点，核心板上的 FPGA 判断触发位置，DDR3 保存触发前后的波形。</p>
+        <dl class="fact-grid">
+          <div><dt>FPGA</dt><dd>XC7K325T</dd></div>
+          <div><dt>DDR3 总线</dt><dd>64 位</dd></div>
+          <div><dt>板框</dt><dd>90 × 65 mm</dd></div>
+          <div><dt>PCB 铜层</dt><dd>14 层</dd></div>
+        </dl>
+      </div>
+    </div>
+    <article class="wrap article board-article">
+      <nav class="article-nav" aria-label="本页章节"><a href="#overview">板上架构</a><a href="#layout">实物与 PCB</a><a href="#copper">布线视图</a><a href="#boot">配置与调试</a><a href="#clock">时钟与接口</a><a href="#ddr">DDR3 缓存</a><a href="#power">电源</a><a href="#pdf">完整 PDF</a></nav>
+    <section class="detail-section" id="overview">
+      <div class="prose"><h2>核心板怎样连接底板与存储器</h2><p>从左下方的板间连接器看起。普通 I/O 可以接入并行采样数据或输出触发脉冲，高速串行数据则通过 GTX 收发器进入 FPGA。采集过程中，FPGA 可以将样点写入右侧的 DDR3，供后续回读。同步触发工程主要使用时钟、计数器和输出引脚。</p></div>
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/architecture.svg" target="_blank" rel="noopener"><img src="../assets/ac7k325/architecture.svg" alt="实线表示信号连接，虚线表示供电关系。各工程按需使用板上资源。" loading="lazy"><span>查看大图 ↗</span></a><figcaption>实线表示信号连接，虚线表示供电关系。各工程按需使用板上资源。</figcaption></figure>
+    </section>
+    <section class="detail-section" id="layout">
+      <div class="prose"><h2>从实物看器件布局</h2><p>正面中央是 FPGA，右侧纵向排列的四颗芯片组成 DDR3 存储区。左侧可见电感与电源芯片。翻到背面，四条板间连接器沿板边布置，中间密集的小器件靠近正面 FPGA 的焊球区域。</p></div>
+      <div class="board-figures">
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/front.png" target="_blank" rel="noopener"><img src="../assets/ac7k325/front.png" alt="正面 · FPGA、DDR3 与电源区" loading="lazy"><span>查看大图 ↗</span></a><figcaption>正面 · FPGA、DDR3 与电源区</figcaption></figure>
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/back.png" target="_blank" rel="noopener"><img src="../assets/ac7k325/back.png" alt="背面 · 四组板间连接器。电源输入为 +5 V，请勿依据修整图接线。" loading="lazy"><span>查看大图 ↗</span></a><figcaption>背面 · 四组板间连接器。电源输入为 +5 V，请勿依据修整图接线。</figcaption></figure>
+      </div>
+      <p>外观展示图根据正反面实拍整理，已移除临时接线。局部丝印与焊盘经过修整，器件位号和引脚定义请以原理图为准。</p>
+    </section>
+    <section class="detail-section" id="copper">
+      <div class="prose"><h2>顶层和底层如何对应</h2><p>两张图均从顶面俯视，便于上下对照。顶层中央的焊盘阵列对应 FPGA，右侧四组焊盘对应存储器。底层板边的细长焊盘把信号接到底板。图中仅选取外层走线、焊盘、过孔和部分丝印，走线进入过孔后可能继续在内层布线。</p></div>
+      <div class="board-figures">
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/top.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/top.webp" alt="顶层 · 金色为焊盘，青色为走线，蓝色为过孔" loading="lazy"><span>查看大图 ↗</span></a><figcaption>顶层 · 金色为焊盘，青色为走线，蓝色为过孔</figcaption></figure>
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/bottom.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/bottom.webp" alt="底层 · 保持顶视方向，便于对照过孔位置" loading="lazy"><span>查看大图 ↗</span></a><figcaption>底层 · 保持顶视方向，便于对照过孔位置</figcaption></figure>
+      </div>
+    </section>
+    <section class="detail-section" id="boot">
+      <div class="prose"><h2>上电配置与在线调试</h2><p>原理图第 1 页给出了六针 JTAG 接口 J3。调试时可以通过 TCK、TMS、TDI、TDO 下载设计，再查看 DONE 指示灯确认配置状态。第 3 页的 U23 是 N25Q128，片选、配置时钟和四根数据线构成 QSPI 接口。将配置写入这颗 Flash 后，板卡可以在上电时加载设计。</p></div>
+      <div class="board-figures">
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p1.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p1.webp" alt="原理图第 1 页 · JTAG 与配置状态" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 1 页 · JTAG 与配置状态</figcaption></figure>
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p3.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p3.webp" alt="原理图第 3 页 · QSPI Flash 与用户指示灯" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 3 页 · QSPI Flash 与用户指示灯</figcaption></figure>
+      </div>
+    </section>
+    <section class="detail-section" id="clock">
+      <div class="prose"><h2>系统时钟和高速串行参考时钟</h2><p>原理图第 14 页中，G1 提供 200 MHz 差分系统时钟，沿 SYS_CLK_P/N 可以追到第 6 页。G2 的 125 MHz 差分时钟接入 GTX 的 Bank 115。两路时钟用途不同，均不能直接当作底板 ADC 的采样率。</p><p>第 8 页列出了 Bank 115 至 118 的 GTX 收发通道。第 15 页可以按 TX、RX 和 CLK 网络名追踪到连接器，第 16 页还引出了普通 I/O 和 5 V 供电。以双通道千兆采集卡为例，ADC 到 FPGA 的 JESD204B 链路使用 GTX，主机侧的千兆网口承担采集后的回传。</p></div>
+      <div class="board-figures">
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p14.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p14.webp" alt="原理图第 14 页 · 两组差分时钟" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 14 页 · 两组差分时钟</figcaption></figure>
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p15.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p15.webp" alt="原理图第 15 页 · GTX 与板间连接器" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 15 页 · GTX 与板间连接器</figcaption></figure>
+      </div>
+    </section>
+    <section class="detail-section" id="ddr">
+      <div class="prose"><h2>四颗存储器怎样拼成 64 位</h2><p>原理图第 6、7 页给出了 FPGA 侧的 DDR3 信号。第 12 页的 U2、U3 分别接 D0～D15、D16～D31，第 13 页的 U4、U5 接续到 D63。四颗 MT41J256M16HA-125 共用地址和控制信号，每颗提供 16 位数据，合计 64 位。按图中每颗 256M × 16 位的规格计算，总容量为 2 GiB。</p><p>在示波器工程中，FPGA 持续向环形缓存写入样点。触发时记录当前位置，再保存一段后触发数据，回读时就能把触发点前后的波形拼到一起。这里的 64 位指板上的数据线宽度，工程内存储控制器的用户接口可以采用不同位宽。</p></div>
+      <div class="board-figures">
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p6.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p6.webp" alt="原理图第 6 页 · FPGA 侧数据线与选通线" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 6 页 · FPGA 侧数据线与选通线</figcaption></figure>
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p12.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p12.webp" alt="原理图第 12 页 · 低 32 位数据与共用地址线" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 12 页 · 低 32 位数据与共用地址线</figcaption></figure>
+      </div>
+    </section>
+    <section class="detail-section" id="power">
+      <div class="prose"><h2>从 5 V 输入到各组负载</h2><p>原理图第 17 页中，5 V 输入经降压产生 1.0 V 和 1.8 V，分别用于核心与辅助电路。沿 1V0_PG、1V8_PG 可以查看前级电源就绪信号与后级使能的关系。第 18 页给出了 DDR3 的 1.5 V 供电，以及由 TPS51200 提供的终端与参考电压。</p><p>第 19 页还有收发器用的 1.2 V 和板上 3.3 V 电源。第 20 页列出了各组 HR Bank 的 I/O 供电。设计采集底板时，要把连接器上的信号追到对应 Bank，核对供电电压与外设电平。</p></div>
+      <div class="board-figures">
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p17.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p17.webp" alt="原理图第 17 页 · 核心与辅助供电" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 17 页 · 核心与辅助供电</figcaption></figure>
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p18.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p18.webp" alt="原理图第 18 页 · DDR3 供电、终端与参考电压" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 18 页 · DDR3 供电、终端与参考电压</figcaption></figure>
+      </div>
+    </section>
+    <section class="detail-section" id="pdf">
+      <div class="prose"><h2>完整核心板原理图</h2>
+        <p>核心板由硬件工程师设计。这里结合我使用该板的工程介绍其连接关系，布线视图根据 Allegro 板图数据绘制。</p>
+        <a class="button button-dark board-download" href="../assets/ac7k325/schematic.pdf" target="_blank" rel="noopener">查看完整原理图 PDF（20 页） ↗</a>
+      </div>
+    </section>
+    <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">交流这个项目</h2>
+        <p>欢迎说明你关注的功能、接口条件或应用场景。<span class="contact-note">在 GitHub 讨论区留言时，可以带上项目名称。 </span></p>
+      </div>
+      <a class="button button-dark" href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io/discussions">进入 GitHub 讨论区 <span aria-hidden="true">↗</span></a>
+    </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>WEN的个人博客</span>
+      <a href="https://github.com/scnlsjdnaonvwl/scnlsjdnaonvwl.github.io">网站仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
