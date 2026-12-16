@@ -71,7 +71,7 @@
     </section>
     <section class="detail-section" id="clock">
       <div class="prose"><h2>系统时钟从哪里来</h2>
-        <p>我的大多数 Kintex-7 工程都用板载的 <strong>100 MHz 单端时钟</strong>作为系统时钟输入。沿<a href="../assets/ac7k325/p3.webp">原理图第 3 页</a>的 Y1 看，振荡器的 3 脚输出经过 33 Ω 串联电阻 R337，接到 FPGA 的 Bank 14，封装引脚为 T26（IO_L12P_T1_MRCC_14）。</p>
+        <p>我的大多数 Kintex-7 工程都用板载的 <strong>100 MHz 单端时钟</strong>作为系统时钟输入。沿<a href="../assets/ac7k325/p3.webp" target="_blank" rel="noopener">原理图第 3 页</a>的 Y1 看，振荡器的 3 脚输出经过 33 Ω 串联电阻 R337，接到 FPGA 的 Bank 14，封装引脚为 T26（IO_L12P_T1_MRCC_14）。</p>
         <p>同一根时钟线在不同工程里有不同的端口名。同步触发、四通道相位解算和双通道千兆采集卡用 <code>sys_clk</code>，四通道示波器用 <code>sys_100m</code>，PXIe 测控工程用 <code>clk_100M</code>。查约束时从 T26 入手，就能找到对应的顶层端口。100 MHz 对应 10 ns 周期，内部逻辑还可以通过时钟管理模块得到其他频率。</p>
         <h3>另外两路差分时钟</h3>
         <p>原理图第 14 页中，G1 提供 200 MHz 差分时钟，沿 SYS_CLK_P/N 可以追到第 6 页。这里的 SYS_CLK 是原理图网络名，与上述工程接在 T26 的单端输入分属两条路径。G2 提供 125 MHz 差分参考时钟，接入 GTX Bank 115。底板 ADC 的采样率则由其采样时钟和工作配置决定。</p>
