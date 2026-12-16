@@ -214,3 +214,7 @@ body {
   .detail-head-inner > .back-link::after { content:"返回"; font-size:13px }
   .return-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 }
+
+.core-platform { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.2rem; padding:1rem 1.25rem; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:16px; background:var(--glass) }
+.core-platform p { flex:1 1 30rem; margin:0; color:var(--ink); line-height:1.7 }
+.core-platform a { text-decoration:none }

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从原理图与 PCB 布局了解 AC7K325 核心板的 FPGA、DDR3、时钟、供电与板间接口。">
+  <meta name="description" content="从原理图与 PCB 布局了解 Kintex-7 核心板的 FPGA、DDR3、时钟、供电与板间接口。">
   <meta name="theme-color" content="#112638">
-  <title>AC7K325 核心板 · WEN的个人博客</title>
+  <title>Kintex-7 核心板 · WEN的个人博客</title>
   <script src="../theme.js"></script>
   <link rel="stylesheet" href="../styles.css?v=9">
   <link rel="stylesheet" href="../home.css?v=6">
@@ -31,7 +31,7 @@
       <div class="wrap detail-head-inner">
         <a class="back-link" href="../index.html#projects" title="返回FPGA 作品集"><span aria-hidden="true">←</span> <span class="return-name">FPGA 作品集</span></a>
         <p class="project-type">FPGA 工程与采集底板共用平台</p>
-        <h1>AC7K325 核心板</h1>
+        <h1>Kintex-7 核心板</h1>
         <p class="detail-intro">在我的采集、同步触发和 PXIe 测控工程中，底板负责接入不同的外设，核心板提供可编程逻辑和高速缓存。以示波器为例，底板上的 ADC 把模拟信号转换成数字样点，核心板上的 FPGA 判断触发位置，DDR3 保存触发前后的波形。</p>
         <dl class="fact-grid">
           <div><dt>FPGA</dt><dd>XC7K325T</dd></div>
@@ -42,7 +42,7 @@
       </div>
     </div>
     <article class="wrap article board-article">
-      <nav class="article-nav" aria-label="本页章节"><a href="#overview">板上架构</a><a href="#layout">实物与 PCB</a><a href="#copper">布线视图</a><a href="#boot">配置与调试</a><a href="#clock">时钟与接口</a><a href="#ddr">DDR3 缓存</a><a href="#power">电源</a><a href="#pdf">完整 PDF</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="#overview">板上架构</a><a href="#layout">实物与 PCB</a><a href="#copper">布线视图</a><a href="#boot">配置与调试</a><a href="#clock">时钟与接口</a><a href="#ddr">DDR3 缓存</a><a href="#power">电源与上电时序</a><a href="#pdf">完整 PDF</a></nav>
     <section class="detail-section" id="overview">
       <div class="prose"><h2>核心板怎样连接底板与存储器</h2><p>从左下方的板间连接器看起。普通 I/O 可以接入并行采样数据或输出触发脉冲，高速串行数据则通过 GTX 收发器进入 FPGA。采集过程中，FPGA 可以将样点写入右侧的 DDR3，供后续回读。同步触发工程主要使用时钟、计数器和输出引脚。</p></div>
         <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/architecture.svg" target="_blank" rel="noopener"><img src="../assets/ac7k325/architecture.svg" alt="实线表示信号连接，虚线表示供电关系。各工程按需使用板上资源。" loading="lazy"><span>查看大图 ↗</span></a><figcaption>实线表示信号连接，虚线表示供电关系。各工程按需使用板上资源。</figcaption></figure>
@@ -84,10 +84,32 @@
       </div>
     </section>
     <section class="detail-section" id="power">
-      <div class="prose"><h2>从 5 V 输入到各组负载</h2><p>原理图第 17 页中，5 V 输入经降压产生 1.0 V 和 1.8 V，分别用于核心与辅助电路。沿 1V0_PG、1V8_PG 可以查看前级电源就绪信号与后级使能的关系。第 18 页给出了 DDR3 的 1.5 V 供电，以及由 TPS51200 提供的终端与参考电压。</p><p>第 19 页还有收发器用的 1.2 V 和板上 3.3 V 电源。第 20 页列出了各组 HR Bank 的 I/O 供电。设计采集底板时，要把连接器上的信号追到对应 Bank，核对供电电压与外设电平。</p></div>
+      <div class="prose">
+        <h2>电源结构与上电时序</h2>
+        <p>核心板从底板接入 5 V。设计时先让 FPGA 内核建立工作电压，再启动辅助电源，最后放行存储器、收发器终端和外设等分支。各稳压器从 5 V 取电，前一级通过控制信号决定下一级何时启动。</p>
+      </div>
+      <figure class="figure figure-image">
+        <a class="figure-link" href="../assets/ac7k325/enable.svg" target="_blank" rel="noopener"><img src="../assets/ac7k325/enable.svg" loading="lazy" alt="1.0 V 使能 1.8 V，随后并行使能 1.2 V、1.5 V、3.3 V 和 VCCIO_HR"><span>查看大图 ↗</span></a>
+        <figcaption>根据工程师的电源规划图及原理图第 17～20 页整理。箭头表示使能顺序，图中没有按时间比例绘制。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>为什么先启动内核，再启动接口</h3>
+        <p>按照 <a href="https://docs.amd.com/api/khub/documents/BhulK6GRrzUpQYw0lzrnMA/content#page=7">AMD Kintex-7 数据手册 DS182 第 7 页</a>的建议，按内核、块 RAM、辅助电源、I/O 电源的顺序上电，有助于减小启动电流，并使 I/O 在上电期间保持高阻态。这样，底板上的 ADC 或其他外设就不容易与尚在启动的 FPGA 同时驱动一根信号线。</p>
+        <p>这块板上的 VCCINT 和 VCCBRAM 都使用 1.0 V，可以一同上升。GTX 的模拟电源 MGTAVCC 也从该路经滤波取得，终端电源 MGTAVTT 则等到后级才开启，以减小收发器启动时的额外电流。</p>
+        <h3>两级控制电路怎样工作</h3>
+        <p><strong>第一级 · 1.0 V → 1.8 V。</strong>原理图第 17 页中，U15 产生 1.0 V。电压上升后，Q1 导通，Q2 截止，输出经上拉形成 1V0_PG，送到 U16 的 EN 端，启动 1.8 V 辅助电源。</p>
+        <p><strong>第二级 · 1.8 V → 四路使能。</strong>原理图第 18 页中，Q3、Q4 检测 1.8 V，产生 1V8_PG。这个信号同时接到 U17、U19、U21 和 U22 的使能端。两级电路中的电阻和电容会影响控制信号的上升时间，实际延迟还要结合器件阈值和负载测量。</p>
+        <p>四路共享启动条件，各自达到额定电压的时间可能不同。实测时可以用 5 V 上升沿作为触发参考，先对照 1.0 V、1.8 V 和 1V8_PG，再分次观察四个输出，区分使能时刻与电压稳定时刻。</p>
+        <h3>DDR3 与底板接口如何取电</h3>
+        <p>原理图第 18 页中，U17 输出 1.5 V，供 DDR3 和相关 FPGA Bank 使用。U18 配合 3.3 V 供电，产生约为 DDR3 电源一半的终端电压与参考电压。第 19 页给出了 3.3 V 和 1.2 V 两个分支。第 20 页列出了 HR Bank 的电源选配网络，匹配底板电平时还需核对实际焊接的零欧电阻。</p>
+      </div>
       <div class="board-figures">
         <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p17.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p17.webp" alt="原理图第 17 页 · 核心与辅助供电" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 17 页 · 核心与辅助供电</figcaption></figure>
         <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p18.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p18.webp" alt="原理图第 18 页 · DDR3 供电、终端与参考电压" loading="lazy"><span>查看大图 ↗</span></a><figcaption>原理图第 18 页 · DDR3 供电、终端与参考电压</figcaption></figure>
+      </div>
+      <div class="board-figures">
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p19.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p19.webp" loading="lazy" alt="3.3 V 外设电源与 1.2 V 收发器终端电源"><span>查看大图 ↗</span></a><figcaption>原理图第 19 页 · 3.3 V 外设电源与 1.2 V 收发器终端电源</figcaption></figure>
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/p20.webp" target="_blank" rel="noopener"><img src="../assets/ac7k325/p20.webp" loading="lazy" alt="HR Bank 供电与零欧电阻选配"><span>查看大图 ↗</span></a><figcaption>原理图第 20 页 · HR Bank 供电与零欧电阻选配</figcaption></figure>
       </div>
     </section>
     <section class="detail-section" id="pdf">
