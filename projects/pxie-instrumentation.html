@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="八个板卡工程复用 PCIe 与寄存器访问架构，覆盖模拟输入输出、数字输入输出、PWM 和 RS485。">
+  <meta name="description" content="五个交付工程共用 PCIe 寄存器接口，涵盖模拟量输入与输出、数字量输入与输出，以及集成 PWM 和 RS485 的混合通信板。">
   <meta name="theme-color" content="#112638">
   <title>PXIe 多功能测控板卡 · WEN的个人博客</title>
   <script src="../theme.js"></script>
@@ -32,9 +32,9 @@
         <a class="back-link" href="../index.html#projects" title="返回FPGA 作品集"><span aria-hidden="true">←</span> <span class="return-name">FPGA 作品集</span></a>
         <p class="project-type">模块化测控</p>
         <h1>PXIe 多功能测控板卡</h1>
-        <p class="detail-intro">这一组 Kintex-7 工程共用 PXIe 上的 PCIe 通路，把模拟量、数字量和通信功能做成各自独立的板卡工程。主机访问方式一致，板内的采集、输出和保护逻辑按板卡用途配置。</p>
+        <p class="detail-intro">这套 PXIe 测控系统最终交付了五个 Kintex-7 工程。模拟量输入、模拟量输出、数字量输入、数字量输出各对应一块功能板，混合通信板集成 PWM 和 RS485。五块板采用统一的主机寄存器访问方式。</p>
         <dl class="fact-grid">
-            <div><dt>板卡工程</dt><dd>8 个</dd></div>
+            <div><dt>交付工程</dt><dd>5 个</dd></div>
             <div><dt>FPGA</dt><dd>Kintex-7</dd></div>
             <div><dt>主机接口</dt><dd>PCIe Gen2 ×4</dd></div>
             <div><dt>控制通路</dt><dd>32 位寄存器</dd></div>
@@ -42,7 +42,7 @@
       </div>
     </div>
     <article class="wrap article">
-      <nav class="article-nav" aria-label="本页章节"><a href="ac7k325.html">Kintex-7 核心板介绍 →</a><a href="#architecture">公共 PCIe 与业务逻辑</a><a href="#boards">八个板卡工程的功能</a><a href="#schematics">底板原理图</a><a href="#schematic-pdf">完整 PDF</a><a href="#flow">采集、保护和通信流程</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="ac7k325.html">Kintex-7 核心板介绍 →</a><a href="#architecture">公共 PCIe 与业务逻辑</a><a href="#boards">五个交付工程</a><a href="#schematics">底板原理图</a><a href="#flow">采集、保护和通信流程</a><a href="#validation">板级调试与实测结果</a><a href="#schematic-pdf">完整 PDF</a></nav>
     <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
       <div class="prose">
         <h2 id="heading-architecture">公共 PCIe 与业务逻辑</h2>
@@ -50,31 +50,28 @@
         <p>主机访问沿用同一套结构，各板卡的具体业务功能见下表。</p>
       </div>
       <figure class="figure figure-image">
-        <a href="../assets/pxie-instrumentation-architecture-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="公共 PCIe 架构与五个代表性 PXIe 测控板卡的详细结构图，查看大图，新窗口">
-          <img src="../assets/previews/pxie-instrumentation-architecture-public.768.webp" srcset="../assets/previews/pxie-instrumentation-architecture-public.768.webp 768w, ../assets/previews/pxie-instrumentation-architecture-public.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="2880" height="2208" alt="公共 PCIe 架构与五个代表性 PXIe 测控板卡的详细结构图" loading="lazy" decoding="async">
+        <a href="../assets/pxie-instrumentation-architecture-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="公共 PCIe 架构与五个交付工程的结构图，查看大图，新窗口">
+          <img src="../assets/previews/pxie-instrumentation-architecture-public.768.webp" srcset="../assets/previews/pxie-instrumentation-architecture-public.768.webp 768w, ../assets/previews/pxie-instrumentation-architecture-public.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="2880" height="2208" alt="公共 PCIe 架构与五个交付工程的结构图" loading="lazy" decoding="async">
           <span aria-hidden="true">查看大图 ↗</span>
         </a>
-        <figcaption>公共 PCIe 架构与五个代表性 PXIe 测控板卡的详细结构图</figcaption>
+        <figcaption>公共 PCIe 架构与五个交付工程的结构图</figcaption>
       </figure>
     </section>
     <section id="boards" class="detail-section" aria-labelledby="heading-boards">
       <div class="prose">
-        <h2 id="heading-boards">八个板卡工程的功能</h2>
-        <table class="spec-table"><caption class="sr-only">PXIe 子工程及其主要功能</caption><thead><tr><th scope="col">板卡工程</th><th scope="col">主要功能</th></tr></thead><tbody>
+        <h2 id="heading-boards">五个交付工程</h2>
+        <table class="spec-table"><caption class="sr-only">PXIe 交付工程及其主要功能</caption><thead><tr><th scope="col">板卡工程</th><th scope="col">主要功能</th></tr></thead><tbody>
         <tr><th scope="row">模拟量输入</th><td>ADS127L18 八路同步采集，将有符号样点和状态交给主机。</td></tr>
         <tr><th scope="row">模拟量输出</th><td>AD5676R 八路 16 位输出，支持直流设定和预置波形。</td></tr>
         <tr><th scope="row">数字量输入</th><td>32 路并行输入和一路干接点状态读取。</td></tr>
-        <tr><th scope="row">数字量输出</th><td>32 路输出与独立通道故障锁存。</td></tr>
-        <tr><th scope="row">数字量输出带延时</th><td>在逐通道保护基础上增加两个定时就绪信号。</td></tr>
-        <tr><th scope="row">PWM</th><td>八路 PWM，各通道设置频率、占空比和相位。</td></tr>
-        <tr><th scope="row">混合通信板</th><td>八路 PWM 和三路半双工 RS485。</td></tr>
-        <tr><th scope="row">独立串口板</th><td>单路半双工 RS485，含收发 FIFO 和方向控制。</td></tr>
+        <tr><th scope="row">数字量输出</th><td>32 路输出，逐通道锁存故障并关断，另提供两路延时就绪信号。</td></tr>
+        <tr><th scope="row">混合通信板</th><td>八路 PWM 可分别设置频率、占空比和相位。三路半双工 RS485 各自管理收发 FIFO 和方向切换。</td></tr>
         </tbody></table>
       </div>
     </section>
     <section id="schematics" class="detail-section" aria-labelledby="heading-schematics">
       <div class="prose"><h2 id="heading-schematics">底板原理图 · 三种板卡的现场接口</h2></div>
-      <div class="prose"><p>八个 FPGA 工程共用一套主机寄存器访问方式。下面选取三块板的电路，分别看寄存器写入如何改变模拟输出、外部开关状态如何读回，以及 PWM 和串口信号如何接到外部设备。</p></div>
+      <div class="prose"><p>五个 FPGA 工程共用一套主机寄存器访问方式。下面选取三块板的电路，分别看寄存器写入如何改变模拟输出、外部开关状态如何读回，以及 PWM 和串口信号如何接到外部设备。</p></div>
       <div class="board-figures">
         <figure class="figure">
           <a class="figure-link" href="../assets/fpga-schematics/pxie-dac.png" target="_blank" rel="noopener" aria-label="PXIe-A5676 模拟量输出板 · 第4页，新窗口查看高清局部">
@@ -91,7 +88,7 @@
           <figcaption>PXIe-D3201 数字量输入板 · 第2页。图中两路输入经过限流电阻和 CT817C 光耦，转换到 3.3 V 逻辑侧。FPGA 汇集 32 路输入状态供主机读取。</figcaption>
         </figure>
       </div>
-      <div class="prose"><p>PXIe-C2342 混合通信板同时提供八路 PWM 和三路半双工 RS485。下图分别选取前四路 PWM 的隔离电路和第一路串口的收发电路。</p></div>
+      <div class="prose"><p>PXIe-C2342 混合通信板同时提供八路 PWM 可分别设置频率、占空比和相位。三路半双工 RS485 各自管理收发 FIFO 和方向切换。下图分别选取前四路 PWM 的隔离电路和第一路串口的收发电路。</p></div>
       <div class="board-figures">
         <figure class="figure">
           <a class="figure-link" href="../assets/fpga-schematics/pxie-pwm.png" target="_blank" rel="noopener" aria-label="PXIe-C2342 · 第3页，PWM 数字隔离，新窗口查看高清局部">
@@ -112,7 +109,7 @@
     <section id="flow" class="detail-section" aria-labelledby="heading-flow">
       <div class="prose">
         <h2 id="heading-flow">采集、保护和通信流程</h2>
-        <p>模拟量采集通过异步 FIFO 隔离随路采样时钟和系统时钟。输出板按通道更新 DAC。数字输出板独立处理每路故障反馈，故障锁存后关断该路，反馈恢复且收到清除请求时才解除锁存。</p>
+        <p>模拟量采集通过异步 FIFO 隔离随路采样时钟和系统时钟。输出板按通道更新 DAC。数字输出板独立处理每路故障反馈，故障锁存后关断该路，反馈恢复且收到清除请求时才解除锁存。两路就绪信号共用 100 MHz 计数器，按设计分别在计时开始后 10 s 和 12 s 置位。</p>
         <p>PWM 的频率更新会重新建立公共相位基准。RS485 收发通过异步 FIFO 与 PCIe 访问域解耦，发送状态机负责半双工方向切换。</p>
       </div>
       <figure class="figure figure-image">
@@ -122,6 +119,133 @@
         </a>
         <figcaption>PXIe 主机事务、模拟和数字量处理及串口通信的详细流程图</figcaption>
       </figure>
+    </section>
+    <section id="validation" class="detail-section" aria-labelledby="heading-validation">
+      <div class="prose">
+        <h2 id="heading-validation">板级调试与实测结果</h2>
+        <p>我先在外设接口上抓取时钟和数据，再到系统时钟域核对寄存器中的值。下面的波形由 Vivado 2019.2 离线回放原始 ILA 文件获得。各组图来自不同次调试，图注标明了模块联调和板卡工程的抓取位置。</p>
+      </div>
+      <dl class="fact-grid">
+        <div><dt>ADC 帧复核</dt><dd>10 / 10 一致</dd></div>
+        <div><dt>每帧时钟数</dt><dd>32 个</dd></div>
+        <div><dt>DAC 完整写帧</dt><dd>4 帧</dd></div>
+        <div><dt>数字输入字宽</dt><dd>32 位</dd></div>
+      </dl>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">01　模拟量输入 · 从串行数据还原一帧</h3>
+        <p>ADS127L18 的配置口和采样输出使用不同的时钟。调试采样通路时，我把片选、启动信号、随路时钟 DCLK、数据线和接收寄存器放在同一窗口。图里片选和启动信号均保持高电平，DCLK 继续翻转，接收逻辑每凑齐 32 位就置位一次 data_ready。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/pxie-validation/pxFrame-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/pxie-validation/pxFrame-panel.png" width="2010" height="410" style="height:auto" loading="lazy" alt="ADS127L18 模块联调 · 黄色游标在样点 1,853。串行输入探针 p_1_in 对应本次接收逻辑使用的 DOUT[6]，锁存后的数据字为 0x87000066。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>ADS127L18 模块联调 · 黄色游标在样点 1,853。串行输入探针 p_1_in 对应本次接收逻辑使用的 DOUT[6]，锁存后的数据字为 0x87000066。</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>逐位核对接收结果。</strong> 在 8,192 个 ILA 样点中，data_ready 共出现 11 次上升沿，构成 10 个完整间隔。我在每个间隔内按 DCLK 上升沿读取数据位，先收到的位放在高位，再与该帧结束时 FPGA 锁存的 32 位字比较。10 帧均包含 32 个上升沿，重组结果逐帧一致。</p>
+      </div>
+      <table class="spec-table" style="margin-bottom:1.25rem">
+        <thead><tr><th scope="col">就绪沿索引</th><th scope="col">从串行线重组的数据与寄存器对照</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">290 → 1,072</th><td>0x87000065，与锁存值一致。</td></tr>
+          <tr><th scope="row">1,072 → 1,853</th><td>0x87000066，与图中黄色游标读数一致。</td></tr>
+          <tr><th scope="row">1,853 → 2,634</th><td>0x87000068，与锁存值一致。</td></tr>
+        </tbody>
+      </table>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">02　模拟量输入 · 多通道数据跨时钟域</h3>
+        <p>串行接收正确后，下一步是让主机侧读到完整的数据字。工程为各通道配置异步 FIFO，在随路时钟域以 data_ready 作为写使能，系统侧在 100 MHz 时钟域取出数据。下图选取另一份抓取中的第 1 至第 7 号寄存器。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/pxie-validation/px139-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/pxie-validation/px139-panel.png" width="2010" height="445" style="height:auto" loading="lazy" alt="多通道 ADC 模块联调 · 在索引 1,437 和 2,219 处，图中七个 32 位数据字均在同一采样索引发生变化。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>多通道 ADC 模块联调 · 在索引 1,437 和 2,219 处，图中七个 32 位数据字均在同一采样索引发生变化。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>以第一行 sys_ad_data1 为例，索引 1,436 处为 0x09F8DDF2，下一点更新为 0x09F8DDE4，到 2,219 处变为 0x09F8DDEC。横向观察可以确认两次更新之间数据保持稳定，纵向对照可以检查各路更新是否落在同一拍。这里显示的是含状态位的原始数据字。</p>
+      </div>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">03　模拟量输出 · 解码 DAC 写入时序</h3>
+        <p>AD5676R 的八路输出共用 SPI 总线。我用 SYNC 的低电平划出一帧，在 SCLK 的下降沿依次读取 MOSI。每帧共 24 位，按高位在前的顺序拆成 4 位命令、4 位地址和 16 位数据。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/pxie-validation/px137-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/pxie-validation/px137-panel.png" width="2010" height="332" style="height:auto" loading="lazy" alt="AD5676R 模块联调 · 从索引 524 到 1,004 可见一次完整写入。上三行依次是片选、时钟和串行数据，底部为内部正弦数据源。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>AD5676R 模块联调 · 从索引 524 到 1,004 可见一次完整写入。上三行依次是片选、时钟和串行数据，底部为内部正弦数据源。</figcaption>
+      </figure>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/pxie-validation/spi-frame.svg" target="_blank" rel="noopener">
+          <img src="../assets/pxie-validation/spi-frame.svg" width="1080" height="464" style="height:auto" loading="lazy" alt="同一份 ILA 离线解码 · 上图逐位展开选中的 SPI 帧。下图用完整 2,048 点记录显示正弦数据源的一小段，码值从 98 更新到 134。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>同一份 ILA 离线解码 · 上图逐位展开选中的 SPI 帧。下图用完整 2,048 点记录显示正弦数据源的一小段，码值从 98 更新到 134。</figcaption>
+      </figure>
+      <table class="spec-table" style="margin-bottom:1.25rem">
+        <thead><tr><th scope="col">帧起点</th><th scope="col">从 MOSI 解出的命令、通道和数据</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">24</th><td>0x370000　命令 0x3，通道 7，数据 0x0000。</td></tr>
+          <tr><th scope="row">524</th><td>0x303FFF　命令 0x3，通道 0，数据 0x3FFF。</td></tr>
+          <tr><th scope="row">1,024</th><td>0x313FFF　命令 0x3，通道 1，数据 0x3FFF。</td></tr>
+          <tr><th scope="row">1,524</th><td>0x325FFF　命令 0x3，通道 2，数据 0x5FFF。</td></tr>
+        </tbody>
+      </table>
+      <div class="prose">
+        <p>四帧的起点相隔 500 个 ILA 采样间隔，地址从 7 回到 0，再依次切换到 1、2。通道 0 和 1 写入的数据相同，地址相差一位，适合核对移位寄存器中地址与数据的分界。内部正弦源和 SPI 写入值分开观察，后者由各通道选择的输出模式决定。</p>
+      </div>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">04　数字量输入 · 从引脚定位到读回位</h3>
+        <p>32 路输入打包为一个字，最低位编号为 0。核对通道映射时，我先在引脚侧看具体哪一位翻转，再按位权重建整个输入字。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/pxie-validation/px142-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/pxie-validation/px142-panel.png" width="2010" height="375" style="height:auto" loading="lazy" alt="数字输入模块联调 · 索引 1,024 处，第 31 位从 1 变为 0。相邻三位和干接点信号保持高电平。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>数字输入模块联调 · 索引 1,024 处，第 31 位从 1 变为 0。相邻三位和干接点信号保持高电平。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>逐行检查全部 32 位，输入字从 0xFFFFFFFF 变为 0x7FFFFFFF。两个值异或得到 0x80000000，只有最高位发生变化。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/pxie-validation/px138-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/pxie-validation/px138-panel.png" width="2010" height="225" style="height:auto" loading="lazy" alt="数字量输入板 PCIe 工程 · 另一轮板上抓取中，读回通路的 rd_data_reflection1 保持为 0xFFFFFFFB，对应第 2 位为低。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>数字量输入板 PCIe 工程 · 另一轮板上抓取中，读回通路的 rd_data_reflection1 保持为 0xFFFFFFFB，对应第 2 位为低。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>板卡顶层将 signal_in 直接接到这个读回数据字。0xFFFFFFFB 的低四位从位 3 到位 0 依次为 1011，位 2 为 0。这个例子说明了如何从一个十六进制读数反查对应的输入端。</p>
+      </div>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">05　混合通信板 · PWM 引脚和串口接收状态</h3>
+        <p>混合通信板同时驱动八路 PWM，并管理三路半双工 RS485。下面选取集成前的模块调试记录，分别检查输出位序和接收 FIFO 的读出条件。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/pxie-validation/px134-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/pxie-validation/px134-panel.png" width="2010" height="485" style="height:auto" loading="lazy" alt="PWM 模块联调 · 八行从上到下对应位 0 至位 7。第 3、7 位为低，其余为高，按位 7 至位 0 拼成 0x77。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>PWM 模块联调 · 八行从上到下对应位 0 至位 7。第 3、7 位为低，其余为高，按位 7 至位 0 拼成 0x77。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>这份 2,048 点记录保存了各路的电平组合。对照输出引脚时，先按位号确认对应关系。测量频率和占空比则要在同一窗口内看到完整周期。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/pxie-validation/px140-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/pxie-validation/px140-panel.png" width="2010" height="300" style="height:auto" loading="lazy" alt="RS485 接收 FIFO 模块联调 · 数据端为 0xAB，读使能 rx_rd 为 0，空标志 rx_empty 为 1。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>RS485 接收 FIFO 模块联调 · 数据端为 0xAB，读使能 rx_rd 为 0，空标志 rx_empty 为 1。</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>怎样判断一个字节能否读取？</strong> 数据线上有数值时，还要看 FIFO 是否为空。图中 0xAB 是数据端保持的值，当前没有可读字节。另一份 ILA 导出的 CSV 中，数据端为 0x12，空标志同样为 1，读使能为 0。主机应先检查对应串口的空标志，再发起读取。</p>
+        <p>早期 UART 命令解析模块还保留了一份 1,024 点 ILA 快照。命令寄存器为 0x33，状态机停在 WAIT1。对照该模块的状态转移逻辑，只有收到有效字节才会更新命令寄存器并进入发送准备状态。</p>
+      </div>
     </section>
     <section id="schematic-pdf" class="detail-section" aria-labelledby="heading-pdf">
       <div class="prose"><h2 id="heading-pdf">完整原理图 PDF</h2></div>
