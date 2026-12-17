@@ -44,7 +44,7 @@
       </div>
     </div>
     <article class="wrap article">
-      <nav class="article-nav" aria-label="本页章节"><a href="ac7k325.html">Kintex-7 核心板介绍 →</a><a href="#demo" hidden>交互演示</a><a href="#architecture">系统架构</a><a href="#host">Windows 上位机</a><a href="#timing">时序调度</a><a href="#hardware">配套电路</a><a href="#test">时序验证</a><a href="#schematic-pdf">完整 PDF</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="ac7k325.html">Kintex-7 核心板介绍 →</a><a href="#demo" hidden>交互演示</a><a href="#architecture">系统架构</a><a href="#host">Windows 上位机</a><a href="#timing">时序调度</a><a href="#hardware">配套电路</a><a href="#validation">板级调试与实测结果</a><a href="#schematic-pdf">完整 PDF</a></nav>
     <section id="demo" class="detail-section" hidden aria-labelledby="demo-title">
       <div class="prose">
         <h2 id="demo-title">同步触发交互演示</h2>
@@ -160,10 +160,65 @@
       </figure>
       </div>
     </section>
-    <section id="test" class="detail-section">
-      <div class="prose"><h2>如何验证通道间的时间差</h2>
-        <p>板上用 ILA 核对串口和网口两种入口的粗调、细调及组合偏移。RTL 仿真分别检查了上升沿和下降沿启动时的脉冲宽度。</p>
-        <p>实测时用 CH1A 触发示波器，固定探头和衰减，将时基设为 1 ns/格。CH3B 依次设为 0、+1 和 +2 ns 时，两路上升沿从基本重合变为相差约一格、两格。这个结果反映了相邻设置的边沿位移，不能据此把所有通道的绝对同步误差定为 1 ns。</p>
+    <section id="validation" class="detail-section" aria-labelledby="heading-validation">
+      <div class="prose" id="test">
+        <h2 id="heading-validation">板级调试与实测结果</h2>
+        <p>上位机发出一条 OUT 命令后，哪些通道参加触发？它们相差几个时钟周期？半周期的偏移能否在板外看到？我把验证分成三步，先看 FPGA 内部调度，再用两种通信入口重复测试，最后用示波器比较输出端的上升沿。</p>
+      </div>
+      <dl class="fact-grid">
+        <div><dt>主输出</dt><dd>2 组 × 8 路</dd></div>
+        <div><dt>辅助输出</dt><dd>EX_TRIG</dd></div>
+        <div><dt>调度时钟</dt><dd>500 MHz</dd></div>
+        <div><dt>每次 ILA 深度</dt><dd>4,096 点</dd></div>
+      </dl>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">01　展开通道位，检查谁先输出</h3>
+        <p>下面两张图由 Vivado 2019.2 分别回放两份原始 ILA 文件。红色 T 标出抓取触发位置，黄色游标对应左侧读数。两次的选通掩码均为 0x1FFFF，16 路主输出和辅助输出全部启用。A、B 两条总线的最低位分别对应 CH1A、CH1B。</p>
+      </div>
+      <figure class="figure figure-image">
+        <a class="figure-link" href="../assets/trigger-validation/triggerA-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/trigger-validation/triggerA-panel.png" width="2010" height="790" style="height:auto" loading="lazy" alt="第一次抓取 · 索引 2,048 处 EX_TRIG 先置位。到 2,049 时，B 组为 FF，A 组为 7F。展开后能看到 CH8A 在 2,050 才置位。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>第一次抓取 · 索引 2,048 处 EX_TRIG 先置位。到 2,049 时，B 组为 FF，A 组为 7F。展开后能看到 CH8A 在 2,050 才置位。</figcaption>
+      </figure>
+      <figure class="figure figure-image">
+        <a class="figure-link" href="../assets/trigger-validation/triggerB-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/trigger-validation/triggerB-panel.png" width="2010" height="790" style="height:auto" loading="lazy" alt="第二次抓取 · 索引 2,047 处 A、B 两组同时变为 FF。此时 EX_TRIG 仍为 0，下一拍才置位。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>第二次抓取 · 索引 2,047 处 A、B 两组同时变为 FF。此时 EX_TRIG 仍为 0，下一拍才置位。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">02　如何从 2 ns 的采样间隔读出 1 ns 步进</h3>
+        <p>ILA 抓取的是送往 ODDR 的内部调度信号。500 MHz 时钟每周期 2 ns，单看总线置位的先后，会漏掉同一周期内的半拍差。工程的校验脚本还会读取每路的 <code>debug_phase</code> 位。</p>
+        <p><strong>相对延时 = 2 ns × 两路置位索引差 + 1 ns × 两路相位位之差。</strong> 两项都以目标通道减去 CH1A。第一张图里 EX_TRIG 比 CH1A 早一拍，但它的相位位为 1，CH1A 为 0，所以调度时间差是 −2 + 1 = −1 ns。第二张图相位位全为 0，EX_TRIG 则晚 2 ns。</p>
+        <p>再分别从串口和 UDP 发送六组配置。对两种入口各自导出的六份 ILA CSV 逐行检查掩码和上升沿，12 份记录均与对应配置一致。下表列出相对 CH1A 的调度结果。</p>
+      </div>
+      <table class="spec-table" style="margin-bottom:1.25rem">
+        <thead><tr><th scope="col">测试配置</th><th scope="col">串口与 UDP 的复核结果</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">正向组合</th><td>CH3B 晚 1,001 ns，其他可调主通道晚 1,000 ns，EX_TRIG 晚 2,001 ns。</td></tr>
+          <tr><th scope="row">反向组合</th><td>CH3B 提前 1,001 ns，其他可调主通道提前 1,000 ns，EX_TRIG 提前 2,001 ns。</td></tr>
+          <tr><th scope="row">选择输出</th><td>仅选 CH1A、CH4B 和 EX_TRIG。后两路分别提前 1,000 ns 和 2,001 ns，窗口内其余通道保持低电平。</td></tr>
+          <tr><th scope="row">细调与归零</th><td>分三次设置 +1 ns、−1 ns 和 0 ns。其余 15 路主输出及 EX_TRIG 相对 CH1A 的结果均与设置一致。</td></tr>
+        </tbody>
+      </table>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">03　切换 EX_TRIG 的参考通道</h3>
+        <p>固定 CH3B 为 +4 ns、CH4B 为 −4 ns。先让 EX_TRIG 跟随 CH3B，微调从 +1 ns 改到 −1 ns，再保持 −1 ns 切换到 CH4B。这样可以分别检查微调方向和参考通道选择。</p>
+      </div>
+      <figure class="figure figure-image">
+        <a class="figure-link" href="../assets/trigger-validation/follow.svg" target="_blank" rel="noopener">
+          <img src="../assets/trigger-validation/follow.svg" width="1080" height="464" style="height:auto" loading="lazy" alt="三份独立的 ILA CSV 复算结果 · 每行代表一次配置，圆点标出调度时刻。EX_TRIG 相对 CH1A 依次为 +5、+3、−5 ns。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>三份独立的 ILA CSV 复算结果 · 每行代表一次配置，圆点标出调度时刻。EX_TRIG 相对 CH1A 依次为 +5、+3、−5 ns。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">04　在板外核对上升沿</h3>
+        <p>内部探针只能确认调度结果。为了检查 ODDR 和板上输出通路，我用 CH1A 触发示波器，固定探头与衰减，将时基设为 1 ns/格。根据工程联调记录，CH3B 依次设为 0、+1 和 +2 ns 时，两路上升沿从基本重合变为相差约一格、两格。</p>
+        <p>这组观察验证了相邻设置对应的边沿位移。要给出全部通道的绝对同步误差，还需要校准探头和线缆延时，并在多次触发下统计偏差。</p>
       </div>
       <div class="hero-actions"><a class="back-link" href="optical-acquisition.html">配套项目 · 双通道 2.5 GS/s 万兆光口采集卡 →</a></div>
     </section>

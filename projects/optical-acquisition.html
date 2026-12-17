@@ -100,7 +100,7 @@
       <div class="prose">
         <h2 id="heading-validation">板级调试与实测结果</h2>
         <p>两路 ADC 都有波形时，怎样确认电脑上保存的正是板卡采到的数据？调试时，我先在 FPGA 内部看解包后的数据，再用递增图样逐点检查存储与回读，最后接入外部正弦信号，检查两路的相位关系能否在重建链路后保持稳定。</p>
-        <p>以下结果来自不同阶段的板上调试与 2026 年 10 月验收记录。两张 ILA 图由 Vivado 2019.2 离线打开原始抓取文件后截取，时域图、频谱图和相位图依据采集文件与验收数据绘制。</p>
+        <p>项目于 2026 年 12 月验收。以下结果来自验收前各阶段保存的板上调试与测试记录。两张 ILA 图由 Vivado 2019.2 离线打开原始抓取文件后截取，时域图、频谱图和相位图依据采集文件与验收数据绘制。</p>
       </div>
       <dl class="fact-grid">
         <div><dt>最长验证窗口</dt><dd>100 ms</dd></div>
@@ -147,7 +147,17 @@
         <p><strong>最大窗口的复验。</strong>冷启动后的 100 ms 递增图样记录中，A、B 两路的 CRC32C 均为 <code>F7777B31</code>，离线复读得到相同结果。换成外部正弦输入后，A、B 两路分别为 <code>FE2D070F</code> 和 <code>5C4443C9</code>，各自与文件复读结果一致。</p>
         <p>两路 ADC 在采集期间合计产生 60 Gb/s 有效数据。常规验收中，两次 100 ms 窗口的回传速率记录为 2.74 和 2.75 Gb/s，冷启动后两次为 2.22 和 2.26 Gb/s。这些数值描述当次数据回传，10GbE 是接口规格。先将整个窗口写入 DDR3，可以让采样按 ADC 时钟完成，随后再按主机接收能力回读。</p>
         <h3 style="margin:1.8rem 0 .8rem">03　接入外部 5 MHz 正弦信号</h3>
-        <p>先在 Windows 上位机设置 1 μs 窗口，实机测试返回每路 2,500 个样点。随后从保存的 1 ms 采集文件中跳过 128 字节文件头，按通道依次读取数据，每 3 字节还原两个 12 位补码样点。下图保留 ADC 原始码值，不额外假定模拟前端的增益。</p>
+        <p>联调时，我用项目配套的 Windows 上位机设置采集时长、查看两路波形并保存原始数据。上位机由团队其他成员开发。下图中，采集时长为 1 μs，采样率为每通道 2.5 GS/s，每路返回 2,500 个样点。窗口里约有五个完整周期，与外部输入的 5 MHz 正弦信号一致。</p>
+      </div>
+      <figure class="figure figure-image">
+        <a class="figure-link" href="../assets/optical-validation/workbench.png" target="_blank" rel="noopener">
+          <img src="../assets/optical-validation/workbench.png" width="1008" height="860" style="height:auto" loading="lazy" alt="配套上位机实机截图 · 蓝色为 A 路，紫色为 B 路。两条曲线接近重合，底部显示双通道数据完整、无效包为 0。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>配套上位机实机截图 · 蓝色为 A 路，紫色为 B 路。两条曲线接近重合，底部显示双通道数据完整、无效包为 0。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>为了看清两路波形的细微差别，我另取一份 1 ms 采集文件，跳过 128 字节文件头，按通道依次读取数据，每 3 字节还原两个 12 位补码样点。下图保留 ADC 原始码值。</p>
       </div>
       <figure class="figure figure-image">
         <a class="figure-link" href="../assets/optical-validation/sine.svg" target="_blank" rel="noopener">
