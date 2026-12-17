@@ -42,7 +42,7 @@
       </div>
     </div>
     <article class="wrap article">
-      <nav class="article-nav" aria-label="本页章节"><a href="ac7k325.html">Kintex-7 核心板介绍 →</a><a href="#architecture">四路源同步接收</a><a href="#schematics">底板原理图</a><a href="#schematic-pdf">完整 PDF</a><a href="#buffer">抽取、搬运与环形缓存</a><a href="#trigger">触发后如何定位波形</a></nav>
+      <nav class="article-nav" aria-label="本页章节"><a href="ac7k325.html">Kintex-7 核心板介绍 →</a><a href="#architecture">四路源同步接收</a><a href="#schematics">底板原理图</a><a href="#buffer">抽取、搬运与环形缓存</a><a href="#trigger">触发后如何定位波形</a><a href="#validation">板级调试与实测结果</a><a href="#schematic-pdf">完整 PDF</a></nav>
     <section id="architecture" class="detail-section" aria-labelledby="heading-architecture">
       <div class="prose">
         <h2 id="heading-architecture">四路源同步接收</h2>
@@ -88,6 +88,61 @@
           <span aria-hidden="true">查看大图 ↗</span>
         </a>
         <figcaption>示波器上电、接口训练、触发定位、DDR3 写入和 PCIe 回读的详细流程图</figcaption>
+      </figure>
+    </section>
+    <section id="validation" class="detail-section" aria-labelledby="heading-validation">
+      <div class="prose">
+        <h2 id="heading-validation">板级调试与实测结果</h2>
+        <p>两片 ADS4249 各有自己的随路时钟。我先用 ADC 测试码确定每片器件的接收延迟，再切回采样模式，检查 FPGA 恢复出的数字波形。以下两张 Vivado 截图分别来自第二片的训练记录和第一片的采样记录。</p>
+      </div>
+      <dl class="fact-grid">
+        <div><dt>差分数据线</dt><dd>7 对 / 通道</dd></div>
+        <div><dt>IDELAY 扫描</dt><dd>32 档</dd></div>
+        <div><dt>第二片选定值</dt><dd>第 7 档</dd></div>
+        <div><dt>输出抓取深度</dt><dd>4,096 点</dd></div>
+      </dl>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">01　用测试码选择 LVDS 采样位置</h3>
+        <p>每对 LVDS 数据线在随路时钟的上升沿和下降沿各传一位。接收端将七对线上的数据拼成一个 14 位样点。调试时，先让 ADC 发出已知测试码，再改变 IDELAY 档位，逐档比较接收值与预期值。</p>
+        <p>接收状态机在 FIND 转入 GET 时保存第一个边界，在 GET 转入 FINISH 时保存第二个边界。取两个边界的中间值，可以让采样点远离数据翻转位置，给时钟与数据的相对偏移留出余量。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/scope-validation/card129-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/scope-validation/card129-panel.png" width="2010" height="530" style="height:auto" loading="lazy" alt="第二片 ADS4249 · Vivado 2019.2 回放 1,024 点原始 ILA。前四行依次为两个边界、实际延迟档位和训练完成标志。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>第二片 ADS4249 · Vivado 2019.2 回放 1,024 点原始 ILA。前四行依次为两个边界、实际延迟档位和训练完成标志。</figcaption>
+      </figure>
+      <table class="spec-table" style="margin-bottom:1.25rem">
+        <thead><tr><th scope="col">观察信号</th><th scope="col">训练结束后的读数</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">value_1、value_2</th><td>分别为 0 和 15，保存了本次扫描的两个边界。</td></tr>
+          <tr><th scope="row">delay_value</th><td>硬件按整数计算 (0 + 15) / 2，得到 7。ILA 中的实际设置也是 7。</td></tr>
+          <tr><th scope="row">delay_success</th><td>整个 1,024 点窗口内均为 1，选定的延迟档位保持不变。</td></tr>
+        </tbody>
+      </table>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">02　把接收码还原为时域波形</h3>
+        <p>接收模块取 14 位样点的高 12 位，在低端补四个 0，随后按板上信号极性取补码。将输出探针设为 16 位有符号数，用 Vivado 的模拟波形视图观察，就能直接比较同一片 ADC 的 A、B 两路。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/scope-validation/card131-panel.png" target="_blank" rel="noopener">
+          <img src="../assets/scope-validation/card131-panel.png" width="2010" height="735" style="height:auto" loading="lazy" alt="第一片 ADS4249 · 原始 ILA 回放。上方为 A 路，下方为 B 路。两行独立缩放，B 路可见约两个完整周期。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>第一片 ADS4249 · 原始 ILA 回放。上方为 A 路，下方为 B 路。两行独立缩放，B 路可见约两个完整周期。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>在索引 2,048 处，A、B 两路的 16 位输出分别为 1,664 和 −6,544，算术右移 4 位后得到 104 和 −409。逐点检查两路共 8,192 个输出字，低四位全部为 0，与接收模块的数据格式一致。</p>
+        <h3 style="margin:1.8rem 0 .8rem">03　两片 ADC 的 B 路波形</h3>
+        <p>我还从两片 ADC 的接收寄存器各取出一份 2,048 点 ILA 导出记录，按相同的码值刻度显示。两份记录均可见周期性变化，分别对应各自的采集窗口。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/scope-validation/dual-chip.svg" target="_blank" rel="noopener">
+          <img src="../assets/scope-validation/dual-chip.svg" width="1080" height="464" style="height:auto" loading="lazy" alt="两份 ILA CSV · 截取各自前 513 点的 B 路寄存值。两次抓取独立计时，横轴从各自的第 0 点开始。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>两份 ILA CSV · 截取各自前 513 点的 B 路寄存值。两次抓取独立计时，横轴从各自的第 0 点开始。</figcaption>
       </figure>
     </section>
     <section id="schematic-pdf" class="detail-section" aria-labelledby="heading-pdf">

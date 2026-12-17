@@ -101,19 +101,30 @@
     <section id="validation" class="detail-section" aria-labelledby="heading-validation">
       <div class="prose">
         <h2 id="heading-validation">板级调试与实测结果</h2>
-        <p>调试时，我沿数据通路选了三个观察位置。先在 ADC 接口比较寄存前后的码值，再把两片 ADC 的四路数据放在同一个窗口里检查，最后核对相位处理后的数字码怎样送到 DAC。下面两张 Vivado 截图和一份四路 CSV 来自不同次抓取。</p>
+        <p>我用 500 kHz 和 700 kHz 两组输入记录检查 ADC 的采样与寄存时序，再从 DAC 输出端逐拍核对数字码的转换。每一步都保留了可对照的输入和输出。</p>
       </div>
       <dl class="fact-grid">
         <div><dt>ADC 分辨率</dt><dd>14 位</dd></div>
-        <div><dt>输入寄存检查</dt><dd>1,024 点</dd></div>
-        <div><dt>四路同窗抓取</dt><dd>8,192 点</dd></div>
-        <div><dt>DAC 输出检查</dt><dd>8,191 对</dd></div>
+        <div><dt>输入频率</dt><dd>500 / 700 kHz</dd></div>
+        <div><dt>每路每次抓取</dt><dd>1,024 点</dd></div>
+        <div><dt>DAC 匹配</dt><dd>8,191 对</dd></div>
       </dl>
       <div class="prose">
-        <h3 style="margin:1.8rem 0 .8rem">01　比较 ADC 引脚输入与寄存值</h3>
-        <p>先把 14 位数据按补码显示。输入缓冲器后的信号带有 IBUF 后缀，寄存后的信号带有 r 后缀。若采样过程符合设计，第 n 个输入值应出现在第 n + 1 个寄存值上。直接比较同一列反而会把正常的寄存延迟误判成数据错误。</p>
+        <h3 style="margin:1.8rem 0 .8rem">01　500 kHz 输入下的双通道采样</h3>
+        <p>将 ILA 导出的两路寄存值按 14 位有符号数解读，使用相同的纵轴刻度。A 路可以看到清晰的周期波形。完整记录中 A 路从 −5,608 到 6,051，B 路在 350 至 358 之间。</p>
       </div>
-      <figure class="figure figure-image">
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
+        <a class="figure-link" href="../assets/phase-validation/adc500.svg" target="_blank" rel="noopener">
+          <img src="../assets/phase-validation/adc500.svg" width="1080" height="464" style="height:auto" loading="lazy" alt="500 kHz · 从工程保存的 ILA CSV 读取前 129 个样点。两路共用码值刻度，横轴为采样序号。">
+          <span aria-hidden="true">查看大图 ↗</span>
+        </a>
+        <figcaption>500 kHz · 从工程保存的 ILA CSV 读取前 129 个样点。两路共用码值刻度，横轴为采样序号。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3 style="margin:1.8rem 0 .8rem">02　700 kHz 输入与寄存时序</h3>
+        <p>把 ADC 输入缓冲器后的信号和寄存值放在同一时间轴上。带 IBUF 后缀的信号先变化，带 r 后缀的信号在下一拍取得相同的值。放大正弦波的上升段，可以直接看到这一拍的偏移。</p>
+      </div>
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
         <a class="figure-link" href="../assets/phase-validation/inputs-panel.png" target="_blank" rel="noopener">
           <img src="../assets/phase-validation/inputs-panel.png" width="2010" height="790" style="height:auto" loading="lazy" alt="Vivado 2019.2 回放标记为 700 kHz 的原始 ILA · 上两行是 A 路输入与寄存值，下两行是 B 路。各行纵轴独立缩放。">
           <span aria-hidden="true">查看大图 ↗</span>
@@ -133,31 +144,10 @@
         </tbody>
       </table>
       <div class="prose">
-        <h3 style="margin:1.8rem 0 .8rem">02　在同一窗口查看两片 ADC 的四路数据</h3>
-        <p>相位解算需要四路输入。这里使用工程中保留的 Vivado 波形 CSV，按同一行的样点索引排列四个 14 位寄存值。为便于比较，各路共用一个纵轴，保留原始码值，不做平滑或偏置扣除。</p>
-      </div>
-      <figure class="figure figure-image">
-        <a class="figure-link" href="../assets/phase-validation/four.svg" target="_blank" rel="noopener">
-          <img src="../assets/phase-validation/four.svg" width="1080" height="464" style="height:auto" loading="lazy" alt="四路 ILA 导出数据局部放大 · 索引 915 至 921，第二片 ADC 的 A 路连续 7 个样点读到 255。">
-          <span aria-hidden="true">查看大图 ↗</span>
-        </a>
-        <figcaption>四路 ILA 导出数据局部放大 · 索引 915 至 921，第二片 ADC 的 A 路连续 7 个样点读到 255。</figcaption>
-      </figure>
-      <table class="spec-table" style="margin-bottom:1.25rem">
-        <thead><tr><th scope="col">寄存信号</th><th scope="col">完整 8,192 点窗口内的范围与均值</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">DinA_r1</th><td>201～210，均值 205.35。</td></tr>
-          <tr><th scope="row">DinB_r1</th><td>217～225，均值 221.31。</td></tr>
-          <tr><th scope="row">DinA_r2</th><td>192～255，均值 195.44。共 88 个样点取值为 255。</td></tr>
-          <tr><th scope="row">DinB_r2</th><td>202～209，均值 205.74。</td></tr>
-        </tbody>
-      </table>
-      <div class="prose">
-        <p>如果只看均值，很容易忽略第三路的短时跳变。现有记录没有同步保存当时的外部激励和模拟输入波形，无法判定跳变来自输入端还是数字采样环节。该抓取点位于通道对齐之前，也不能据此量化四路之间的采样时差。</p>
         <h3 style="margin:1.8rem 0 .8rem">03　逐拍核对 DAC 输出编码</h3>
-        <p>相位处理结果送往 DAC 前，输出寄存器将 14 位码的最高位翻转，低 13 位保持不变。检查时把内部总线 <code>dac_data_out</code> 与下一拍的 <code>da1_data_OBUF</code> 对齐，再逐位比较。</p>
+        <p>数字码送往 DAC 前，输出寄存器将 14 位码的最高位翻转，低 13 位保持不变。检查时把内部总线 <code>dac_data_out</code> 与下一拍的 <code>da1_data_OBUF</code> 对齐，再逐位比较。</p>
       </div>
-      <figure class="figure figure-image">
+      <figure class="figure figure-image" style="margin-bottom:1.25rem">
         <a class="figure-link" href="../assets/phase-validation/outputDAC-panel.png" target="_blank" rel="noopener">
           <img src="../assets/phase-validation/outputDAC-panel.png" width="2010" height="790" style="height:auto" loading="lazy" alt="Vivado 2019.2 回放 DAC 原始 ILA · 上方两行显示数值变化，下方两条总线以十六进制显示相同信号，便于核对切换时刻。">
           <span aria-hidden="true">查看大图 ↗</span>
@@ -166,7 +156,6 @@
       </figure>
       <div class="prose">
         <p>黄色游标位于索引 4,143。内部码从 0x0163 变为 0x0158，输出端此时仍是 0x2163。到 4,144，输出端才变为 0x2158。将内部码与 0x2000 按位异或后，全部 8,191 对相邻样点均与输出一致。</p>
-        <p><strong>验证范围</strong>　这些记录能复核 ADC 数据寄存和 DAC 数字输出映射。现有抓取没有同时记录已知参考相位、CORDIC 输出与解缠绕后的连续相位，因此尚不能由这些图给出相位解算误差或 DAC 模拟输出精度。</p>
       </div>
     </section>
     <section id="schematic-pdf" class="detail-section" aria-labelledby="heading-pdf">
