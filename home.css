@@ -218,3 +218,43 @@ body {
 .core-platform { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.2rem; padding:1rem 1.25rem; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:16px; background:var(--glass) }
 .core-platform p { flex:1 1 30rem; margin:0; color:var(--ink); line-height:1.7 }
 .core-platform a { text-decoration:none }
+
+/* Desktop chapter rail reuses the inline project links. */
+.article-nav a[href="#main"] { display:none }
+@media screen and (min-width:1024px) {
+  .detail-head-inner, .wrap.article {
+    width:auto;
+    max-width:none;
+    margin-left:max(80px, 50% - 590px);
+    margin-right:max(232px, 50% - 590px);
+  }
+  .article-nav {
+    position:fixed; top:92px; right:max(14px, 25% - 397px); z-index:4;
+    width:204px; max-height:calc(100vh - 108px);
+    overflow-y:auto; scrollbar-width:thin;
+    display:grid; gap:3px; margin:0; padding:12px;
+    background:var(--bar); border:1px solid var(--line);
+    border-radius:16px; box-shadow:var(--shadow); backdrop-filter:blur(16px);
+  }
+  .article-nav::before {
+    content:"本页目录"; display:block; padding:3px 8px 10px;
+    margin-bottom:4px; border-bottom:1px solid var(--line);
+    color:var(--ink); font-size:15px; font-weight:750;
+  }
+  .article-nav a:not([hidden]) {
+    display:flex; gap:9px; font-size:14px; font-weight:500; line-height:1.55;
+    min-height:38px; padding:7px 8px; border:0; border-radius:8px;
+    color:var(--muted); background:transparent; box-shadow:none; transform:none;
+    overflow-wrap:anywhere;
+  }
+  .article-nav a[href^="#"]::before {
+    content:""; flex:none; width:6px; height:6px; border-radius:50%; background:var(--line);
+  }
+  .article-nav a:hover, .article-nav a[aria-current] { background:var(--wash); color:var(--accent) }
+  .article-nav a[aria-current] { font-weight:700; background:var(--glow) }
+  .article-nav a[aria-current]::before { background:var(--accent); box-shadow:0 0 0 4px var(--glow) }
+  .article-nav a:not([href^="#"]) {
+    order:1; margin-top:5px; padding-top:12px; color:var(--accent);
+    border-top:1px solid var(--line); border-radius:0; font-weight:650;
+  }
+}
