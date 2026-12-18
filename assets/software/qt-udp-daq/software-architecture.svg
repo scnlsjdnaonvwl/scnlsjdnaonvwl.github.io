@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1880 1020" width="1880" height="1020" aria-labelledby="svg-title">
+<title id="svg-title">Qt UDP 数据采集上位机</title>
+<defs>
+  <linearGradient id="top" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#11283a"/><stop offset="1" stop-color="#1b4a4d"/></linearGradient>
+  <linearGradient id="paper" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f5f9f8"/><stop offset="1" stop-color="#eaf2f1"/></linearGradient>
+  <marker id="arrow" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" refX="10" refY="6" orient="auto"><path d="M1 1l10 5-10 5z" fill="#3e6b77"/></marker>
+  <marker id="return" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" refX="10" refY="6" orient="auto"><path d="M1 1l10 5-10 5z" fill="#107d73"/></marker>
+  <marker id="warm" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" refX="10" refY="6" orient="auto"><path d="M1 1l10 5-10 5z" fill="#a26525"/></marker>
+</defs>
+<style>
+  text {font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;}
+  .headline{font-size:51px;font-weight:750;fill:#f5fbfa;}
+  .sub{font-size:25px;fill:#c9e2df;}
+  .section{font-size:25px;font-weight:750;fill:#20576a;}
+  .small{font-size:21px;fill:#3c5c69;}
+  .label{font-size:22px;font-weight:700;}
+  .card-title{font-size:32px;font-weight:750;fill:#183746;}
+  .card-line{font-size:22px;fill:#355562;}
+  .flow-title{font-size:30px;font-weight:750;fill:#183746;}
+  .flow-line{font-size:23px;fill:#355562;}
+  .route{fill:none;stroke:#3e6b77;stroke-width:3;stroke-linejoin:round;marker-end:url(#arrow);}
+  .return{fill:none;stroke:#107d73;stroke-width:3;stroke-dasharray:8 6;stroke-linejoin:round;marker-end:url(#return);}
+  .warm{fill:none;stroke:#a26525;stroke-width:3;stroke-linejoin:round;marker-end:url(#warm);}
+</style>
+<rect width="1880" height="1020" fill="url(#paper)"/>
+<rect width="1880" height="159" fill="url(#top)"/>
+<rect width="1880" height="7" fill="#70dac1"/>
+<text x="62" y="79" class="headline">Qt UDP 数据采集上位机</text>
+<text x="65" y="123" class="sub">从板端采集、可靠回读到桌面分段回放</text>
+<rect x="65" y="193" width="725" height="181" rx="20" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="66" y="205" width="7" height="157" rx="3" fill="#107d73"/>
+<text x="93" y="235" class="label" fill="#107d73">Windows 客户端</text>
+<text x="93" y="280" class="card-title">Qt Widgets 主窗口</text>
+<text x="93" y="318" class="card-line">选择板卡、采集时长和触发模式</text>
+<text x="93" y="354" class="card-line">自检、阶段日志和波形操作</text>
+<rect x="1090" y="193" width="725" height="181" rx="20" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="1091" y="205" width="7" height="157" rx="3" fill="#21718b"/>
+<text x="1118" y="235" class="label" fill="#21718b">数据接收</text>
+<text x="1118" y="280" class="card-title">独立 QProcess 进程</text>
+<text x="1118" y="318" class="card-line">调度板卡准备、发送许可和补传</text>
+<text x="1118" y="354" class="card-line">结构化阶段进度返回主窗口</text>
+<path d="M812 244H1066" class="route"/>
+<text x="938" y="231" class="small" text-anchor="middle">启动采集</text>
+<path d="M1068 315H811" class="return"/>
+<text x="938" y="344" class="small" text-anchor="middle">状态与进度</text>
+<text x="65" y="427" class="section">样点从板端回读到本地记录</text>
+<rect x="65" y="451" width="388" height="192" rx="20" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="66" y="463" width="7" height="168" rx="3" fill="#107d73"/>
+<text x="93" y="493" class="label" fill="#107d73">板端</text>
+<text x="93" y="538" class="card-title">FPGA / DDR</text>
+<text x="93" y="576" class="card-line">四路采样写入板上 DDR</text>
+<text x="93" y="612" class="card-line">按许可发送已采记录</text>
+<rect x="519" y="451" width="388" height="192" rx="20" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="520" y="463" width="7" height="168" rx="3" fill="#21718b"/>
+<text x="547" y="493" class="label" fill="#21718b">网络接口</text>
+<text x="547" y="538" class="card-title">QUdpSocket</text>
+<text x="547" y="576" class="card-line">校验会话、许可和分包</text>
+<text x="547" y="612" class="card-line">检查报文 CRC32</text>
+<rect x="973" y="451" width="388" height="192" rx="20" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="974" y="463" width="7" height="168" rx="3" fill="#5c518e"/>
+<text x="1001" y="493" class="label" fill="#5c518e">可靠接收</text>
+<text x="1001" y="538" class="card-title">索引与缺口跟踪</text>
+<text x="1001" y="576" class="card-line">按包号映射到文件偏移</text>
+<text x="1001" y="612" class="card-line">用位图标记已收到的包</text>
+<rect x="1427" y="451" width="388" height="192" rx="20" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="1428" y="463" width="7" height="168" rx="3" fill="#a26525"/>
+<text x="1455" y="493" class="label" fill="#a26525">本地存储</text>
+<text x="1455" y="538" class="card-title">RAW 与 JSON</text>
+<text x="1455" y="576" class="card-line">每板保存原始样点和记录</text>
+<text x="1455" y="612" class="card-line">全部文件提交后释放 DDR</text>
+<path d="M462 541H507" class="route"/>
+<path d="M916 541H961" class="route"/>
+<path d="M1370 541H1415" class="route"/>
+<path d="M715 653V704H260V655" class="return"/>
+<text x="493" y="736" class="small" text-anchor="middle">发送许可与缺失区间请求</text>
+<path d="M1608 654V739H1065V770" class="route"/>
+<rect x="65" y="775" width="1123" height="181" rx="20" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="66" y="787" width="7" height="157" rx="3" fill="#107d73"/>
+<text x="93" y="817" class="label" fill="#107d73">分段回放</text>
+<text x="93" y="862" class="card-title">原始记录 → 交互波形</text>
+<text x="93" y="900" class="card-line">选定板卡与样点窗口，按四路解包</text>
+<text x="93" y="936" class="card-line">可用通道校准系数转换码值，由 QCustomPlot 绘图</text>
+<rect x="1224" y="775" width="591" height="181" rx="20" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="1225" y="787" width="7" height="157" rx="3" fill="#21718b"/>
+<text x="1252" y="817" class="label" fill="#21718b">历史文件</text>
+<text x="1252" y="862" class="card-title">DAT / INI → CSV</text>
+<text x="1252" y="900" class="card-line">已有记录按通道解析和校准</text>
+<text x="1252" y="936" class="card-line">可用独立导出任务生成 CSV</text>
+</svg>

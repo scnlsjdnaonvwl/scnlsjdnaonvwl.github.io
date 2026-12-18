@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1700" viewBox="0 0 2400 1700">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" /></marker><filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".28" /></filter></defs>
+<rect width="100%" height="100%" fill="#07101f" />
+<text x="70" y="70" fill="#eef6ff" font-family="Microsoft YaHei" font-size="40" font-weight="700">高速数据采集卡 · 工程代码流程图</text>
+<text x="70" y="108" fill="#9db0c9" font-family="Microsoft YaHei" font-size="21">从上电初始化到一次 UDP 采集事务完成</text>
+<rect x="55" y="150" width="535" height="1460" rx="24" fill="#0d1a2e" stroke="#fb923c" stroke-width="2" opacity=".95" />
+<text x="77" y="184" fill="#fb923c" font-family="Microsoft YaHei" font-size="22" font-weight="700">① 上电与链路初始化</text>
+<rect x="620" y="150" width="540" height="1460" rx="24" fill="#0d1a2e" stroke="#34d399" stroke-width="2" opacity=".95" />
+<text x="642" y="184" fill="#34d399" font-family="Microsoft YaHei" font-size="22" font-weight="700">② 命令与触发</text>
+<rect x="1205" y="150" width="540" height="1460" rx="24" fill="#0d1a2e" stroke="#38bdf8" stroke-width="2" opacity=".95" />
+<text x="1227" y="184" fill="#38bdf8" font-family="Microsoft YaHei" font-size="22" font-weight="700">③ 采集与 DDR</text>
+<rect x="1790" y="150" width="555" height="1460" rx="24" fill="#0d1a2e" stroke="#a78bfa" stroke-width="2" opacity=".95" />
+<text x="1812" y="184" fill="#a78bfa" font-family="Microsoft YaHei" font-size="22" font-weight="700">④ 回读与网络发送</text>
+<path d="M322,325 L322,370" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M322,485 L322,530" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M322,655 L322,700" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M322,815 L322,860" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M322,985 L322,1035" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M322,1145 L322,1190" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M890,335 L890,385" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M890,500 L890,545" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M890,960 L890,1030" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M890,1155 L890,1210" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M1475,340 L1475,390" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M1475,515 L1475,565" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M1475,690 L1475,740" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M1475,885 L1475,935" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M1475,1050 L1475,1100" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M1475,1225 L1475,1275" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M2068,350 L2068,400" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M2068,525 L2068,575" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M2068,690 L2068,740" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M2068,855 L2068,905" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M2068,1040 L2068,1090" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M2068,1215 L2068,1265" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M2068,1385 L2068,1435" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M890,635 L752,690" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="821.0" y="652.5" text-anchor="middle" fill="#34d399" font-family="Microsoft YaHei" font-size="17" font-weight="700">查询</text>
+<path d="M890,635 L1027,690" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="958.5" y="652.5" text-anchor="middle" fill="#34d399" font-family="Microsoft YaHei" font-size="17" font-weight="700">立即</text>
+<path d="M890,635 L890,850" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="890.0" y="732.5" text-anchor="middle" fill="#34d399" font-family="Microsoft YaHei" font-size="17" font-weight="700">等待触发</text>
+<path d="M540,1245 L675,280" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="607.5" y="752.5" text-anchor="middle" fill="#34d399" font-family="Microsoft YaHei" font-size="17" font-weight="700">链路就绪</text>
+<path d="M1027,795 L1260,280" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1143.5" y="527.5" text-anchor="middle" fill="#fb923c" font-family="Microsoft YaHei" font-size="17" font-weight="700">软件触发</text>
+<path d="M1040,905 L1260,300" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1150.0" y="592.5" text-anchor="middle" fill="#fb923c" font-family="Microsoft YaHei" font-size="17" font-weight="700">硬件触发</text>
+<path d="M1690,1160 L1845,285" stroke="#a78bfa" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1767.5" y="712.5" text-anchor="middle" fill="#a78bfa" font-family="Microsoft YaHei" font-size="17" font-weight="700">回读数据</text>
+<path d="M2068,1385 L1475,1275" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1771.5" y="1320.0" text-anchor="middle" fill="#fb923c" font-family="Microsoft YaHei" font-size="17" font-weight="700">是：flag</text>
+<path d="M2290,1325 L2325,1325" stroke="#facc15" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="2307.5" y="1315.0" text-anchor="middle" fill="#facc15" font-family="Microsoft YaHei" font-size="17" font-weight="700">否：循环</text>
+<path d="M2325,1325 L2325,965" stroke="#facc15" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<path d="M2325,965 L2290,965" stroke="#facc15" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<g filter="url(#shadow)"><rect x="105" y="225" width="435" height="100" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="322.5" y="261" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">复位释放</text>
+<text x="322.5" y="293" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">sys_pll locked｜10/100/200 MHz</text>
+<g filter="url(#shadow)"><rect x="105" y="370" width="435" height="115" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="322.5" y="406" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">LMK04828 配置</text>
+<text x="322.5" y="438" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">约 50 ms 后启动 SPI 寄存器表</text>
+<g filter="url(#shadow)"><rect x="105" y="530" width="435" height="125" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="322.5" y="566" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">LMK SYNC 序列</text>
+<text x="322.5" y="598" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">1.5 s → 5 μs → 100 ms</text>
+<g filter="url(#shadow)"><rect x="105" y="700" width="435" height="115" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="322.5" y="736" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">双 AD9680 配置</text>
+<text x="322.5" y="768" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">Soft Reset → Delay → Register Write</text>
+<g filter="url(#shadow)"><rect x="105" y="860" width="435" height="125" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="322.5" y="896" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">双 JESD204B 建链</text>
+<text x="322.5" y="928" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">2×(4 Lane × 5 Gbps)｜SYSREF/SYNC</text>
+<g filter="url(#shadow)"><rect x="105" y="1035" width="435" height="110" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="322.5" y="1071" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">链路复位窗口</text>
+<text x="322.5" y="1103" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">上电约 8.0～8.5 s</text>
+<g filter="url(#shadow)"><rect x="105" y="1190" width="435" height="115" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="322.5" y="1226" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">等待运行 / 监测 SYNC</text>
+<text x="322.5" y="1258" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">持续失步 → 重新初始化</text>
+<g filter="url(#shadow)"><rect x="675" y="225" width="430" height="110" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="890.0" y="261" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">UDP RX 校验与入 RAM</text>
+<text x="890.0" y="293" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">MAC → IPv4 → UDP</text>
+<g filter="url(#shadow)"><rect x="675" y="385" width="430" height="115" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="890.0" y="421" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">eth_cmd 读取 Payload</text>
+<text x="890.0" y="453" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">Header + 4 Byte sample_time</text>
+<g filter="url(#shadow)"><rect x="675" y="545" width="430" height="90" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="890.0" y="581" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">按 Header 分支</text>
+<text x="890.0" y="613" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">查询 / 立即采集 / 外触发</text>
+<g filter="url(#shadow)"><rect x="650" y="690" width="205" height="105" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="752.5" y="726" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">查询命令</text>
+<text x="752.5" y="758" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">构建设备状态响应</text>
+<text x="752.5" y="783" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">设备信息</text>
+<g filter="url(#shadow)"><rect x="925" y="690" width="205" height="105" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="1027.5" y="726" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">立即采集命令</text>
+<text x="1027.5" y="758" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">立即采集</text>
+<text x="1027.5" y="783" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">软件触发</text>
+<g filter="url(#shadow)"><rect x="740" y="850" width="300" height="110" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="890.0" y="886" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">外部触发命令</text>
+<text x="890.0" y="918" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">等待 ext_trig / ext_trig_0</text>
+<g filter="url(#shadow)"><rect x="675" y="1030" width="430" height="125" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="890.0" y="1066" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">统一采集触发</text>
+<text x="890.0" y="1098" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">硬触发同步 + 约 33 CoreClk 延迟</text>
+<g filter="url(#shadow)"><rect x="675" y="1210" width="430" height="115" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="890.0" y="1246" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">计算采样量</text>
+<text x="890.0" y="1278" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">sample_len = sample_time × 500</text>
+<g filter="url(#shadow)"><rect x="1260" y="225" width="430" height="115" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="1475.0" y="261" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">打开 sample_en</text>
+<text x="1475.0" y="293" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">两路 JESD 数据同时门控</text>
+<g filter="url(#shadow)"><rect x="1260" y="390" width="430" height="125" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="1475.0" y="426" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">样本重组</text>
+<text x="1475.0" y="458" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">每路 128 bit｜16-bit 样本容器</text>
+<g filter="url(#shadow)"><rect x="1260" y="565" width="430" height="125" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="1475.0" y="601" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">异步写 FIFO</text>
+<text x="1475.0" y="633" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">rx_core_clk｜128→256｜ui_clk</text>
+<g filter="url(#shadow)"><rect x="1260" y="740" width="430" height="145" rx="18" fill="#101f36" stroke="#a78bfa" stroke-width="3" /></g>
+<text x="1475.0" y="776" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">双 AXI 写 DDR</text>
+<text x="1475.0" y="808" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">16 Beat × 32 Byte = 512 Byte</text>
+<text x="1475.0" y="833" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">两路分别写入各自区域</text>
+<g filter="url(#shadow)"><rect x="1260" y="935" width="430" height="115" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="1475.0" y="971" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">达到采样量 + 余量</text>
+<text x="1475.0" y="1003" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">停止写入｜置 read_begin</text>
+<g filter="url(#shadow)"><rect x="1260" y="1100" width="430" height="125" rx="18" fill="#101f36" stroke="#a78bfa" stroke-width="3" /></g>
+<text x="1475.0" y="1136" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">双 AXI 读 DDR</text>
+<text x="1475.0" y="1168" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">RD_ADDR → RD_DATA｜256 bit</text>
+<g filter="url(#shadow)"><rect x="1260" y="1275" width="430" height="115" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="1475.0" y="1311" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">结束/复位握手</text>
+<text x="1475.0" y="1343" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">flag → FIFO/事务复位</text>
+<g filter="url(#shadow)"><rect x="1845" y="225" width="445" height="125" rx="18" fill="#101f36" stroke="#a78bfa" stroke-width="3" /></g>
+<text x="2067.5" y="261" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">宽度转换</text>
+<text x="2067.5" y="293" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">256→32→16 bit｜两路并行</text>
+<g filter="url(#shadow)"><rect x="1845" y="400" width="445" height="125" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="2067.5" y="436" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">data_cross 轮询交织</text>
+<text x="2067.5" y="468" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">流0 / 流1 交替写网络 FIFO</text>
+<g filter="url(#shadow)"><rect x="1845" y="575" width="445" height="115" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="2067.5" y="611" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">跨到 GMII TX 域</text>
+<text x="2067.5" y="643" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">2048×16 Independent-Clock FIFO</text>
+<g filter="url(#shadow)"><rect x="1845" y="740" width="445" height="115" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="2067.5" y="776" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">检查 ARP 与 FIFO 水位</text>
+<text x="2067.5" y="808" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">无 MAC 先 ARP｜水位 &gt; 499 Word</text>
+<g filter="url(#shadow)"><rect x="1845" y="905" width="445" height="135" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="2067.5" y="941" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">生成 UDP 数据包</text>
+<text x="2067.5" y="973" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">1005 Byte = 5 Byte 头 + 1000 Byte 数据</text>
+<g filter="url(#shadow)"><rect x="1845" y="1090" width="445" height="125" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="2067.5" y="1126" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">MAC/IP/UDP → GMII/RGMII</text>
+<text x="2067.5" y="1158" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">identify_code 递增｜PHY 发送</text>
+<g filter="url(#shadow)"><rect x="1845" y="1265" width="445" height="120" rx="18" fill="#101f36" stroke="#facc15" stroke-width="3" /></g>
+<text x="2067.5" y="1301" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">是否达到 sample_len×2 Byte？</text>
+<text x="2067.5" y="1333" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">否：等待约 1 ms 后继续分包</text>
+<g filter="url(#shadow)"><rect x="1845" y="1435" width="445" height="105" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="2067.5" y="1471" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">事务完成</text>
+<text x="2067.5" y="1503" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">send_cnt 清零｜回到 CMD_WAIT</text>
+</svg>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1845" viewBox="0 0 1920 1845" role="img" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title>一次采集的控制、写入、读回与校验</title>
+<desc>上位机发起窗口 · FPGA 状态机执行采集 · 两路完整校验后交付 .v7cap</desc>
+<rect x="0" y="0" width="1920" height="1845" rx="0" fill="#EDF3F8" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="1920" height="164" rx="0" fill="#0C2035" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="1920" height="6" rx="0" fill="#43C1AA" stroke="none" stroke-width="1" />
+<polyline points="1590.00,28.00 1660.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1632.00,28.00 1702.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1674.00,28.00 1744.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1716.00,28.00 1786.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1758.00,28.00 1828.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1800.00,28.00 1870.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<text x="52" y="40" fill="#88DCCC" font-size="20" font-weight="700" text-anchor="start">双通道采集卡  /  FPGA 工程代码流程 · 详细版</text>
+<text x="50" y="98" fill="#FFFFFF" font-size="48" font-weight="700" text-anchor="start">一次采集的控制、写入、读回与校验</text>
+<text x="53" y="139" fill="#C0D5E5" font-size="22" font-weight="400" text-anchor="start">上位机发起窗口 · FPGA 状态机执行采集 · 两路完整校验后交付 .v7cap</text>
+<rect x="48" y="187" width="779" height="1506" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1" />
+<text x="68" y="225" fill="#694893" font-size="25" font-weight="700" text-anchor="start">Windows 上位机</text>
+<text x="807" y="223" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">client.cpp · acquisition.cpp</text>
+<rect x="1000" y="187" width="871" height="1506" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1" />
+<text x="1020" y="225" fill="#225BB5" font-size="25" font-weight="700" text-anchor="start">FPGA</text>
+<text x="1851" y="223" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">acquisition_top · capture_bank · acquisition_protocol</text>
+<rect x="68" y="254" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69" y="255" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1" />
+<text x="87" y="288" fill="#694893" font-size="24" font-weight="700" text-anchor="start">01  查询板卡状态</text>
+<text x="87" y="316" fill="#173149" font-size="18" font-weight="400" text-anchor="start">STATUS 查询就绪状态、板卡身份和采样率配置。</text>
+<text x="87" y="342" fill="#173149" font-size="18" font-weight="400" text-anchor="start">时钟、ADC A/B、DDR A/B 和偏置 A/B 就绪后允许开始。</text>
+<rect x="1020" y="254" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1021" y="255" width="6" height="134" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="1039" y="288" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">上电初始化与状态上报</text>
+<text x="1039" y="316" fill="#173149" font-size="18" font-weight="400" text-anchor="start">配置 LMK、AD9625、MCP4726，建立两路 JESD 并校准 MIG。</text>
+<text x="1039" y="342" fill="#173149" font-size="18" font-weight="400" text-anchor="start">V7AQ 状态包回传就绪位、采集 ID、样点与错误状态。</text>
+<polyline points="438.00,390.00 438.00,432.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" />
+<polygon points="438.00,432.00 432.25,422.62 443.75,422.62" fill="#694893" />
+<rect x="68" y="432" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69" y="433" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1" />
+<text x="87" y="466" fill="#694893" font-size="24" font-weight="700" text-anchor="start">02  发起 START</text>
+<text x="87" y="494" fill="#173149" font-size="18" font-weight="400" text-anchor="start">发送采集 ID、目标板卡与时间 T（0–100,000 µs）。</text>
+<text x="87" y="520" fill="#173149" font-size="18" font-weight="400" text-anchor="start">尚未收到已存储状态时，按同一 ID 和时长重发 START。</text>
+<rect x="1020" y="432" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1021" y="433" width="6" height="134" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="1039" y="466" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">验 START → 双路 ARM → 共同 START</text>
+<text x="1039" y="494" fill="#173149" font-size="18" font-weight="400" text-anchor="start">核对目标、时长和就绪状态后接受新采集 ID。</text>
+<text x="1039" y="520" fill="#173149" font-size="18" font-weight="400" text-anchor="start">N = T × 2500，B = T × 3750（每路）。两路 ARM 应答后共同启动。</text>
+<text x="1039" y="546" fill="#173149" font-size="18" font-weight="400" text-anchor="start">同 ID / 同时长且正在采或已存储，返回当前状态。</text>
+<polyline points="438.00,568.00 438.00,610.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" />
+<polygon points="438.00,610.00 432.25,600.62 443.75,600.62" fill="#694893" />
+<rect x="68" y="610" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69" y="611" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1" />
+<text x="87" y="644" fill="#694893" font-size="24" font-weight="700" text-anchor="start">03  等待采集状态</text>
+<text x="87" y="672" fill="#173149" font-size="18" font-weight="400" text-anchor="start">持续查询窗口状态。处理中继续等候，错误则终止。</text>
+<text x="87" y="698" fill="#173149" font-size="18" font-weight="400" text-anchor="start">已存储且 ID、请求样点数匹配时，切换到读出阶段。</text>
+<rect x="1020" y="610" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1021" y="611" width="6" height="134" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="1039" y="644" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">捕获原始样点并核对 DDR 写入</text>
+<text x="1039" y="672" fill="#173149" font-size="18" font-weight="400" text-anchor="start">每拍最多 16 点，FIFO 跨域后打包，经 AXI burst 写两组 DDR3。</text>
+<text x="1039" y="698" fill="#173149" font-size="18" font-weight="400" text-anchor="start">等待两路结束并比对 N、B 和错误位，匹配时状态置 2（已存储）。</text>
+<text x="1039" y="724" fill="#173149" font-size="18" font-weight="400" text-anchor="start">0 µs 窗口按空采集完成。链路/FIFO/超时异常则置为无效。</text>
+<polyline points="438.00,746.00 438.00,788.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" />
+<polygon points="438.00,788.00 432.25,778.62 443.75,778.62" fill="#694893" />
+<rect x="68" y="788" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69" y="789" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1" />
+<text x="87" y="822" fill="#694893" font-size="24" font-weight="700" text-anchor="start">04  生成 FETCH 请求</text>
+<text x="87" y="850" fill="#173149" font-size="18" font-weight="400" text-anchor="start">按 A、B 通道依次定位下一个未收到的块。</text>
+<text x="87" y="876" fill="#173149" font-size="18" font-weight="400" text-anchor="start">每次请求最多 128 个连续缺块，已收到的块用位图标记。</text>
+<rect x="1020" y="788" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1021" y="789" width="6" height="134" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="1039" y="822" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">验 FETCH → AXI Reader 取数</text>
+<text x="1039" y="850" fill="#173149" font-size="18" font-weight="400" text-anchor="start">校验已存储状态、当前 ID、通道与块号范围。</text>
+<text x="1039" y="876" fill="#173149" font-size="18" font-weight="400" text-anchor="start">offset = 块号 × 1024，读出长度裁到窗口剩余字节。</text>
+<text x="1039" y="902" fill="#173149" font-size="18" font-weight="400" text-anchor="start">板端每次可接受最多 4096 块，上位机使用 128 块策略。</text>
+<polyline points="438.00,924.00 438.00,966.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" />
+<polygon points="438.00,966.00 432.25,956.62 443.75,956.62" fill="#694893" />
+<rect x="68" y="966" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69" y="967" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1" />
+<text x="87" y="1000" fill="#694893" font-size="24" font-weight="700" text-anchor="start">05  接收与验包</text>
+<text x="87" y="1028" fill="#173149" font-size="18" font-weight="400" text-anchor="start">CRC32C、采集 ID、通道、序号、偏移和长度均须匹配。</text>
+<text x="87" y="1054" fill="#173149" font-size="18" font-weight="400" text-anchor="start">以块号写入相应位置，重复包需与已有内容一致。</text>
+<rect x="1020" y="966" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1021" y="967" width="6" height="134" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="1039" y="1000" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">构包并通过万兆 UDP 返回</text>
+<text x="1039" y="1028" fill="#173149" font-size="18" font-weight="400" text-anchor="start">DDR 读 FIFO 输出 256 bit，协议侧切成 64 bit 网口字。</text>
+<text x="1039" y="1054" fill="#173149" font-size="18" font-weight="400" text-anchor="start">双包缓存衔接 CRC 计算、包发送和 DDR 读出。</text>
+<text x="1039" y="1080" fill="#173149" font-size="18" font-weight="400" text-anchor="start">V7AQ 头 32 B，末包有效载荷可缩短，8 B 对齐补零。</text>
+<polyline points="438.00,1102.00 438.00,1144.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" />
+<polygon points="438.00,1144.00 432.25,1134.62 443.75,1134.62" fill="#694893" />
+<rect x="68" y="1144" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69" y="1145" width="6" height="134" rx="3" fill="#985514" stroke="none" stroke-width="1" />
+<text x="87" y="1178" fill="#985514" font-size="24" font-weight="700" text-anchor="start">06  缺块 / 完成判断</text>
+<text x="87" y="1206" fill="#173149" font-size="18" font-weight="400" text-anchor="start">仍有缺块时请求同一窗口，补取下一段缺失区间。</text>
+<text x="87" y="1232" fill="#173149" font-size="18" font-weight="400" text-anchor="start">双路字节全部齐全后，发布完成状态和接收统计。</text>
+<rect x="1020" y="1144" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1021" y="1145" width="6" height="134" rx="3" fill="#985514" stroke="none" stroke-width="1" />
+<text x="1039" y="1178" fill="#985514" font-size="24" font-weight="700" text-anchor="start">读回原窗口</text>
+<text x="1039" y="1206" fill="#173149" font-size="18" font-weight="400" text-anchor="start">再次接受合法 FETCH，按新请求的首块和范围读取。</text>
+<text x="1039" y="1232" fill="#173149" font-size="18" font-weight="400" text-anchor="start">保留 DDR 中的当前窗口，补读不重新采样。</text>
+<polyline points="438.00,1280.00 438.00,1322.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round" />
+<polygon points="438.00,1322.00 432.25,1312.62 443.75,1312.62" fill="#087B73" />
+<rect x="68" y="1322" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69" y="1323" width="6" height="134" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="87" y="1356" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">07  展示并导出</text>
+<text x="87" y="1384" fill="#173149" font-size="18" font-weight="400" text-anchor="start">GUI 预览每路前 1 µs。用户可导出整个窗口原始数据。</text>
+<text x="87" y="1410" fill="#173149" font-size="18" font-weight="400" text-anchor="start">文件结构为 128 B 文件头 + A 数据 + B 数据。</text>
+<rect x="1020" y="1322" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1021" y="1323" width="6" height="134" rx="3" fill="#516C84" stroke="none" stroke-width="1" />
+<text x="1039" y="1356" fill="#516C84" font-size="24" font-weight="700" text-anchor="start">保持已存储状态</text>
+<text x="1039" y="1384" fill="#173149" font-size="18" font-weight="400" text-anchor="start">状态 2 对应当前可读窗口。新采集被接受时更新当前 ID。</text>
+<text x="1039" y="1410" fill="#173149" font-size="18" font-weight="400" text-anchor="start">忙标记与采集编号保护窗口边界，阻止旧包混入。</text>
+<polyline points="438.00,1458.00 438.00,1500.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round" />
+<polygon points="438.00,1500.00 432.25,1490.62 443.75,1490.62" fill="#087B73" />
+<rect x="68" y="1500" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69" y="1501" width="6" height="134" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="87" y="1534" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">08  脱机文件复验</text>
+<text x="87" y="1562" fill="#173149" font-size="18" font-weight="400" text-anchor="start">CLI inspect 重新读取长度、身份、样点数和 CRC。</text>
+<text x="87" y="1588" fill="#173149" font-size="18" font-weight="400" text-anchor="start">递增图样可逐样点核对顺序，外部正弦验证真实模拟链。</text>
+<rect x="1020" y="1500" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1021" y="1501" width="6" height="134" rx="3" fill="#A03649" stroke="none" stroke-width="1" />
+<text x="1039" y="1534" fill="#A03649" font-size="24" font-weight="700" text-anchor="start">异常和结束条件</text>
+<text x="1039" y="1562" fill="#173149" font-size="18" font-weight="400" text-anchor="start">板端采集异常回报错误状态。STOP 可请求中止进行中的窗口。</text>
+<text x="1039" y="1588" fill="#173149" font-size="18" font-weight="400" text-anchor="start">主机停止、错误或超时后将结果标为不完整，不导出为已验证数据。</text>
+<polyline points="807.00,286.00 1020.00,286.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 7" />
+<polygon points="1020.00,286.00 1010.62,291.75 1010.62,280.25" fill="#694893" />
+<text x="913" y="274" fill="#694893" font-size="17" font-weight="700" text-anchor="middle">STATUS</text>
+<polyline points="1020.00,334.00 807.00,334.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round" />
+<polygon points="807.00,334.00 816.38,328.25 816.38,339.75" fill="#225BB5" />
+<text x="913" y="322" fill="#225BB5" font-size="17" font-weight="700" text-anchor="middle">状态</text>
+<polyline points="807.00,489.00 1020.00,489.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 7" />
+<polygon points="1020.00,489.00 1010.62,494.75 1010.62,483.25" fill="#694893" />
+<text x="913" y="477" fill="#694893" font-size="17" font-weight="700" text-anchor="middle">START</text>
+<polyline points="1020.00,680.00 807.00,680.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round" />
+<polygon points="807.00,680.00 816.38,674.25 816.38,685.75" fill="#087B73" />
+<text x="913" y="668" fill="#087B73" font-size="17" font-weight="700" text-anchor="middle">已存储 / 错误</text>
+<polyline points="807.00,842.00 1020.00,842.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 7" />
+<polygon points="1020.00,842.00 1010.62,847.75 1010.62,836.25" fill="#694893" />
+<text x="913" y="830" fill="#694893" font-size="17" font-weight="700" text-anchor="middle">FETCH</text>
+<polyline points="1020.00,1020.00 807.00,1020.00" fill="none" stroke="#985514" stroke-width="3" stroke-linejoin="round" />
+<polygon points="807.00,1020.00 816.38,1014.25 816.38,1025.75" fill="#985514" />
+<text x="913" y="1008" fill="#985514" font-size="17" font-weight="700" text-anchor="middle">数据包</text>
+<polyline points="807.00,1197.00 1020.00,1197.00" fill="none" stroke="#985514" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 7" />
+<polygon points="1020.00,1197.00 1010.62,1202.75 1010.62,1191.25" fill="#985514" />
+<text x="913" y="1185" fill="#985514" font-size="17" font-weight="700" text-anchor="middle">缺块补读</text>
+<polyline points="1851.00,1244.00 1860.00,1244.00 1860.00,1056.00 1851.00,1056.00" fill="none" stroke="#985514" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 7" />
+<polygon points="1851.00,1056.00 1860.38,1050.25 1860.38,1061.75" fill="#985514" />
+<polyline points="1441.00,568.00 1441.00,610.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round" />
+<polygon points="1441.00,610.00 1435.25,600.62 1446.75,600.62" fill="#225BB5" />
+<text x="453" y="1307" fill="#087B73" font-size="16" font-weight="700" text-anchor="start">两路齐全</text>
+<polyline points="1441.00,924.00 1441.00,966.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round" />
+<polygon points="1441.00,966.00 1435.25,956.62 1446.75,956.62" fill="#225BB5" />
+<rect x="68" y="1716" width="1783" height="63" rx="16" fill="#EAF0F6" stroke="none" stroke-width="1" />
+<text x="88" y="1755" fill="#516C84" font-size="21" font-weight="700" text-anchor="start">判定边界   状态 2 表示两组 DDR 已写完。上位机的“完成”表示两路网络数据都收齐且通过校验。</text>
+<polyline points="52.00,1799.00 1868.00,1799.00" fill="none" stroke="#CAD9E7" stroke-width="1" stroke-linejoin="round" />
+<text x="53" y="1825" fill="#4C6479" font-size="16" font-weight="400" text-anchor="start">主要依据  顶层状态机 · 包协议 · 上位机接收与文件读写</text>
+<text x="1868" y="1825" fill="#4C6479" font-size="16" font-weight="400" text-anchor="end">横向箭头表示控制请求、板卡状态或数据包</text>
+</svg>

@@ -51,7 +51,7 @@
         <p>两个采集通路共享启动事件。各自的异步 FIFO 将样点送入对应的 DDR3 控制器，打包逻辑生成 256 位 AXI4 数据，尾拍用字节掩码限制实际写入范围。</p>
       </div>
       <figure class="figure figure-image">
-        <a href="../assets/optical-acquisition-architecture-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="双通道高速采集卡从板级初始化、双 DDR3 缓存到万兆光口的详细结构图，查看大图，新窗口">
+        <a href="../assets/optical-acquisition-architecture-public.svg" class="figure-link" target="_blank" rel="noopener" aria-label="双通道高速采集卡从板级初始化、双 DDR3 缓存到万兆光口的详细结构图，查看大图，新窗口">
           <img src="../assets/previews/optical-acquisition-architecture-public.768.webp" srcset="../assets/previews/optical-acquisition-architecture-public.768.webp 768w, ../assets/previews/optical-acquisition-architecture-public.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="3840" height="3010" alt="双通道高速采集卡从板级初始化、双 DDR3 缓存到万兆光口的详细结构图" loading="lazy" decoding="async">
           <span aria-hidden="true">查看大图 ↗</span>
         </a>
@@ -90,7 +90,7 @@
         <p>采集编号、块偏移和 CRC32C 用来检查回包与重组。主机发现缺块时，从同一份已存窗口补读。新窗口和旧回包由采集编号区分。</p>
       </div>
       <figure class="figure figure-image">
-        <a href="../assets/optical-acquisition-flow-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="万兆光口采集任务的双路启动、存储、分块读取和校验流程图，查看大图，新窗口">
+        <a href="../assets/optical-acquisition-flow-public.svg" class="figure-link" target="_blank" rel="noopener" aria-label="万兆光口采集任务的双路启动、存储、分块读取和校验流程图，查看大图，新窗口">
           <img src="../assets/previews/optical-acquisition-flow-public.768.webp" srcset="../assets/previews/optical-acquisition-flow-public.768.webp 768w, ../assets/previews/optical-acquisition-flow-public.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="3840" height="3690" alt="万兆光口采集任务的双路启动、存储、分块读取和校验流程图" loading="lazy" decoding="async">
           <span aria-hidden="true">查看大图 ↗</span>
         </a>

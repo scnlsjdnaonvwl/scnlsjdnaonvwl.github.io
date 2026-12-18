@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1505" viewBox="0 0 1920 1505" role="img" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title>从板级初始化到双路采集与万兆读回</title>
+<desc>Virtex-7 XC7VX690T  ·  2 × AD9625  ·  Vivado 2019.2  ·  先写 DDR，再由 PC 按块读取</desc>
+<rect x="0" y="0" width="1920" height="1505" rx="0" fill="#EDF3F8" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="1920" height="164" rx="0" fill="#0C2035" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="1920" height="6" rx="0" fill="#43C1AA" stroke="none" stroke-width="1" />
+<polyline points="1590.00,28.00 1660.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1632.00,28.00 1702.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1674.00,28.00 1744.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1716.00,28.00 1786.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1758.00,28.00 1828.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<polyline points="1800.00,28.00 1870.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round" />
+<text x="52" y="40" fill="#88DCCC" font-size="20" font-weight="700" text-anchor="start">双通道采集卡  /  FPGA 工程结构 · 详细版</text>
+<text x="50" y="98" fill="#FFFFFF" font-size="48" font-weight="700" text-anchor="start">从板级初始化到双路采集与万兆读回</text>
+<text x="53" y="139" fill="#C0D5E5" font-size="22" font-weight="400" text-anchor="start">Virtex-7 XC7VX690T  ·  2 × AD9625  ·  Vivado 2019.2  ·  先写 DDR，再由 PC 按块读取</text>
+<rect x="49" y="185" width="1822" height="228" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1" />
+<text x="69" y="223" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">上电与控制</text>
+<text x="1851" y="221" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">acquisition_top 组织时钟、身份、就绪和跨域控制</text>
+<rect x="68.0" y="244" width="426.5" height="145" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69.0" y="245" width="6" height="143" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="87.0" y="278" fill="#087B73" font-size="25" font-weight="700" text-anchor="start">时钟与复位</text>
+<text x="87.0" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">lmk_clock_control · 三线 SPI</text>
+<text x="87.0" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">100 MHz 参考 / 19.53125 MHz SYSREF</text>
+<text x="87.0" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start">LMK 锁定后使能 ADC 与网络链路</text>
+<rect x="520.5" y="244" width="426.5" height="145" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="521.5" y="245" width="6" height="143" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="539.5" y="278" fill="#225BB5" font-size="25" font-weight="700" text-anchor="start">ADC 配置与链路</text>
+<text x="539.5" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">ad9625_controller · SPI 读回</text>
+<text x="539.5" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">检查器件身份、PLL 和 Lane 映射</text>
+<text x="539.5" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start">ADC 图样命令支持 0 / 15 两种模式</text>
+<rect x="973.0" y="244" width="426.5" height="145" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="974.0" y="245" width="6" height="143" rx="3" fill="#694893" stroke="none" stroke-width="1" />
+<text x="992.0" y="278" fill="#694893" font-size="25" font-weight="700" text-anchor="start">偏置、身份与监测</text>
+<text x="992.0" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">bias_controller · 两路 I²C / EEPROM</text>
+<text x="992.0" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">读取板卡身份状态</text>
+<text x="992.0" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start">clock_meter、ILA、VIO 提供可观测性</text>
+<rect x="1425.5" y="244" width="426.5" height="145" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1426.5" y="245" width="6" height="143" rx="3" fill="#516C84" stroke="none" stroke-width="1" />
+<text x="1444.5" y="278" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">采集协调与就绪</text>
+<text x="1444.5" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">STATUS 汇总 ADC、DDR、时钟及偏置</text>
+<text x="1444.5" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">ARM 等待两路确认，START 一次跨域</text>
+<text x="1444.5" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start">同步器和翻转握手传递控制状态</text>
+<rect x="49" y="438" width="1822" height="537" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1" />
+<text x="69" y="476" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">A / B 双路并行采集</text>
+<text x="1851" y="474" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">样点时钟 156.25 MHz  ·  两组独立 MIG UI 时钟  ·  数据单向写入</text>
+<rect x="69" y="499" width="59.0" height="31" rx="13" fill="#E3F5F1" stroke="none" stroke-width="1" />
+<text x="98.5" y="520" fill="#087B73" font-size="17" font-weight="700" text-anchor="middle">A 路</text>
+<rect x="68.0" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69.0" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="87.0" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">U1 · AD9625</text>
+<text x="87.0" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">2.5 GSPS，12 bit 补码</text>
+<text x="87.0" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">DOUT0–4、7</text>
+<text x="87.0" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">6 × 6.25 Gbit/s，8b/10b</text>
+<rect x="430.8" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="431.8" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="449.8" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">GTH 与 JESD204B</text>
+<text x="449.8" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">ad9625_phy</text>
+<text x="449.8" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">CGS → lane 对齐 → ILAS</text>
+<text x="449.8" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">核对 LID，恢复正确 lane 顺序</text>
+<polyline points="400.80,621.00 430.80,621.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round" />
+<polygon points="430.80,621.00 421.42,626.75 421.42,615.25" fill="#087B73" />
+<rect x="793.6" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="794.6" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="812.6" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">解包与窗口截取</text>
+<text x="812.6" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">ad9625_transport_unpack</text>
+<text x="812.6" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">16 点 / 拍 → 192 bit</text>
+<text x="812.6" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">finite_capture 保留末字有效样点</text>
+<polyline points="763.60,621.00 793.60,621.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round" />
+<polygon points="793.60,621.00 784.22,626.75 784.22,615.25" fill="#087B73" />
+<rect x="1156.4" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1157.4" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="1175.4" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">FIFO 与样点打包</text>
+<text x="1175.4" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">capture_bank 跨入 DDR UI 域</text>
+<text x="1175.4" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">sample_gearbox → 256 bit</text>
+<text x="1175.4" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">尾拍字节掩码送 AXI WSTRB</text>
+<polyline points="1126.40,621.00 1156.40,621.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round" />
+<polygon points="1156.40,621.00 1147.02,626.75 1147.02,615.25" fill="#087B73" />
+<rect x="1519.2" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1520.2" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="1538.2" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">DDR3 C0</text>
+<text x="1538.2" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">axi_capture_writer · AXI4 突发</text>
+<text x="1538.2" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">MIG · 64 bit · 1333 MT/s</text>
+<text x="1538.2" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">写完并核对计数后置为已存储</text>
+<polyline points="1489.20,621.00 1519.20,621.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round" />
+<polygon points="1519.20,621.00 1509.82,626.75 1509.82,615.25" fill="#087B73" />
+<rect x="69" y="712" width="57.5" height="31" rx="13" fill="#E9F1FC" stroke="none" stroke-width="1" />
+<text x="97.75" y="733" fill="#225BB5" font-size="17" font-weight="700" text-anchor="middle">B 路</text>
+<rect x="68.0" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69.0" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="87.0" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">U19 · AD9625</text>
+<text x="87.0" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">2.5 GSPS，12 bit 补码</text>
+<text x="87.0" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">DOUT0–4、6</text>
+<text x="87.0" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">6 × 6.25 Gbit/s，8b/10b</text>
+<rect x="430.8" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="431.8" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="449.8" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">GTH 与 JESD204B</text>
+<text x="449.8" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">ad9625_phy_b</text>
+<text x="449.8" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">CGS → lane 对齐 → ILAS</text>
+<text x="449.8" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">核对 LID，恢复正确 lane 顺序</text>
+<polyline points="400.80,834.00 430.80,834.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round" />
+<polygon points="430.80,834.00 421.42,839.75 421.42,828.25" fill="#225BB5" />
+<rect x="793.6" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="794.6" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="812.6" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">解包与窗口截取</text>
+<text x="812.6" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">ad9625_transport_unpack</text>
+<text x="812.6" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">16 点 / 拍 → 192 bit</text>
+<text x="812.6" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">finite_capture 保留末字有效样点</text>
+<polyline points="763.60,834.00 793.60,834.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round" />
+<polygon points="793.60,834.00 784.22,839.75 784.22,828.25" fill="#225BB5" />
+<rect x="1156.4" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1157.4" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="1175.4" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">FIFO 与样点打包</text>
+<text x="1175.4" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">capture_bank 跨入 DDR UI 域</text>
+<text x="1175.4" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">sample_gearbox → 256 bit</text>
+<text x="1175.4" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">尾拍字节掩码送 AXI WSTRB</text>
+<polyline points="1126.40,834.00 1156.40,834.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round" />
+<polygon points="1156.40,834.00 1147.02,839.75 1147.02,828.25" fill="#225BB5" />
+<rect x="1519.2" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1520.2" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="1538.2" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">DDR3 C1</text>
+<text x="1538.2" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">axi_capture_writer · AXI4 突发</text>
+<text x="1538.2" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">MIG · 64 bit · 1333 MT/s</text>
+<text x="1538.2" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">写完并核对计数后置为已存储</text>
+<polyline points="1489.20,834.00 1519.20,834.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round" />
+<polygon points="1519.20,834.00 1509.82,839.75 1509.82,828.25" fill="#225BB5" />
+<polyline points="69.00,934.00 1851.00,934.00" fill="none" stroke="#CAD9E7" stroke-width="1" stroke-linejoin="round" />
+<text x="72" y="958" fill="#4C6479" font-size="18" font-weight="400" text-anchor="start">两路共用 SYSREF 和 SYNC 对齐。下游 FIFO 满、链路失效或缺采样字时，该窗口进入错误状态。</text>
+<rect x="49" y="1000" width="1822" height="259" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1" />
+<text x="69" y="1038" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">采后数据面</text>
+<text x="1851" y="1036" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">以太网核心域 156.25 MHz  ·  数据按 A/B 分段读回</text>
+<rect x="68.0" y="1062" width="426.5" height="162" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69.0" y="1063" width="6" height="160" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="87.0" y="1096" fill="#087B73" font-size="25" font-weight="700" text-anchor="start">DDR 按范围读回</text>
+<text x="87.0" y="1124" fill="#173149" font-size="18" font-weight="400" text-anchor="start">axi_capture_reader 按字节偏移和长度读取</text>
+<text x="87.0" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start">256 bit AXI 读回经 FIFO 送网口域</text>
+<text x="87.0" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start">相同块可从同一 DDR 窗口重读</text>
+<rect x="520.5" y="1062" width="426.5" height="162" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="521.5" y="1063" width="6" height="160" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="539.5" y="1096" fill="#225BB5" font-size="25" font-weight="700" text-anchor="start">应用封包与 UDP</text>
+<text x="539.5" y="1124" fill="#173149" font-size="18" font-weight="400" text-anchor="start">acquisition_protocol · V7AQ ABI 1</text>
+<text x="539.5" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start">32 B 头、通常 1,024 B 载荷、CRC32C</text>
+<text x="539.5" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start">uiudp_stack 处理 UDP/IP 与 ARP</text>
+<polyline points="494.50,1143.00 520.50,1143.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round" />
+<polygon points="520.50,1143.00 511.12,1148.75 511.12,1137.25" fill="#225BB5" />
+<rect x="973.0" y="1062" width="426.5" height="162" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="974.0" y="1063" width="6" height="160" rx="3" fill="#985514" stroke="none" stroke-width="1" />
+<text x="992.0" y="1096" fill="#985514" font-size="25" font-weight="700" text-anchor="start">从 GTH 到 SFP+</text>
+<text x="992.0" y="1124" fill="#173149" font-size="18" font-weight="400" text-anchor="start">AXI-Stream FIFO → 10G MAC/PCS</text>
+<text x="992.0" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start">10GBASE-R · 参考时钟 156.25 MHz</text>
+<text x="992.0" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start">SFP+ 位于底板，双向承载命令与数据</text>
+<polyline points="947.00,1143.00 973.00,1143.00" fill="none" stroke="#985514" stroke-width="3" stroke-linejoin="round" />
+<polygon points="973.00,1143.00 963.62,1148.75 963.62,1137.25" fill="#985514" />
+<rect x="1425.5" y="1062" width="426.5" height="162" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1426.5" y="1063" width="6" height="160" rx="3" fill="#694893" stroke="none" stroke-width="1" />
+<text x="1444.5" y="1096" fill="#694893" font-size="25" font-weight="700" text-anchor="start">Windows 接收后端</text>
+<text x="1444.5" y="1124" fill="#173149" font-size="18" font-weight="400" text-anchor="start">client.cpp 分块接收、缺块补读</text>
+<text x="1444.5" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start">acquisition.cpp 验包、重组、保存</text>
+<text x="1444.5" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start">GUI / CLI 共用后端与 .v7cap 格式</text>
+<polyline points="1399.50,1143.00 1425.50,1143.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" />
+<polygon points="1425.50,1143.00 1416.12,1148.75 1416.12,1137.25" fill="#694893" />
+<rect x="68.0" y="1285" width="426.5" height="114" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="69.0" y="1286" width="6" height="112" rx="3" fill="#087B73" stroke="none" stroke-width="1" />
+<text x="87.0" y="1319" fill="#087B73" font-size="25" font-weight="700" text-anchor="start">60 Gbit/s</text>
+<text x="87.0" y="1347" fill="#173149" font-size="18" font-weight="400" text-anchor="start">两路采样期原始带宽</text>
+<rect x="520.5" y="1285" width="426.5" height="114" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="521.5" y="1286" width="6" height="112" rx="3" fill="#225BB5" stroke="none" stroke-width="1" />
+<text x="539.5" y="1319" fill="#225BB5" font-size="25" font-weight="700" text-anchor="start">100 ms / 750 MB</text>
+<text x="539.5" y="1347" fill="#173149" font-size="18" font-weight="400" text-anchor="start">最长窗口与双路原始载荷</text>
+<rect x="973.0" y="1285" width="426.5" height="114" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="974.0" y="1286" width="6" height="112" rx="3" fill="#694893" stroke="none" stroke-width="1" />
+<text x="992.0" y="1319" fill="#694893" font-size="25" font-weight="700" text-anchor="start">10GbE</text>
+<text x="992.0" y="1347" fill="#173149" font-size="18" font-weight="400" text-anchor="start">SFP+ 光口设计链路规格</text>
+<rect x="1425.5" y="1285" width="426.5" height="114" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1" />
+<rect x="1426.5" y="1286" width="6" height="112" rx="3" fill="#516C84" stroke="none" stroke-width="1" />
+<text x="1444.5" y="1319" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">16 点 / 拍</text>
+<text x="1444.5" y="1347" fill="#173149" font-size="18" font-weight="400" text-anchor="start">每路并行恢复的样点数</text>
+<polyline points="52.00,1459.00 1868.00,1459.00" fill="none" stroke="#CAD9E7" stroke-width="1" stroke-linejoin="round" />
+<text x="53" y="1485" fill="#4C6479" font-size="16" font-weight="400" text-anchor="start">主要依据  acquisition_top · adc_link · capture_bank · ethernet_link · client.cpp</text>
+<text x="1868" y="1485" fill="#4C6479" font-size="16" font-weight="400" text-anchor="end">速率与数据量按设计配置</text>
+</svg>

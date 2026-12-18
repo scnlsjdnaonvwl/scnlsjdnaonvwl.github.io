@@ -51,7 +51,7 @@
         <p>接收端用 ADC 测试码扫描 32 个 IDELAY 档位，找出稳定接收区间并选择中间位置。两片 ADC 分别训练，以适应各自的随路时钟和板级布线。</p>
       </div>
       <figure class="figure figure-image">
-        <a href="../assets/oscilloscope-architecture.png" class="figure-link" target="_blank" rel="noopener" aria-label="四路模拟前端、双 ADS4249、Kintex-7 和 DDR3 环形缓存的工程结构，查看大图，新窗口">
+        <a href="../assets/oscilloscope-architecture.svg" class="figure-link" target="_blank" rel="noopener" aria-label="四路模拟前端、双 ADS4249、Kintex-7 和 DDR3 环形缓存的工程结构，查看大图，新窗口">
           <img src="../assets/previews/oscilloscope-architecture.768.webp" srcset="../assets/previews/oscilloscope-architecture.768.webp 768w, ../assets/previews/oscilloscope-architecture.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="2200" height="1400" alt="四路模拟前端、双 ADS4249、Kintex-7 和 DDR3 环形缓存的工程结构" loading="lazy" decoding="async">
           <span aria-hidden="true">查看大图 ↗</span>
         </a>
@@ -84,7 +84,7 @@
         <p>四路以 250 MSPS 直通并按 16 位存储时，计算得到样点载荷为 2.0 GB/s。DDR 写入负责承接采样流，实际 PCIe 波形回读吞吐量还取决于仲裁、传输和主机读取方式。</p>
       </div>
       <figure class="figure figure-image">
-        <a href="../assets/oscilloscope-flow-public.png" class="figure-link" target="_blank" rel="noopener" aria-label="示波器上电、接口训练、触发定位、DDR3 写入和 PCIe 回读的详细流程图，查看大图，新窗口">
+        <a href="../assets/oscilloscope-flow-public.svg" class="figure-link" target="_blank" rel="noopener" aria-label="示波器上电、接口训练、触发定位、DDR3 写入和 PCIe 回读的详细流程图，查看大图，新窗口">
           <img src="../assets/previews/oscilloscope-flow-public.768.webp" srcset="../assets/previews/oscilloscope-flow-public.768.webp 768w, ../assets/previews/oscilloscope-flow-public.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="2200" height="1880" alt="示波器上电、接口训练、触发定位、DDR3 写入和 PCIe 回读的详细流程图" loading="lazy" decoding="async">
           <span aria-hidden="true">查看大图 ↗</span>
         </a>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="790" viewBox="0 0 1860 790">
+  <title>单通道千兆采集卡的硬件和软件链路</title>
+  <desc>从 SMA 输入、ADS807 转换到 DDR 缓存与 UDP 读回。实线表示数据流，虚线表示主机控制。</desc>
+  <defs>
+    <linearGradient id="header"><stop stop-color="#0f2738"/><stop offset="1" stop-color="#183f4b"/></linearGradient>
+    <marker id="data" markerWidth="8" markerHeight="8" viewBox="0 0 8 8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#33667a"/></marker>
+    <marker id="control" markerWidth="7" markerHeight="7" viewBox="0 0 7 7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#59719c"/></marker>
+  </defs>
+  <rect width="1860" height="790" fill="#eef4f3"/>
+  <rect width="1860" height="178" fill="url(#header)"/>
+  <rect width="1860" height="7" fill="#68d6be"/>
+  <g font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#102937">
+    <text x="58" y="88" font-size="51" font-weight="780" fill="#f5fdfc">单通道千兆采集卡</text>
+    <text x="58" y="137" font-size="24" fill="#bbdcd9">从 SMA 输入、ADS807 转换到 DDR 缓存与 UDP 读回</text>
+    <text x="60" y="221" font-size="21" font-weight="700" fill="#275769">样点与波形数据</text>
+    <path d="M379 365 H405" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/><path d="M732 365 H758" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/><path d="M1085 365 H1111" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/><path d="M1438 365 H1464" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/>
+    <rect x="58" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="59" y="257" width="7" height="224" rx="3.5" fill="#178579"/>
+  <text x="83" y="292" font-size="20" font-weight="700" fill="#178579">自绘板 · 模拟输入</text>
+  <text x="83" y="355" font-size="35" font-weight="760">SMA 输入</text>
+  <text x="83" y="411" font-size="22" fill="#345162">ADT4-1WT+ 变压器</text>
+  <text x="83" y="448" font-size="22" fill="#345162">交流耦合转差分</text>
+<rect x="411" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="412" y="257" width="7" height="224" rx="3.5" fill="#2169A8"/>
+  <text x="436" y="292" font-size="20" font-weight="700" fill="#2169A8">自绘板 · 采样</text>
+  <text x="436" y="355" font-size="35" font-weight="760">ADS807E</text>
+  <text x="436" y="411" font-size="22" fill="#345162">单路 12 位 ADC</text>
+  <text x="436" y="448" font-size="22" fill="#345162">并行 CMOS 送 FMC</text>
+<rect x="764" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="765" y="257" width="7" height="224" rx="3.5" fill="#58529A"/>
+  <text x="789" y="292" font-size="20" font-weight="700" fill="#58529A">外接核心板</text>
+  <text x="789" y="355" font-size="35" font-weight="760">Kintex-7 / DDR</text>
+  <text x="789" y="411" font-size="22" fill="#345162">50 MSPS 配置</text>
+  <text x="789" y="448" font-size="22" fill="#345162">触发后写入有限窗口</text>
+<rect x="1117" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="1118" y="257" width="7" height="224" rx="3.5" fill="#A46126"/>
+  <text x="1142" y="292" font-size="20" font-weight="700" fill="#A46126">自绘板 · 千兆网口</text>
+  <text x="1142" y="355" font-size="35" font-weight="760">KSZ9031</text>
+  <text x="1142" y="411" font-size="22" fill="#345162">RGMII 连接 FPGA</text>
+  <text x="1142" y="448" font-size="22" fill="#345162">RJ45 上承载 UDP</text>
+<rect x="1470" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="1471" y="257" width="7" height="224" rx="3.5" fill="#2C687C"/>
+  <text x="1495" y="292" font-size="20" font-weight="700" fill="#2C687C">Windows 上位机</text>
+  <text x="1495" y="355" font-size="35" font-weight="760">接收与回放</text>
+  <text x="1495" y="411" font-size="22" fill="#345162">接收并保存 DAT</text>
+  <text x="1495" y="448" font-size="22" fill="#345162">波形、幅值与 CSV 导出</text>
+    <path d="M1629 506 V571 H923 V510" fill="none" stroke="#59719c" stroke-width="3.3" stroke-dasharray="10 8" marker-end="url(#control)"/>
+    <text x="946" y="612" fill="#405d87" font-size="22">主机查询状态并设置时长，发出软件触发与读回命令</text>
+    <rect x="58" y="661" width="1733" height="70" rx="13" fill="#dfebe8"/>
+    <text x="84" y="704" fill="#2d4e58" font-size="22">采样时钟 50 MHz 来自配套 FPGA 工程配置。PC 将原始 ADC 码写入 DAT，并按时间窗查看波形。</text>
+  </g>
+</svg>

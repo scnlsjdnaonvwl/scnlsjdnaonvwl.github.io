@@ -55,7 +55,7 @@
           <p>在采集开始前，软件检查链路、板卡参数和总磁盘空间。确认各板就绪后，可批量发出软件启动命令，也可等待共同外部触发。各板完成 DDR 记录后，上位机再发放网络发送许可。</p>
         </div>
       <figure class="figure figure-image">
-        <a class="figure-link" href="../assets/software/qt-udp-daq/software-architecture.png" target="_blank" rel="noopener" aria-label="Qt 主窗口、接收进程、板端 DDR 和原始文件之间的结构图，查看原图，新窗口">
+        <a class="figure-link" href="../assets/software/qt-udp-daq/software-architecture.svg" target="_blank" rel="noopener" aria-label="Qt 主窗口、接收进程、板端 DDR 和原始文件之间的结构图，查看原图，新窗口">
           <img src="../assets/previews/software/qt-udp-daq/software-architecture.768.webp" srcset="../assets/previews/software/qt-udp-daq/software-architecture.768.webp 768w, ../assets/previews/software/qt-udp-daq/software-architecture.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="1880" height="1020" alt="Qt 主窗口、接收进程、板端 DDR 和原始文件之间的结构图" loading="lazy" decoding="async">
           <span aria-hidden="true">查看原图 ↗</span>
         </a>
@@ -69,7 +69,7 @@
           <p>首轮结束后，软件按板卡逐轮补发缺失区间的请求。文件和采集记录全部提交后才释放板端 DDR。若中断时板卡仍保留同一会话的记录，可依据保存的缺口清单继续补齐。</p>
         </div>
       <figure class="figure figure-image">
-        <a class="figure-link" href="../assets/software/qt-udp-daq/reliable-flow.png" target="_blank" rel="noopener" aria-label="从链路预检、全卡触发、错峰回读到缺口补传及文件提交的流程图，查看原图，新窗口">
+        <a class="figure-link" href="../assets/software/qt-udp-daq/reliable-flow.svg" target="_blank" rel="noopener" aria-label="从链路预检、全卡触发、错峰回读到缺口补传及文件提交的流程图，查看原图，新窗口">
           <img src="../assets/previews/software/qt-udp-daq/reliable-flow.768.webp" srcset="../assets/previews/software/qt-udp-daq/reliable-flow.768.webp 768w, ../assets/previews/software/qt-udp-daq/reliable-flow.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="1880" height="1250" alt="从链路预检、全卡触发、错峰回读到缺口补传及文件提交的流程图" loading="lazy" decoding="async">
           <span aria-hidden="true">查看原图 ↗</span>
         </a>

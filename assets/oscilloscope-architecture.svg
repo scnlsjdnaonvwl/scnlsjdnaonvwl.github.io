@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1400" viewBox="0 0 2200 1400" role="img" aria-labelledby="title desc">
+  <title id="title">四通道 250 MSPS 示波器采集卡 FPGA 工程结构图</title>
+  <desc id="desc">展示模拟前端、ADS4249、Kintex-7 FPGA 采集与触发逻辑、AXI 数据搬运、DDR3、PCIe XDMA 和 Windows 上位机之间的结构与数据、控制、时钟关系。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.55" stop-color="#0a1830"/>
+      <stop offset="1" stop-color="#111a35"/>
+    </linearGradient>
+    <linearGradient id="fpga" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#112a4a"/>
+      <stop offset="1" stop-color="#14213d"/>
+    </linearGradient>
+    <linearGradient id="host" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#242b52"/>
+      <stop offset="1" stop-color="#171d3c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.34"/>
+    </filter>
+    <filter id="glowBlue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrowData" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#42d7ff"/>
+    </marker>
+    <marker id="arrowCtrl" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#b28cff"/>
+    </marker>
+    <marker id="arrowClock" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#ffcf5c"/>
+    </marker>
+    <marker id="arrowTrig" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#ff6f91"/>
+    </marker>
+    <style>
+      .sans { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; }
+      .title { font-size: 43px; font-weight: 700; fill: #f6fbff; letter-spacing: 1px; }
+      .subtitle { font-size: 21px; fill: #9db4d2; }
+      .zone { font-size: 19px; font-weight: 700; letter-spacing: 2px; }
+      .h1 { font-size: 25px; font-weight: 700; fill: #f8fbff; }
+      .h2 { font-size: 19px; font-weight: 700; fill: #f4f8ff; }
+      .body { font-size: 17px; fill: #c9d8ec; }
+      .small { font-size: 15px; fill: #9fb4ce; }
+      .tiny { font-size: 13px; fill: #88a0bd; }
+      .mono { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 15px; fill: #d8e6f6; }
+      .card { fill: #0f2038; stroke: #355071; stroke-width: 2; }
+      .data { fill: none; stroke: #42d7ff; stroke-width: 5; marker-end: url(#arrowData); }
+      .ctrl { fill: none; stroke: #b28cff; stroke-width: 4; marker-end: url(#arrowCtrl); }
+      .clock { fill: none; stroke: #ffcf5c; stroke-width: 3; stroke-dasharray: 10 9; marker-end: url(#arrowClock); }
+      .trig { fill: none; stroke: #ff6f91; stroke-width: 4; marker-end: url(#arrowTrig); }
+    </style>
+  </defs>
+
+  <rect width="2200" height="1400" fill="url(#bg)"/>
+  <circle cx="2010" cy="160" r="250" fill="#1c63a8" opacity="0.07"/>
+  <circle cx="260" cy="1290" r="330" fill="#4a2b9c" opacity="0.07"/>
+
+  <g class="sans">
+    <text x="70" y="72" class="title">四通道 250 MSPS 示波器采集卡 · FPGA 工程结构图</text>
+    <text x="72" y="111" class="subtitle">Kintex-7 XC7K325T-2 · 2× ADS4249 · 2 GiB DDR3 · PCIe Gen2 ×4 · Vivado 2019.2</text>
+    <rect x="1860" y="45" width="270" height="56" rx="28" fill="#12385e" stroke="#2a7db4"/>
+    <text x="1995" y="80" text-anchor="middle" class="h2" fill="#83dcff">FPGA 数据采集端</text>
+
+    <!-- Zone headers -->
+    <text x="72" y="174" class="zone" fill="#73bfff">模拟输入与 AFE</text>
+    <text x="515" y="174" class="zone" fill="#71e0c3">高速 ADC</text>
+    <text x="800" y="174" class="zone" fill="#8dbdff">XC7K325T FPGA</text>
+    <text x="1712" y="174" class="zone" fill="#f2bd68">存储与主机接口</text>
+
+    <!-- Analog inputs -->
+    <g filter="url(#shadow)">
+      <rect x="68" y="210" width="190" height="760" rx="24" fill="#0d1d34" stroke="#284765" stroke-width="2"/>
+      <text x="163" y="254" text-anchor="middle" class="h2">4 路模拟输入</text>
+      <text x="163" y="282" text-anchor="middle" class="small">CH0 / CH1 / CH2 / CH3</text>
+      <g>
+        <circle cx="115" cy="368" r="22" fill="#172d47" stroke="#42d7ff" stroke-width="3"/>
+        <path d="M93 368 C101 342,109 394,117 368 S133 342,141 368" fill="none" stroke="#42d7ff" stroke-width="3"/>
+        <text x="164" y="375" class="h2">CH0</text>
+        <circle cx="115" cy="518" r="22" fill="#172d47" stroke="#42d7ff" stroke-width="3"/>
+        <path d="M93 518 C101 492,109 544,117 518 S133 492,141 518" fill="none" stroke="#42d7ff" stroke-width="3"/>
+        <text x="164" y="525" class="h2">CH1</text>
+        <circle cx="115" cy="668" r="22" fill="#172d47" stroke="#42d7ff" stroke-width="3"/>
+        <path d="M93 668 C101 642,109 694,117 668 S133 642,141 668" fill="none" stroke="#42d7ff" stroke-width="3"/>
+        <text x="164" y="675" class="h2">CH2</text>
+        <circle cx="115" cy="818" r="22" fill="#172d47" stroke="#42d7ff" stroke-width="3"/>
+        <path d="M93 818 C101 792,109 844,117 818 S133 792,141 818" fill="none" stroke="#42d7ff" stroke-width="3"/>
+        <text x="164" y="825" class="h2">CH3</text>
+      </g>
+      <text x="163" y="922" text-anchor="middle" class="small">片外 SMA / MMCX</text>
+      <text x="163" y="946" text-anchor="middle" class="tiny">模拟域</text>
+    </g>
+
+    <!-- AFE -->
+    <g filter="url(#shadow)">
+      <rect x="300" y="210" width="180" height="760" rx="24" fill="#10243a" stroke="#2a6072" stroke-width="2"/>
+      <text x="390" y="252" text-anchor="middle" class="h2">四通道 AFE</text>
+      <text x="390" y="282" text-anchor="middle" class="small">LMH6401 ×4</text>
+      <g>
+        <rect x="330" y="326" width="120" height="85" rx="14" class="card"/>
+        <text x="390" y="358" text-anchor="middle" class="h2">CH0</text>
+        <text x="390" y="385" text-anchor="middle" class="small">增益 / 模式</text>
+        <rect x="330" y="476" width="120" height="85" rx="14" class="card"/>
+        <text x="390" y="508" text-anchor="middle" class="h2">CH1</text>
+        <text x="390" y="535" text-anchor="middle" class="small">增益 / 模式</text>
+        <rect x="330" y="626" width="120" height="85" rx="14" class="card"/>
+        <text x="390" y="658" text-anchor="middle" class="h2">CH2</text>
+        <text x="390" y="685" text-anchor="middle" class="small">增益 / 模式</text>
+        <rect x="330" y="776" width="120" height="85" rx="14" class="card"/>
+        <text x="390" y="808" text-anchor="middle" class="h2">CH3</text>
+        <text x="390" y="835" text-anchor="middle" class="small">增益 / 模式</text>
+      </g>
+      <text x="390" y="904" text-anchor="middle" class="small">AC / DC 耦合切换</text>
+      <text x="390" y="930" text-anchor="middle" class="small">SPI 可编程增益</text>
+    </g>
+
+    <!-- ADCs -->
+    <g filter="url(#shadow)">
+      <rect x="520" y="260" width="230" height="295" rx="24" fill="#10313d" stroke="#27a989" stroke-width="2.5"/>
+      <text x="635" y="310" text-anchor="middle" class="h1">ADS4249 #1</text>
+      <text x="635" y="344" text-anchor="middle" class="body">CH0 + CH1</text>
+      <line x1="555" y1="366" x2="715" y2="366" stroke="#2d7269"/>
+      <text x="635" y="405" text-anchor="middle" class="body">双通道 · 14-bit</text>
+      <text x="635" y="437" text-anchor="middle" class="body">最高 250 MSPS</text>
+      <text x="635" y="469" text-anchor="middle" class="body">7 对 LVDS / 通道</text>
+      <text x="635" y="501" text-anchor="middle" class="small">DDR 源同步输出</text>
+
+      <rect x="520" y="625" width="230" height="295" rx="24" fill="#10313d" stroke="#27a989" stroke-width="2.5"/>
+      <text x="635" y="675" text-anchor="middle" class="h1">ADS4249 #2</text>
+      <text x="635" y="709" text-anchor="middle" class="body">CH2 + CH3</text>
+      <line x1="555" y1="731" x2="715" y2="731" stroke="#2d7269"/>
+      <text x="635" y="770" text-anchor="middle" class="body">双通道 · 14-bit</text>
+      <text x="635" y="802" text-anchor="middle" class="body">最高 250 MSPS</text>
+      <text x="635" y="834" text-anchor="middle" class="body">7 对 LVDS / 通道</text>
+      <text x="635" y="866" text-anchor="middle" class="small">DDR 源同步输出</text>
+    </g>
+
+    <!-- FPGA boundary -->
+    <g filter="url(#shadow)">
+      <rect x="790" y="200" width="870" height="900" rx="34" fill="url(#fpga)" stroke="#487bb1" stroke-width="3"/>
+      <rect x="815" y="220" width="285" height="42" rx="21" fill="#1e4a77"/>
+      <text x="957" y="248" text-anchor="middle" class="h2">TOP.v · RTL 顶层</text>
+
+      <!-- clock/config -->
+      <rect x="825" y="292" width="280" height="310" rx="22" class="card"/>
+      <rect x="825" y="292" width="280" height="54" rx="22" fill="#31405b"/>
+      <text x="965" y="327" text-anchor="middle" class="h2">时钟与器件初始化</text>
+      <text x="855" y="382" class="body">Clock_Ctrl</text>
+      <text x="855" y="410" class="small">100 MHz → 10 / 50 / 100 / 200 MHz</text>
+      <text x="855" y="452" class="body">LMK04828 SPI</text>
+      <text x="855" y="480" class="small">低抖动 ADC / FPGA 时钟树</text>
+      <text x="855" y="522" class="body">ADS4249_CONFIG ×2</text>
+      <text x="855" y="550" class="small">寄存器配置 + 测试码训练</text>
+      <text x="855" y="582" class="small">DAC8560 · LMH6401 SPI</text>
+
+      <!-- source synchronous receiver -->
+      <rect x="1135" y="292" width="490" height="310" rx="22" class="card"/>
+      <rect x="1135" y="292" width="490" height="54" rx="22" fill="#174e60"/>
+      <text x="1380" y="327" text-anchor="middle" class="h2">ADS4249_DATA ×2 · 源同步接收</text>
+      <text x="1167" y="382" class="body">IBUFDS → IDELAYE2 → IDDR</text>
+      <text x="1167" y="414" class="small">自动扫描训练码眼窗，取有效窗口中点</text>
+      <text x="1167" y="458" class="body">14 bit → 取 [13:2] → 16 bit 存储字</text>
+      <text x="1167" y="490" class="small">板级差分极性映射 + 二补码方向校正</text>
+      <text x="1167" y="534" class="body">可选 2^N 点累加平均 / 抽取</text>
+      <text x="1167" y="566" class="small">N = 0…8；8 样点打包为 128 bit</text>
+
+      <!-- control plane -->
+      <rect x="825" y="632" width="370" height="420" rx="22" class="card"/>
+      <rect x="825" y="632" width="370" height="54" rx="22" fill="#49376f"/>
+      <text x="1010" y="667" text-anchor="middle" class="h2">控制面 · main_control ×2</text>
+      <text x="855" y="723" class="body">AXI-Lite → BRAM 风格寄存器</text>
+      <text x="855" y="753" class="small">采样长度 / 模式 / 阈值 / AFE / 状态</text>
+      <text x="855" y="801" class="body">硬触发 FSM</text>
+      <text x="855" y="831" class="mono">IDLE → ARMED → TRIGGERED → DONE</text>
+      <text x="855" y="879" class="body">trigger_detect</text>
+      <text x="855" y="909" class="small">四通道 signed 阈值 + ±20 滞回</text>
+      <text x="855" y="937" class="small">连续 5 点确认 · 上升/下降/双边沿</text>
+      <text x="855" y="985" class="body">触发源</text>
+      <text x="855" y="1015" class="small">ADC · SMA · VIO · PXI 板间同步</text>
+
+      <!-- data plane -->
+      <rect x="1225" y="632" width="400" height="420" rx="22" class="card"/>
+      <rect x="1225" y="632" width="400" height="54" rx="22" fill="#18506d"/>
+      <text x="1425" y="667" text-anchor="middle" class="h2">数据面 · data_trans ×4</text>
+      <text x="1257" y="723" class="body">异步 FIFO / 跨时钟域</text>
+      <text x="1257" y="753" class="mono">128 bit ×1024 → 512 bit ×256</text>
+      <text x="1257" y="801" class="body">AXI4 Master 写突发</text>
+      <text x="1257" y="831" class="mono">64 beat × 512 bit = 4 KiB</text>
+      <text x="1257" y="879" class="body">6→1 AXI Interconnect</text>
+      <text x="1257" y="909" class="small">4 路写入 + XDMA 读取 + JTAG 调试</text>
+      <text x="1257" y="957" class="body">运行状态可观测</text>
+      <text x="1257" y="987" class="small">FIFO 满 / 入队 / 出队计数</text>
+      <text x="1257" y="1015" class="small">触发时锁存 DDR 写指针</text>
+    </g>
+
+    <!-- DDR -->
+    <g filter="url(#shadow)">
+      <rect x="1710" y="220" width="410" height="520" rx="28" fill="#2a241d" stroke="#bd8740" stroke-width="2.5"/>
+      <text x="1915" y="268" text-anchor="middle" class="h1">DDR3 环形缓存 · 2 GiB</text>
+      <text x="1915" y="302" text-anchor="middle" class="small">MIG · 64-bit · DDR3-1200 · AXI 512-bit</text>
+      <rect x="1750" y="342" width="330" height="72" rx="14" fill="#18354c" stroke="#42d7ff"/>
+      <text x="1774" y="374" class="h2">CH0</text><text x="2054" y="374" text-anchor="end" class="mono">0x0000_0000</text>
+  <text x="1915" y="400" text-anchor="middle" class="small">512 MiB · 268.4M 个 16-bit 样点</text>
+      <rect x="1750" y="430" width="330" height="72" rx="14" fill="#18354c" stroke="#42d7ff"/>
+      <text x="1774" y="462" class="h2">CH1</text><text x="2054" y="462" text-anchor="end" class="mono">0x2000_0000</text>
+      <text x="1915" y="488" text-anchor="middle" class="small">512 MiB · 独立写指针</text>
+      <rect x="1750" y="518" width="330" height="72" rx="14" fill="#18354c" stroke="#42d7ff"/>
+      <text x="1774" y="550" class="h2">CH2</text><text x="2054" y="550" text-anchor="end" class="mono">0x4000_0000</text>
+      <text x="1915" y="576" text-anchor="middle" class="small">512 MiB · 独立写指针</text>
+      <rect x="1750" y="606" width="330" height="72" rx="14" fill="#18354c" stroke="#42d7ff"/>
+      <text x="1774" y="638" class="h2">CH3</text><text x="2054" y="638" text-anchor="end" class="mono">0x6000_0000</text>
+      <text x="1915" y="664" text-anchor="middle" class="small">512 MiB · 到边界自动回绕</text>
+      <text x="1915" y="713" text-anchor="middle" class="small">物理峰值带宽：9.6 GB/s（参数推导）</text>
+    </g>
+
+    <!-- host/PCIe -->
+    <g filter="url(#shadow)">
+      <rect x="1710" y="790" width="410" height="310" rx="28" fill="url(#host)" stroke="#7e72d4" stroke-width="2.5"/>
+      <text x="1915" y="838" text-anchor="middle" class="h1">PCIe / Windows 上位机</text>
+      <rect x="1750" y="874" width="330" height="72" rx="15" fill="#1c3152" stroke="#718be3"/>
+      <text x="1915" y="904" text-anchor="middle" class="h2">XDMA · PCIe Gen2 ×4</text>
+      <text x="1915" y="932" text-anchor="middle" class="small">M_AXI 读 DDR · M_AXI_LITE 控制</text>
+      <rect x="1750" y="970" width="330" height="82" rx="15" fill="#26264b" stroke="#b28cff"/>
+      <text x="1915" y="1003" text-anchor="middle" class="h2">Windows 示波器软件</text>
+      <text x="1915" y="1032" text-anchor="middle" class="small">配置 · 读数 · 波形显示 · 状态监控</text>
+      <text x="1915" y="1081" text-anchor="middle" class="tiny">注：上位机代码不在当前 FPGA 工程目录中</text>
+    </g>
+
+    <!-- Data arrows analog -->
+    <path d="M258 368 H300" class="data"/>
+    <path d="M258 518 H300" class="data"/>
+    <path d="M258 668 H300" class="data"/>
+    <path d="M258 818 H300" class="data"/>
+    <path d="M480 368 H520" class="data"/>
+    <path d="M480 518 H520" class="data"/>
+    <path d="M480 668 H520" class="data"/>
+    <path d="M480 818 H520" class="data"/>
+    <path d="M750 407 H780 V268 H1120 V382 H1135" class="data"/>
+    <path d="M750 772 H780 V606 H1120 V525 H1135" class="data"/>
+    <text x="805" y="287" class="small" fill="#62defe">14-bit DDR LVDS ×2ch</text>
+    <text x="805" y="626" class="small" fill="#62defe">14-bit DDR LVDS ×2ch</text>
+    <path d="M1380 602 V632" class="data"/>
+    <path d="M1625 842 H1682 V478 H1710" class="data"/>
+    <text x="1652" y="456" class="small" fill="#62defe">4× AXI4 Write</text>
+    <path d="M1915 740 V790" class="data"/>
+    <text x="1942" y="770" class="small" fill="#62defe">PCIe 读回</text>
+
+    <!-- Control arrows -->
+    <path d="M1750 910 H1674 V1090 H1050 V1052" class="ctrl"/>
+    <text x="1370" y="1080" class="small" fill="#c3a6ff">AXI-Lite 配置 / 状态回读 · 8 KiB BAR</text>
+    <path d="M1008 632 V603" class="ctrl"/>
+    <path d="M1195 838 H1225" class="ctrl"/>
+    <path d="M1008 632 C1008 610,1210 620,1248 600" class="ctrl"/>
+
+    <!-- Clock arrows -->
+    <path d="M825 455 H760 V312 H750" class="clock"/>
+    <path d="M1105 420 H1135" class="clock"/>
+    <path d="M965 602 V620 H1425 V632" class="clock"/>
+
+    <!-- Trigger paths -->
+    <path d="M1135 924 H1195" class="trig"/>
+    <path d="M1010 1052 V1130 H1425 V1052" class="trig"/>
+    <path d="M795 1130 H1010" class="trig"/>
+    <text x="794" y="1160" class="small" fill="#ff9ab0">外部 SMA / PXI / VIO</text>
+
+    <!-- Footer throughput strip -->
+    <rect x="68" y="1185" width="2052" height="132" rx="25" fill="#0b1a2e" stroke="#29425e" stroke-width="2"/>
+    <text x="104" y="1228" class="h2">关键带宽链路</text>
+    <text x="104" y="1266" class="body">4 × 250 MSPS × 16 bit = 2.0 GB/s 存储数据流</text>
+    <text x="670" y="1266" class="body">→ 异步 FIFO / AXI 512 bit @ 125 MHz（理论 8.0 GB/s）</text>
+    <text x="1420" y="1266" class="body">→ DDR3-1200 64 bit（理论 9.6 GB/s）</text>
+    <text x="104" y="1297" class="small">设计策略：全速采集先落 DDR3；PCIe Gen2 ×4 负责配置与分段读回，长时观察可用 2^N 点平均抽取降低数据率。</text>
+
+    <!-- Legend -->
+    <line x1="95" y1="1355" x2="150" y2="1355" class="data"/>
+    <text x="168" y="1361" class="small">高速数据</text>
+    <line x1="320" y1="1355" x2="375" y2="1355" class="ctrl"/>
+    <text x="393" y="1361" class="small">配置 / 状态</text>
+    <line x1="570" y1="1355" x2="625" y2="1355" class="clock"/>
+    <text x="643" y="1361" class="small">时钟 / 初始化</text>
+    <line x1="835" y1="1355" x2="890" y2="1355" class="trig"/>
+    <text x="908" y="1361" class="small">触发 / 指针快照</text>
+    <text x="2120" y="1361" text-anchor="end" class="tiny">依据当前 .xpr / RTL / BD / MIG / 实现报告绘制</text>
+  </g>
+</svg>

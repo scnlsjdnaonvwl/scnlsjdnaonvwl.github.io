@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1450" viewBox="0 0 2400 1450">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" /></marker><filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".28" /></filter></defs>
+<rect width="100%" height="100%" fill="#07101f" />
+<text x="70" y="70" fill="#eef6ff" font-family="Microsoft YaHei" font-size="40" font-weight="700">高速数据采集卡 · 工程结构图</text>
+<text x="70" y="108" fill="#9db0c9" font-family="Microsoft YaHei" font-size="21">Kintex-7 XC7K325T｜双 AD9680｜JESD204B｜DDR3｜1GbE UDP</text>
+<rect x="50" y="150" width="410" height="1170" rx="24" fill="#0d1a2e" stroke="#fb923c" stroke-width="2" opacity=".95" />
+<text x="72" y="184" fill="#fb923c" font-family="Microsoft YaHei" font-size="22" font-weight="700">外部器件 / 接口</text>
+<rect x="490" y="150" width="1450" height="1170" rx="24" fill="#0d1a2e" stroke="#38bdf8" stroke-width="2" opacity=".95" />
+<text x="512" y="184" fill="#38bdf8" font-family="Microsoft YaHei" font-size="22" font-weight="700">FPGA 数据与控制平面</text>
+<rect x="1970" y="150" width="380" height="1170" rx="24" fill="#0d1a2e" stroke="#34d399" stroke-width="2" opacity=".95" />
+<text x="1992" y="184" fill="#34d399" font-family="Microsoft YaHei" font-size="22" font-weight="700">网络与上位机</text>
+<path d="M425,295 L535,295" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="480.0" y="285.0" text-anchor="middle" fill="#fb923c" font-family="Microsoft YaHei" font-size="17" font-weight="700">100 MHz</text>
+<path d="M840,725 L900,725" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="870.0" y="715.0" text-anchor="middle" fill="#38bdf8" font-family="Microsoft YaHei" font-size="17" font-weight="700">128 bit</text>
+<path d="M840,955 L900,955" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="870.0" y="945.0" text-anchor="middle" fill="#38bdf8" font-family="Microsoft YaHei" font-size="17" font-weight="700">128 bit</text>
+<path d="M425,720 L535,720" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="480.0" y="710.0" text-anchor="middle" fill="#38bdf8" font-family="Microsoft YaHei" font-size="17" font-weight="700">4 Lane</text>
+<path d="M425,915 L535,955" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="480.0" y="925.0" text-anchor="middle" fill="#38bdf8" font-family="Microsoft YaHei" font-size="17" font-weight="700">4 Lane</text>
+<path d="M1185,725 L1240,700" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1212.5" y="702.5" text-anchor="middle" fill="#38bdf8" font-family="Microsoft YaHei" font-size="17" font-weight="700">流 0</text>
+<path d="M1185,955 L1240,760" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1212.5" y="847.5" text-anchor="middle" fill="#38bdf8" font-family="Microsoft YaHei" font-size="17" font-weight="700">流 1</text>
+<path d="M1395,820 L1395,875" stroke="#a78bfa" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1395.0" y="837.5" text-anchor="middle" fill="#a78bfa" font-family="Microsoft YaHei" font-size="17" font-weight="700">AXI4</text>
+<path d="M1550,970 L1605,850" stroke="#a78bfa" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1577.5" y="900.0" text-anchor="middle" fill="#a78bfa" font-family="Microsoft YaHei" font-size="17" font-weight="700">256 bit</text>
+<path d="M1605,930 L1395,1110" stroke="#a78bfa" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1500.0" y="1010.0" text-anchor="middle" fill="#a78bfa" font-family="Microsoft YaHei" font-size="17" font-weight="700">回读</text>
+<path d="M1550,1180 L1605,1180" stroke="#38bdf8" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1577.5" y="1170.0" text-anchor="middle" fill="#38bdf8" font-family="Microsoft YaHei" font-size="17" font-weight="700">交织</text>
+<path d="M1890,1180 L1995,365" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1942.5" y="762.5" text-anchor="middle" fill="#34d399" font-family="Microsoft YaHei" font-size="17" font-weight="700">16→8 bit</text>
+<path d="M2160,405 L2160,650" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="2160.0" y="517.5" text-anchor="middle" fill="#34d399" font-family="Microsoft YaHei" font-size="17" font-weight="700">GMII</text>
+<path d="M2160,810 L2160,910" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="2160.0" y="850.0" text-anchor="middle" fill="#34d399" font-family="Microsoft YaHei" font-size="17" font-weight="700">RGMII</text>
+<path d="M2160,1055 L2160,1120" stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="2160.0" y="1077.5" text-anchor="middle" fill="#34d399" font-family="Microsoft YaHei" font-size="17" font-weight="700">1GbE</text>
+<path d="M1995,300 L1890,305" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1942.5" y="292.5" text-anchor="middle" fill="#fb923c" font-family="Microsoft YaHei" font-size="17" font-weight="700">UDP 控制</text>
+<path d="M1745,385 L1745,720" stroke="#fb923c" stroke-width="5" fill="none" marker-end="url(#arr)" />
+<text x="1745.0" y="542.5" text-anchor="middle" fill="#fb923c" font-family="Microsoft YaHei" font-size="17" font-weight="700">采集门控</text>
+<polyline points="425,1125 470,1125 470,1295 1920,1295 1920,810 1890,810" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="1920" y="1283" text-anchor="middle" fill="#a78bfa" font-family="Microsoft YaHei" font-size="17" font-weight="700">64-bit DDR3 PHY</text>
+<g filter="url(#shadow)"><rect x="85" y="230" width="340" height="130" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="255.0" y="266" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">100 MHz 系统时钟</text>
+<text x="255.0" y="298" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">复位输入</text>
+<g filter="url(#shadow)"><rect x="85" y="420" width="340" height="160" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="255.0" y="456" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">LMK04828</text>
+<text x="255.0" y="488" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">SPI｜采样时钟</text>
+<text x="255.0" y="513" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">SYSREF｜GT RefClk</text>
+<g filter="url(#shadow)"><rect x="85" y="650" width="340" height="145" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="255.0" y="686" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">AD9680 #0</text>
+<text x="255.0" y="718" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">M=1｜4 Lane</text>
+<text x="255.0" y="743" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">5 Gbps/Lane</text>
+<g filter="url(#shadow)"><rect x="85" y="845" width="340" height="145" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="255.0" y="881" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">AD9680 #1</text>
+<text x="255.0" y="913" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">M=1｜4 Lane</text>
+<text x="255.0" y="938" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">5 Gbps/Lane</text>
+<g filter="url(#shadow)"><rect x="85" y="1060" width="340" height="130" rx="18" fill="#101f36" stroke="#a78bfa" stroke-width="3" /></g>
+<text x="255.0" y="1096" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">64-bit DDR3</text>
+<text x="255.0" y="1128" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">约 2 GiB 地址空间</text>
+<g filter="url(#shadow)"><rect x="535" y="225" width="285" height="145" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="677.5" y="261" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">Clock_Ctrl</text>
+<text x="677.5" y="293" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">10 / 100 / 200 MHz</text>
+<text x="677.5" y="318" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">复位同步</text>
+<g filter="url(#shadow)"><rect x="875" y="225" width="300" height="145" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="1025.0" y="261" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">LMK / ADC SPI</text>
+<text x="1025.0" y="293" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">寄存器表｜SYNC</text>
+<text x="1025.0" y="318" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">链路重启</text>
+<g filter="url(#shadow)"><rect x="535" y="630" width="305" height="190" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="687.5" y="666" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">JESD RX #0</text>
+<text x="687.5" y="698" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">4×GTXE2 + JESD Core</text>
+<text x="687.5" y="723" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">128-bit AXIS-like</text>
+<text x="687.5" y="748" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">Subclass 1</text>
+<g filter="url(#shadow)"><rect x="535" y="860" width="305" height="190" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="687.5" y="896" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">JESD RX #1</text>
+<text x="687.5" y="928" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">4×GTXE2 + JESD Core</text>
+<text x="687.5" y="953" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">128-bit AXIS-like</text>
+<text x="687.5" y="978" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">Subclass 1</text>
+<g filter="url(#shadow)"><rect x="900" y="630" width="285" height="190" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="1042.5" y="666" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">AD9680_data</text>
+<text x="1042.5" y="698" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">样本字节重组</text>
+<text x="1042.5" y="723" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">采集门控</text>
+<text x="1042.5" y="748" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">128-bit 数据流</text>
+<g filter="url(#shadow)"><rect x="900" y="860" width="285" height="190" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="1042.5" y="896" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">AD9680_data</text>
+<text x="1042.5" y="928" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">样本字节重组</text>
+<text x="1042.5" y="953" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">采集门控</text>
+<text x="1042.5" y="978" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">128-bit 数据流</text>
+<g filter="url(#shadow)"><rect x="1240" y="610" width="310" height="210" rx="18" fill="#101f36" stroke="#a78bfa" stroke-width="3" /></g>
+<text x="1395.0" y="646" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">双路 AXI Master</text>
+<text x="1395.0" y="678" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">Async FIFO 128→256</text>
+<text x="1395.0" y="703" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">16 Beat / 512 Byte</text>
+<text x="1395.0" y="728" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">双路独立存储区域</text>
+<g filter="url(#shadow)"><rect x="1240" y="875" width="310" height="190" rx="18" fill="#101f36" stroke="#a78bfa" stroke-width="3" /></g>
+<text x="1395.0" y="911" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">AXI Interconnect</text>
+<text x="1395.0" y="943" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">2×1 仲裁</text>
+<text x="1395.0" y="968" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">MIG UI 256-bit</text>
+<g filter="url(#shadow)"><rect x="1605" y="720" width="285" height="180" rx="18" fill="#101f36" stroke="#a78bfa" stroke-width="3" /></g>
+<text x="1747.5" y="756" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">MIG DDR3</text>
+<text x="1747.5" y="788" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">64-bit DDR3 PHY</text>
+<text x="1747.5" y="813" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">256-bit AXI UI</text>
+<text x="1747.5" y="838" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">读写缓存</text>
+<g filter="url(#shadow)"><rect x="1240" y="1110" width="310" height="145" rx="18" fill="#101f36" stroke="#a78bfa" stroke-width="3" /></g>
+<text x="1395.0" y="1146" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">读 FIFO 链</text>
+<text x="1395.0" y="1178" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">256→32→16 bit</text>
+<text x="1395.0" y="1203" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">两路并行</text>
+<g filter="url(#shadow)"><rect x="1605" y="1110" width="285" height="145" rx="18" fill="#101f36" stroke="#38bdf8" stroke-width="3" /></g>
+<text x="1747.5" y="1146" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">data_cross</text>
+<text x="1747.5" y="1178" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">两路 16-bit 交织</text>
+<text x="1747.5" y="1203" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">网络异步 FIFO</text>
+<g filter="url(#shadow)"><rect x="1605" y="225" width="285" height="160" rx="18" fill="#101f36" stroke="#fb923c" stroke-width="3" /></g>
+<text x="1747.5" y="261" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">触发/采集控制</text>
+<text x="1747.5" y="293" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">UDP 软件触发</text>
+<text x="1747.5" y="318" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">前端 + 背板外触发</text>
+<text x="1747.5" y="343" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">sample_len / flag</text>
+<g filter="url(#shadow)"><rect x="1995" y="225" width="330" height="180" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="2160.0" y="261" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">自研协议栈</text>
+<text x="2160.0" y="293" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">ARP｜IPv4｜ICMP｜UDP</text>
+<text x="2160.0" y="318" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">命令解析｜1005B 分包</text>
+<g filter="url(#shadow)"><rect x="1995" y="650" width="330" height="160" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="2160.0" y="686" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">GMII ↔ RGMII</text>
+<text x="2160.0" y="718" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">IDDR / ODDR / IDELAY</text>
+<text x="2160.0" y="743" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">1 Gbps 全双工</text>
+<g filter="url(#shadow)"><rect x="1995" y="910" width="330" height="145" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="2160.0" y="946" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">千兆以太网 PHY</text>
+<text x="2160.0" y="978" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">RGMII｜PHY Reset</text>
+<g filter="url(#shadow)"><rect x="1995" y="1120" width="330" height="145" rx="18" fill="#101f36" stroke="#34d399" stroke-width="3" /></g>
+<text x="2160.0" y="1156" text-anchor="middle" fill="#eef6ff" font-family="Microsoft YaHei" font-size="23" font-weight="700">上位机</text>
+<text x="2160.0" y="1188" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">接收采集数据</text>
+<text x="2160.0" y="1213" text-anchor="middle" fill="#9db0c9" font-family="Microsoft YaHei" font-size="17">UDP 应用通信</text>
+</svg>
