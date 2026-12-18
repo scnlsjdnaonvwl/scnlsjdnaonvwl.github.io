@@ -51,11 +51,11 @@
         <p>时钟、复位与配置路径独立处理 ADC 和存储等时钟域。相位处理持续运行，批量采集由单独的触发会话控制。</p>
       </div>
       <figure class="figure figure-image">
-        <a href="../assets/phase-measurement-architecture.png" class="figure-link" target="_blank" rel="noopener" aria-label="四路同步采样、实时相位求解、触发存储和 PCIe 接口的工程结构，查看大图，新窗口">
-          <img src="../assets/previews/phase-measurement-architecture.768.webp" srcset="../assets/previews/phase-measurement-architecture.768.webp 768w, ../assets/previews/phase-measurement-architecture.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="2600" height="1259" alt="四路同步采样、实时相位求解、触发存储和 PCIe 接口的工程结构" loading="lazy" decoding="async">
+        <a href="../assets/phase-measurement-architecture.svg" class="figure-link" target="_blank" rel="noopener" aria-label="四路同步采样、实时相位求解、触发存储和 PCIe 接口的工程结构，查看大图，新窗口">
+          <img src="../assets/phase-measurement-architecture.svg" width="1680" height="1100" style="height:auto" alt="四路采样同步读出后分成实时相位解算与触发存储两路，采样值和相位对齐后写入 DDR3，供主机经 PCIe 回读" loading="lazy" decoding="async">
           <span aria-hidden="true">查看大图 ↗</span>
         </a>
-        <figcaption>四路同步采样、实时相位求解、触发存储和 PCIe 接口的工程结构</figcaption>
+        <figcaption>工程结构图 · DAC 输出与主机快照并行使用同一份连续相位。触发只控制批量存储，实时相位解算持续运行。</figcaption>
       </figure>
     </section>
     <section id="schematics" class="detail-section" aria-labelledby="heading-schematics">
