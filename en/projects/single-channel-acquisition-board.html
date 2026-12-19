@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="I designed a single-channel board around the ADS807. A Kintex-7 module and Windows software handle triggered capture, onboard storage, Ethernet readout and waveform playback." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>Single-Channel Gigabit DAQ Card · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/single-channel-acquisition-board.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/single-channel-acquisition-board.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#pcb-projects" title="Return to the PCB data DAQ card portfolio."><span aria-hidden="true">←</span> <span class="return-name">DAQ Board Design</span></a>
+<h1>Single-Channel Gigabit DAQ Card</h1>
+<p class="detail-intro">I designed a single-channel board around the ADS807. A Kintex-7 module and Windows software handle triggered capture, onboard storage, Ethernet readout and waveform playback.</p>
+<dl class="fact-grid">
+<div><dt>Sampling devices</dt><dd>ADS807E · 12-bit</dd></div>
+<div><dt>Suitable sampling configurations</dt><dd>50 MSPS</dd></div>
+<div><dt>Core board</dt><dd>Kintex-7 / DDR3</dd></div>
+<div><dt>Host interface</dt><dd>1GbE / UDP</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article board-article">
+<nav aria-label="Chapter on this page" class="article-nav"><a href="ac7k325.html">Introduction to the Kintex-7 Core Board →</a>
+<a href="#system">System diagram</a>
+<a href="#pcb">PCB Layout and 3D Visualization</a>
+<a href="#photos">Board photos</a>
+<a href="#schematic">Schematic</a>
+<a href="#software">PC Software</a>
+</nav>
+<section aria-labelledby="system-heading" class="detail-section" id="system">
+<div class="prose">
+<h2 id="system-heading">From acquisition command to waveform</h2>
+<ol class="board-flow">
+<li><strong>Configuration and triggering.</strong> The host uses UDP to query the status of the board, set the collection duration, and then triggers the software action.</li>
+<li><strong>Sampling and storage.</strong> The FPGA writes the processed sample data into the DDR3 memory. The collection process terminates once the specified length is reached.</li>
+<li><strong>Network read-back.</strong> After the host requests the download, the FPGA reads the data from the DDR3 memory, breaks it into smaller packets, and sends them back via Gigabit UDP.</li>
+<li><strong>Playback and export.</strong> The software saves the original ADC data in DAT format. Users can view the waveform and amplitude data by selecting specific time periods, and also export the data in CSV format.</li>
+</ol>
+</div>
+<figure class="figure">
+<a aria-label="The SMA signals are input into the FPGA and DDR through the ADS807 and FMC interfaces. After processing, they are read back to the host via the KSZ9031 network interface. The host can send configuration commands, trigger operations, and read back the data. The original data can be viewed in a new window." class="figure-link" href="../assets/boards/single/functional.svg" rel="noopener" target="_blank">
+<img alt="The SMA signals are input into the FPGA via ADS807 and FMC, and then to the DDR memory. After processing, they are read back to the host via the KSZ9031 network interface. The host can then send configuration commands, trigger operations, and read back the data." decoding="async" height="790" loading="lazy" src="../assets/boards/single/functional.svg" width="1860"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>The solid lines represent the direction of data transmission, while the dashed lines represent the control commands sent from the host to the FPGA.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="pcb-heading" class="detail-section" id="pcb">
+<div class="prose">
+<h2 id="pcb-heading">PCB layout and 3D views</h2>
+<p>The SMA inputs are coupled via the ADT4-1WT+ transformer, converting the single-ended signals into differential signals suitable for use with the ADS807E. The 12-bit parallel data output by the ADC is sent to the FPGA via the FMC. The sampling clock for the FPGA circuit is set to 50 MHz.</p>
+<p>The KSZ9031 Gigabit Physical Layer chip is connected to the FPGA via RGMII interface. It communicates with the host network through an RJ45 port. The DDR3 memory located on the Kintex-7 core board is used to store trigger information, allowing the acquisition timing to be separated from the Ethernet read operations.</p>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="The native 2D interface on the single-channel board, showing the connections between ADCs, network ports, and other components on the board. You can view the original image in a new window." class="figure-link" href="../../assets/boards/single/pcb-2d.png" rel="noopener" target="_blank">
+<img alt="The native 2D interface on the single-channel board, used for displaying connections between ADCs, network ports, and other components on the board." decoding="async" height="915" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/boards/single/pcb-2d.768.webp" srcset="../../assets/previews/boards/single/pcb-2d.768.webp 768w, ../../assets/previews/boards/single/pcb-2d.1024.webp 1024w" width="1109"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform’s native 2D drawing interface.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="The native 3D preview of the single-channel board shows the SMA connector, Gigabit network port, and FMC socket. Click to view the original image in a new window." class="figure-link native-preview" href="../../assets/boards/single/pcb-3d.png" rel="noopener" target="_blank">
+<img alt="The native 3D preview of the single-channel board shows the SMA connector, Gigabit network port, and FMC socket." decoding="async" height="1940" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/boards/single/pcb-3d.768.webp" srcset="../../assets/previews/boards/single/pcb-3d.768.webp 768w, ../../assets/previews/boards/single/pcb-3d.1024.webp 1024w" width="2160"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform provides native 3D model preview capabilities.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="photos-heading" class="detail-section" id="photos">
+<div class="prose">
+<h2 id="photos-heading">Board photos</h2>
+<p>This is a visualization based on actual photos taken of the front and back sides of the circuit boards.</p>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="On the front side of the single-channel Gigabit capture card, there are an SMA analog input port and a RJ45 Gigabit network port. Click to view the image in full size. New window will open." class="figure-link studio-photo" href="../../assets/boards/single/assembled-front.png" rel="noopener" target="_blank">
+<img alt="On the front side of the single-channel Gigabit capture card, there are an SMA analog input port and a RJ45 Gigabit network port." decoding="async" height="1088" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/boards/single/assembled-front.768.webp" srcset="../../assets/previews/boards/single/assembled-front.768.webp 768w, ../../assets/previews/boards/single/assembled-front.1024.webp 1024w" width="1445"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Front side: SMA analog input port and RJ45 Gigabit network port.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="On the back of the single-channel Gigabit capture card, you can see the Ethernet PHY, power supply circuit, and interface connections. Click to view the image in full size. New window opens." class="figure-link studio-photo" href="../../assets/boards/single/assembled-back.png" rel="noopener" target="_blank">
+<img alt="On the back of the single-channel Gigabit capture card, there are components such as the Ethernet PHY, power supply circuit, and interface connections." decoding="async" height="1088" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/boards/single/assembled-back.768.webp" srcset="../../assets/previews/boards/single/assembled-back.768.webp 768w, ../../assets/previews/boards/single/assembled-back.1024.webp 1024w" width="1445"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Back side: Ethernet PHY components, power supply circuits, and interface solder joints.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="schematic-heading" class="detail-section" id="schematic">
+<div class="prose">
+<h2 id="schematic-heading">Schematic</h2>
+<p>There are five pages in total, covering information regarding power supply, ADCs, Gigabit Ethernet, as well as details related to the two pages of FMC connections.</p>
+<a class="button button-dark board-download" href="../../assets/boards/single/schematic.pdf" rel="noopener" target="_blank">Open the PDF file containing the complete schematic. <span aria-hidden="true">↗</span></a>
+</div>
+<figure class="figure">
+<a aria-label="EasyEDA’s EDA tools have generated a schematic for the single-channel ADC. The diagram includes the input transformer and the ADS807E component. Please view the original file in a new window." class="figure-link" href="../../assets/boards/single/schematic-adc.png" rel="noopener" target="_blank">
+<img alt="The ADC schematic for the single-channel board generated by Jialichuang EDA tools includes the input transformer and ADS807E components." decoding="async" height="1234" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" src="../../assets/previews/boards/single/schematic-adc.768.webp" srcset="../../assets/previews/boards/single/schematic-adc.768.webp 768w, ../../assets/previews/boards/single/schematic-adc.1440.webp 1440w" width="1741"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>The ADC page is included in the complete drawing.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="software-heading" class="detail-section" id="software">
+<div class="prose">
+<h2 id="software-heading">PC Software</h2>
+<p>A complete interface for capturing and reviewing data from gigabit ADCs. Features include controls for network connections, duration and triggers, as well as functions for receiving and manipulating files. Additionally, there are settings for time window management, along with areas for analyzing waveform timing and amplitude.</p>
+</div>
+<figure class="figure host-figure">
+<a aria-label="A complete Gigabit ADC collection and playback interface, including functions for network control, collection parameters, status monitoring, file and waveform display. You can also view the original image in a new window." class="figure-link" href="../../assets/boards/single/host-ui.png" rel="noopener" target="_blank">
+<img alt="Complete Gigabit ADC collection and playback interface, including features for network control, collection parameters, status monitoring, as well as areas for viewing files and waveforms." decoding="async" height="987" loading="lazy" src="../../assets/previews/boards/single/host-ui.1384.webp" width="1384"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Here is the screenshot of the full window of the actual software. The waveform shown is synthetic data used to demonstrate the interface.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>You are welcome to discuss board design, interfaces, or any specific collection requirements with us in the GitHub discussion forum.</p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

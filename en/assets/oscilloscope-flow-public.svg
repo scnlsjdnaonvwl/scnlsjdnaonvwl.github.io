@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1880" viewBox="0 0 2200 1880" role="img" aria-labelledby="title desc">
+  <title id="title">Flowchart of FPGA code for four-channel oscilloscope implementation</title>
+  <desc id="desc">The complete code sequence includes initialization upon power on, configuration via the host PC, handling of various states of the state machine, processing of each sample point using the ADC, transfer between different clock domains using FIFO, burst writing to DDR using AXI interfaces, and reading data back from Windows.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f8fc"/>
+      <stop offset="0.55" stop-color="#f5f8fc"/>
+      <stop offset="1" stop-color="#f5f8fc"/>
+    </linearGradient>
+    <linearGradient id="laneA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f8fc"/>
+      <stop offset="1" stop-color="#f5f8fc"/>
+    </linearGradient>
+    <linearGradient id="laneB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f8fc"/>
+      <stop offset="1" stop-color="#f5f8fc"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity="0.34"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#076b89"/>
+    </marker>
+    <marker id="arrowCtl" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#6743a5"/>
+    </marker>
+    <marker id="arrowEvt" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#ae3056"/>
+    </marker>
+    <style>
+      .sans { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; }
+      .title { font-size: 43px; font-weight: 700; fill: #112e49; letter-spacing: 1px; }
+      .subtitle { font-size: 20px; fill: #354e68; }
+      .laneTitle { font-size: 25px; font-weight: 700; fill: #112e49; }
+      .h1 { font-size: 23px; font-weight: 700; fill: #112e49; }
+      .h2 { font-size: 18px; font-weight: 700; fill: #112e49; }
+      .body { font-size: 17px; fill: #354e68; }
+      .small { font-size: 15px; fill: #354e68; }
+      .tiny { font-size: 13px; fill: #354e68; }
+      .mono { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 15px; fill: #354e68; }
+      .box { fill: #ffffff; stroke: #99b4ce; stroke-width: 2; }
+      .boxData { fill: #e3f5fa; stroke: #2b8ca8; stroke-width: 2; }
+      .boxCtl { fill: #eeeaff; stroke: #6f5ab1; stroke-width: 2; }
+      .boxEvt { fill: #ffedf1; stroke: #a34a70; stroke-width: 2; }
+      .line { fill: none; stroke: #076b89; stroke-width: 4; marker-end: url(#arrow); }
+      .ctl { fill: none; stroke: #6743a5; stroke-width: 4; marker-end: url(#arrowCtl); }
+      .evt { fill: none; stroke: #ae3056; stroke-width: 4; marker-end: url(#arrowEvt); }
+      .dash { stroke-dasharray: 9 8; }
+    </style>
+  </defs>
+
+  <rect width="2200" height="1880" fill="url(#bg)"/>
+  <circle cx="2020" cy="150" r="250" fill="#247bd0" opacity="0.06"/>
+
+  <g class="sans">
+    <text x="70" y="72" class="title" textLength="1555.74" lengthAdjust="spacingAndGlyphs">Four-channel 250 MSPS Oscilloscope Acquisition Card · Circuit Diagram</text>
+    <text x="72" y="111" class="subtitle" textLength="1439.2" lengthAdjust="spacingAndGlyphs">Power on initialization → Register configuration → Soft/hard trigger mode → Processing of each individual point → Data transfer to FIFO/AXI → DDR circular buffer → PCIe read-back operation</text>
+
+    <!-- Initialization band -->
+    <rect x="65" y="150" width="2070" height="430" rx="30" fill="#e9f1fa" stroke="#99b4ce" stroke-width="2"/>
+    <rect x="88" y="174" width="230" height="48" rx="24" fill="#e9f1fa"/>
+    <text x="203" y="206" text-anchor="middle" class="h2" textLength="218" lengthAdjust="spacingAndGlyphs">Stage 1: Power On Initialization</text>
+
+    <g filter="url(#shadow)">
+      <rect x="105" y="270" width="260" height="175" rx="22" class="box"/>
+      <circle cx="235" cy="305" r="18" fill="#076b89"/>
+      <text x="235" y="311" text-anchor="middle" class="h2">1</text>
+      <text x="235" y="353" text-anchor="middle" class="h1" textLength="248" lengthAdjust="spacingAndGlyphs">Power supply / Reset release</text>
+      <text x="235" y="390" text-anchor="middle" class="small">sys_rst_n、pcie_rst_n</text>
+      <text x="235" y="418" text-anchor="middle" class="small">Reset shift chain</text>
+
+      <rect x="430" y="270" width="310" height="175" rx="22" class="box"/>
+      <circle cx="585" cy="305" r="18" fill="#076b89"/>
+      <text x="585" y="311" text-anchor="middle" class="h2">2</text>
+      <text x="585" y="353" text-anchor="middle" class="h1">Clock_Ctrl / MMCM</text>
+      <text x="585" y="388" text-anchor="middle" class="mono">100 → 10/50/100/200 MHz</text>
+      <text x="585" y="418" text-anchor="middle" class="small" textLength="290.53" lengthAdjust="spacingAndGlyphs">After being locked, all domains synchronize and exit the state.</text>
+
+      <rect x="805" y="250" width="360" height="215" rx="22" class="boxCtl"/>
+      <circle cx="985" cy="287" r="18" fill="#8e6bd3"/>
+      <text x="985" y="293" text-anchor="middle" class="h2">3</text>
+      <text x="985" y="334" text-anchor="middle" class="h1" textLength="249.55" lengthAdjust="spacingAndGlyphs">External components initialization</text>
+      <text x="985" y="371" text-anchor="middle" class="body" textLength="310.38" lengthAdjust="spacingAndGlyphs">Config_Ctrl delays by approximately 50 ms.</text>
+      <text x="985" y="401" text-anchor="middle" class="small">LMK04828 SPI · 130 configuration items</text>
+      <text x="985" y="429" text-anchor="middle" class="small">ADS4249×2 / LMH6401×4 / DAC8560</text>
+
+      <rect x="1230" y="250" width="380" height="215" rx="22" class="boxData"/>
+      <circle cx="1420" cy="287" r="18" fill="#27a0bd"/>
+      <text x="1420" y="293" text-anchor="middle" class="h2">4</text>
+      <text x="1420" y="334" text-anchor="middle" class="h1" textLength="306.65" lengthAdjust="spacingAndGlyphs">ADC interface automatic training</text>
+      <text x="1420" y="369" text-anchor="middle" class="mono">IDLE → FIND → GET → FINISH</text>
+      <text x="1420" y="399" text-anchor="middle" class="small" textLength="268.85" lengthAdjust="spacingAndGlyphs">IDELAYE2 scans values 0…31 tap by tap.</text>
+      <text x="1420" y="427" text-anchor="middle" class="small" textLength="350.3" lengthAdjust="spacingAndGlyphs">Detect the alternating test code; select the midpoint of the stable eye window.</text>
+
+      <rect x="1675" y="270" width="360" height="175" rx="22" class="box"/>
+      <circle cx="1855" cy="305" r="18" fill="#d49b3b"/>
+      <text x="1855" y="311" text-anchor="middle" class="h2">5</text>
+      <text x="1855" y="353" text-anchor="middle" class="h1">READY</text>
+      <text x="1855" y="388" text-anchor="middle" class="small" textLength="219.38" lengthAdjust="spacingAndGlyphs">DDR3 MIG calibration completed.</text>
+      <text x="1855" y="418" text-anchor="middle" class="small">PCIe link / AXI clock is active.</text>
+    </g>
+    <path d="M365 357 H430" class="line"/>
+    <path d="M740 357 H805" class="line"/>
+    <path d="M1165 357 H1230" class="line"/>
+    <path d="M1610 357 H1675" class="line"/>
+
+    <!-- Lanes -->
+    <rect x="65" y="620" width="850" height="1105" rx="30" fill="url(#laneA)" stroke="#544680" stroke-width="2"/>
+    <rect x="945" y="620" width="1190" height="1105" rx="30" fill="url(#laneB)" stroke="#24627b" stroke-width="2"/>
+    <rect x="90" y="644" width="330" height="54" rx="27" fill="#eeeaff"/>
+    <text x="255" y="680" text-anchor="middle" class="laneTitle" textLength="273.91" lengthAdjust="spacingAndGlyphs">Control/Trigger processes</text>
+    <rect x="970" y="644" width="380" height="54" rx="27" fill="#e3f5fa"/>
+    <text x="1160" y="680" text-anchor="middle" class="laneTitle" textLength="348.75" lengthAdjust="spacingAndGlyphs">High-speed data processing for each channel</text>
+
+    <!-- Control lane -->
+    <g filter="url(#shadow)">
+      <rect x="170" y="742" width="640" height="130" rx="22" class="boxCtl"/>
+      <text x="490" y="782" text-anchor="middle" class="h1">Windows writes to AXI-Lite registers.</text>
+      <text x="490" y="816" text-anchor="middle" class="small">XDMA M_AXI_LITE → AXI BRAM Controller → main_control</text>
+      <text x="490" y="844" text-anchor="middle" class="small">Length · level/edge · decimation · AFE · AC/DC</text>
+
+      <!-- mode diamond -->
+      <path d="M490 915 L680 1010 L490 1105 L300 1010 Z" fill="#eeeaff" stroke="#8b6fe0" stroke-width="2.5"/>
+      <text x="490" y="1002" text-anchor="middle" class="h1" textLength="179.8" lengthAdjust="spacingAndGlyphs">Collection mode?</text>
+      <text x="490" y="1032" text-anchor="middle" class="small">Host mode</text>
+
+      <!-- normal path -->
+      <rect x="105" y="1150" width="350" height="132" rx="20" class="boxCtl"/>
+      <text x="280" y="1190" text-anchor="middle" class="h2">Single / ring capture</text>
+      <text x="280" y="1220" text-anchor="middle" class="small" textLength="235.6" lengthAdjust="spacingAndGlyphs">Reset the write address and enable data collection.</text>
+      <text x="280" y="1248" text-anchor="middle" class="small">SW starts · HW arms</text>
+
+      <rect x="105" y="1320" width="350" height="165" rx="20" class="boxEvt"/>
+      <text x="280" y="1361" text-anchor="middle" class="h2" textLength="168.95" lengthAdjust="spacingAndGlyphs">Hard trigger source selection</text>
+      <text x="280" y="1395" text-anchor="middle" class="small" textLength="337" lengthAdjust="spacingAndGlyphs">ADC threshold edge · External SMA interface · VIO</text>
+      <text x="280" y="1423" text-anchor="middle" class="small" textLength="206.49" lengthAdjust="spacingAndGlyphs">PXI low-pulse inter-board triggering</text>
+      <text x="280" y="1458" text-anchor="middle" class="mono">IDLE→ARMED→TRIGGERED</text>
+
+      <rect x="105" y="1525" width="350" height="145" rx="20" class="boxEvt"/>
+      <text x="280" y="1567" text-anchor="middle" class="h2" textLength="113.15" lengthAdjust="spacingAndGlyphs">Triggering a hit</text>
+      <text x="280" y="1600" text-anchor="middle" class="small" textLength="226.78" lengthAdjust="spacingAndGlyphs">Latch the current write pointer of CH0</text>
+      <text x="280" y="1628" text-anchor="middle" class="small">Post-trigger count → 0</text>
+
+      <!-- continuous path -->
+      <rect x="525" y="1150" width="350" height="132" rx="20" class="boxData"/>
+      <text x="700" y="1190" text-anchor="middle" class="h2">Continuous averaging</text>
+      <text x="700" y="1220" text-anchor="middle" class="small">Set decimation ratio</text>
+      <text x="700" y="1248" text-anchor="middle" class="small" textLength="337.2" lengthAdjust="spacingAndGlyphs">Continuously allow data to be packed and written back to DDR memory.</text>
+
+      <rect x="525" y="1320" width="350" height="165" rx="20" fill="#fff3db" stroke="#a47c3d" stroke-width="2"/>
+      <text x="700" y="1361" text-anchor="middle" class="h2" textLength="141.05" lengthAdjust="spacingAndGlyphs">Triggering and extraction</text>
+      <text x="700" y="1395" text-anchor="middle" class="small">Keep pre/post samples</text>
+      <text x="700" y="1423" text-anchor="middle" class="small">Average and decimate</text>
+      <text x="700" y="1458" text-anchor="middle" class="small">Four ring buffers</text>
+
+      <rect x="525" y="1525" width="350" height="145" rx="20" class="boxCtl"/>
+      <text x="700" y="1567" text-anchor="middle" class="h2" textLength="113.15" lengthAdjust="spacingAndGlyphs">State readback</text>
+      <text x="700" y="1600" text-anchor="middle" class="small">FIFO level · space · DDR ready</text>
+      <text x="700" y="1628" text-anchor="middle" class="small" textLength="211.26" lengthAdjust="spacingAndGlyphs">Triggering status / Pointer snapshot</text>
+    </g>
+
+    <path d="M490 872 V915" class="ctl"/>
+    <path d="M300 1010 H255 V1150" class="ctl"/>
+    <text x="124" y="1045" class="small" fill="#6743a5" textLength="131.43" lengthAdjust="spacingAndGlyphs">0: Triggering collection</text>
+    <path d="M680 1010 H700 V1150" class="ctl"/>
+    <text x="698" y="1045" class="small" fill="#6743a5" textLength="131.43" lengthAdjust="spacingAndGlyphs">1: Continuous extraction</text>
+    <path d="M280 1282 V1320 M105 1216 H78 V1597 H105" class="evt"/>
+    <path d="M280 1485 V1525" class="evt"/>
+    <path d="M700 1282 V1320" class="line"/>
+    <path d="M700 1485 V1525" class="ctl"/>
+
+    <!-- Data lane steps -->
+    <g filter="url(#shadow)">
+      <rect x="1015" y="742" width="500" height="130" rx="22" class="boxData"/>
+      <text x="1265" y="782" text-anchor="middle" class="h1" textLength="419.52" lengthAdjust="spacingAndGlyphs">① LVDS DDR source synchronization sampling</text>
+      <text x="1265" y="816" text-anchor="middle" class="mono">IBUFDS → IDELAYE2 → IDDR</text>
+      <text x="1265" y="844" text-anchor="middle" class="small" textLength="396.12" lengthAdjust="spacingAndGlyphs">Each ADC has two channels, with 7 pairs of differential data lines per channel.</text>
+
+      <rect x="1570" y="742" width="500" height="130" rx="22" class="boxData"/>
+      <text x="1820" y="782" text-anchor="middle" class="h1" textLength="369.58" lengthAdjust="spacingAndGlyphs">② Correction of code types/data formats</text>
+      <text x="1820" y="816" text-anchor="middle" class="mono">Top 12 of 14 bits + 4 trailing zeros</text>
+      <text x="1820" y="844" text-anchor="middle" class="small" textLength="336.35" lengthAdjust="spacingAndGlyphs">Differential polarity mapping + two’s complement direction correction</text>
+
+      <rect x="1015" y="930" width="500" height="150" rx="22" class="boxData"/>
+      <text x="1265" y="970" text-anchor="middle" class="h1" textLength="396.44" lengthAdjust="spacingAndGlyphs">③ You can choose to randomly select 2^N points.</text>
+      <text x="1265" y="1005" text-anchor="middle" class="mono">decim_div = 1 &lt;&lt; N，N=0…8</text>
+      <text x="1265" y="1035" text-anchor="middle" class="small" textLength="388.97" lengthAdjust="spacingAndGlyphs">25-bit signed accumulation → N bits of arithmetic right shift</text>
+      <text x="1265" y="1063" text-anchor="middle" class="small" textLength="412.67" lengthAdjust="spacingAndGlyphs">dec_valid is only valid at the end of each averaging window.</text>
+
+      <rect x="1570" y="930" width="500" height="150" rx="22" class="boxData"/>
+      <text x="1820" y="970" text-anchor="middle" class="h1">④ Pack 8 samples</text>
+      <text x="1820" y="1005" text-anchor="middle" class="mono">8 × 16 bit → 128 bit</text>
+      <text x="1820" y="1035" text-anchor="middle" class="small" textLength="238.48" lengthAdjust="spacingAndGlyphs">cnt=7 generates fifo_wr_en status.</text>
+      <text x="1820" y="1063" text-anchor="middle" class="small">Pack A/B together per ADC</text>
+
+      <rect x="1015" y="1140" width="500" height="155" rx="22" class="boxData"/>
+      <text x="1265" y="1180" text-anchor="middle" class="h1">⑤ Async FIFO / CDC</text>
+      <text x="1265" y="1215" text-anchor="middle" class="mono">wr: ADC≈250 MHz · rd: AXI 125 MHz</text>
+      <text x="1265" y="1245" text-anchor="middle" class="mono">128×1024 → 512×256 · FWFT</text>
+      <text x="1265" y="1273" text-anchor="middle" class="small">4 FIFOs · full, in and out counts</text>
+
+      <path d="M1820 1140 L2035 1217 L1820 1295 L1605 1217 Z" fill="#e3f5fa" stroke="#30a6c6" stroke-width="2.5"/>
+      <text x="1820" y="1208" text-anchor="middle" class="h2">rd_data_count ≥ 69？</text>
+      <text x="1820" y="1238" text-anchor="middle" class="small">64 beats + 5 extra beats</text>
+
+      <rect x="1015" y="1350" width="500" height="170" rx="22" class="boxData"/>
+      <text x="1265" y="1390" text-anchor="middle" class="h1" textLength="434.8" lengthAdjust="spacingAndGlyphs">⑥ AXI Master initiates a write burst of data.</text>
+      <text x="1265" y="1425" text-anchor="middle" class="mono">IDLE → INIT_WRITE → IDLE</text>
+      <text x="1265" y="1455" text-anchor="middle" class="mono">AWLEN=63 · AWSIZE=6（64 B/beat）</text>
+      <text x="1265" y="1483" text-anchor="middle" class="small">64 × 512 bit = 4096 B / burst</text>
+
+      <rect x="1570" y="1350" width="500" height="170" rx="22" class="boxData"/>
+      <text x="1820" y="1390" text-anchor="middle" class="h1">⑦ Update write pointer</text>
+      <text x="1820" y="1425" text-anchor="middle" class="mono">Advance one burst</text>
+      <text x="1820" y="1455" text-anchor="middle" class="small">Wrap at boundary</text>
+      <text x="1820" y="1483" text-anchor="middle" class="small" textLength="366.28" lengthAdjust="spacingAndGlyphs">Save the current CH0 relative address when the trigger occurs.</text>
+
+      <rect x="1220" y="1580" width="650" height="110" rx="22" fill="#fff3db" stroke="#c18b47" stroke-width="2.5"/>
+      <text x="1545" y="1621" text-anchor="middle" class="h1" textLength="638" lengthAdjust="spacingAndGlyphs">⑧ MIG writes data to four 512 MiB partitions in the DDR3 memory module.</text>
+      <text x="1545" y="1655" text-anchor="middle" class="small" textLength="637.99" lengthAdjust="spacingAndGlyphs">AXI Interconnect plays a role in arbitration between 4-way write operations, XDMA read operations, and JTAG host interactions.</text>
+    </g>
+
+    <path d="M1515 807 H1570" class="line"/>
+    <path d="M1820 872 V900 H1265 V930" class="line"/>
+    <path d="M1515 1005 H1570" class="line"/>
+    <path d="M1820 1080 V1110 H1265 V1140" class="line"/>
+    <path d="M1515 1217 H1605" class="line"/>
+    <path d="M1820 1295 V1320 H1265 V1350" class="line"/>
+    <path d="M1515 1435 H1570" class="line"/>
+    <path d="M1820 1520 V1550 H1545 V1580" class="line"/>
+    <path d="M2035 1217 H2100 V1100 H1540 V1180 H1515" class="line dash"/>
+    <text x="2080" y="1083" text-anchor="end" class="small" fill="#076b89" textLength="212.35" lengthAdjust="spacingAndGlyphs">No: Continue accumulating and rechecking.</text>
+    <text x="1790" y="1320" text-anchor="end" class="small" fill="#076b89">Yes</text>
+
+    <!-- Control/data interactions -->
+    <path d="M810 807 H1015" class="ctl"/>
+    <text x="912" y="791" text-anchor="middle" class="small" fill="#6743a5" textLength="162.47" lengthAdjust="spacingAndGlyphs">Mode/Extraction/Threshold</text>
+    <path d="M455 1598 H492 V1505 H955 V1450 H1015" class="evt"/>
+    
+    <path d="M455 1640 H525" class="ctl dash"/>
+    <path d="M1820 1520 V1540 H980 V1600 H875" class="ctl dash"/>
+    <text x="1080" y="1564" class="small" fill="#6743a5" textLength="188.01" lengthAdjust="spacingAndGlyphs">Status / Read the write pointer again</text>
+
+    <!-- Host readout band -->
+    <rect x="65" y="1760" width="2070" height="80" rx="24" fill="#e9f1fa" stroke="#5669ad" stroke-width="2"/>
+    <path d="M350 1800 H515" class="line"/>
+    <text x="150" y="1808" class="h2">DDR data ready</text>
+    <text x="540" y="1808" class="h2" textLength="453.54" lengthAdjust="spacingAndGlyphs">XDMA M_AXI reads data from the specified channel/address.</text>
+    <path d="M960 1800 H1125" class="line"/>
+    <text x="1150" y="1808" class="h2" textLength="421.92" lengthAdjust="spacingAndGlyphs">PCIe Gen2 ×4 connection for Windows operating system</text>
+    <path d="M1570 1800 H1735" class="line"/>
+    <text x="1760" y="1808" class="h2">Plot 16-bit samples</text>
+
+    <text x="2135" y="1865" text-anchor="end" class="tiny">Plotted based on TOP.v / main_control.v / trigger_detect.v / ADS4249_DATA.v / data_trans_v1_0_M00_AXI.v</text>
+  </g>
+<text x="65" y="1400" text-anchor="middle" class="small" transform="rotate(-90 65 1400)" textLength="94.55" lengthAdjust="spacingAndGlyphs">Software-triggered</text></svg>

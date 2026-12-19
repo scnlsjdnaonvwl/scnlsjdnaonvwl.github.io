@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="I designed the dual-input board with a USB 3.0 Type-A port and wrote its FPGA logic and Windows software. The board connects to a Kintex-7 module via FMC for dual-channel capture, DDR buffering, USB readout and waveform display." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>Dual-Channel USB DAQ Card · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/usb-acquisition-board.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/usb-acquisition-board.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#pcb-projects" title="Return to the PCB data DAQ card portfolio."><span aria-hidden="true">←</span> <span class="return-name">DAQ Board Design</span></a>
+<h1>Dual-Channel USB DAQ Card</h1>
+<p class="detail-intro">I designed the dual-input board with a USB 3.0 Type-A port and wrote its FPGA logic and Windows software. The board connects to a Kintex-7 module via FMC for dual-channel capture, DDR buffering, USB readout and waveform display.</p>
+<dl class="fact-grid">
+<div><dt>Analog inputs</dt><dd>Two SMA connections</dd></div>
+<div><dt>Schematic ADC</dt><dd>AD9269BCPZ-20</dd></div>
+<div><dt>Core board</dt><dd>Kintex-7 / DDR3</dd></div>
+<div><dt>Host interface</dt><dd>FT601 / USB-A</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article board-article">
+<nav aria-label="Chapter on this page" class="article-nav"><a href="ac7k325.html">Introduction to the Kintex-7 Core Board →</a>
+<a href="#system">System diagram</a>
+<a href="#pcb">PCB Layout and 3D Visualization</a>
+<a href="#photos">Board photos</a>
+<a href="#schematic">Schematic</a>
+<a href="#software">PC Software</a>
+</nav>
+<section aria-labelledby="system-heading" class="detail-section" id="system">
+<div class="prose">
+<h2 id="system-heading">From acquisition command to waveform</h2>
+<ol class="board-flow">
+<li><strong>Configuration.</strong> The Windows host PC uses the FTDI D3XX device to connect to the FT601 board. Commands are sent to the FPGA based on the selected acquisition duration.</li>
+<li><strong>Collection.</strong> The FPGA collects samples from points A and B in the same window, and then writes them into the DDR memory after crossing the clock domain boundaries.</li>
+<li><strong>Back reading.</strong> After the collection is completed, the FPGA reads the data in segments and sends it back to the USB host via the 32-bit FIFO of the FT601 device.</li>
+<li><strong>Display and retention.</strong> The PC plots each channel, supports zoom and pan, and saves raw binary data.</li>
+</ol>
+</div>
+<figure class="figure">
+<a aria-label="Two SMA inputs are processed by a dual-channel ADC and FMC, then sent to Kintex-7 and DDR for processing. After processing, the data is sent to the host via FT601. The command is sent back to the FPGA. The original image can be viewed in a new window." class="figure-link" href="../assets/boards/usb/functional.svg" rel="noopener" target="_blank">
+<img alt="The two SMA inputs are processed by a dual-channel ADC and FMC, then sent to the Kintex-7 processor along with the DDR memory. After processing, the data is sent to the host via FT601, with the command being sent back to the FPGA in the same channel." decoding="async" height="790" loading="lazy" src="../assets/boards/usb/functional.svg" width="1860"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>The solid lines represent the direction of data transmission, while the dashed lines represent the control commands sent from the host to the FPGA.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="pcb-heading" class="detail-section" id="pcb">
+<div class="prose">
+<h2 id="pcb-heading">PCB layout and 3D views</h2>
+<p>RF1 and RF2 respectively undergo AC coupling, termination resistance adjustment, and bias network processing before entering the dual-channel ADC. The custom-designed acquisition board includes an analog front end, ADCs, as well as their clocks and power supplies. It also features an FT601 USB bridge and an FMC interface. The FPGA and DDR3 components are located on an external core board.</p>
+<p>The schematic indicates that U4 contains an AD9269BCPZ-20 chip. The accompanying integration test project follows the 14-bit output configuration specified by AD9251. The constraint files map the 14 data lines from AD9269 to positions 2 to 15 of the original AD9269 package. The example integration test configuration uses 10 MSPS. The circuit diagram on the board corresponds to the respective components and configuration details specified in the accompanying firmware.</p>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="The native 2D canvas of the dual-channel board allows for visualization of device positions and wiring arrangements. You can also view the original image in a new window." class="figure-link" href="../../assets/boards/usb/pcb-2d.png" rel="noopener" target="_blank">
+<img alt="The native 2D canvas of the dual-channel board, used to display the location of components and wiring arrangements." decoding="async" height="915" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/boards/usb/pcb-2d.768.webp" srcset="../../assets/previews/boards/usb/pcb-2d.768.webp 768w, ../../assets/previews/boards/usb/pcb-2d.1024.webp 1024w" width="1109"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform’s native 2D drawing interface.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="The native 3D preview of the dual-channel board shows both SMA connectors, on-chip components, and FMC sockets. Click to view the original image in a new window." class="figure-link native-preview" href="../../assets/boards/usb/pcb-3d.png" rel="noopener" target="_blank">
+<img alt="The dual-channel board’s native 3D preview shows both SMA connectors, on-board chips, and FMC sockets." decoding="async" height="1940" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/boards/usb/pcb-3d.768.webp" srcset="../../assets/previews/boards/usb/pcb-3d.768.webp 768w, ../../assets/previews/boards/usb/pcb-3d.1024.webp 1024w" width="2160"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform provides native 3D model preview capabilities.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="photos-heading" class="detail-section" id="photos">
+<div class="prose">
+<h2 id="photos-heading">Board photos</h2>
+<p>This is a visualization based on actual photos taken of the front and back sides of the circuit boards.</p>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="On the front of the USB dual-channel DAQ card, there are two SMA inputs, an ADC, and an FT601. Click to view the image in full size. New window." class="figure-link studio-photo" href="../../assets/boards/usb/assembled-front.png" rel="noopener" target="_blank">
+<img alt="On the front of the USB dual-channel DAQ card, there are two SMA inputs, an ADC, and an FT601 module." decoding="async" height="1088" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/boards/usb/assembled-front.768.webp" srcset="../../assets/previews/boards/usb/assembled-front.768.webp 768w, ../../assets/previews/boards/usb/assembled-front.1024.webp 1024w" width="1445"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Front side: Two SMA inputs, ADC, and FT601.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="On the back of the USB dual-channel capture card, there are a USB 3.0 Type-A data port and a power supply circuit. Click to view the image in full size. New window." class="figure-link studio-photo" href="../../assets/boards/usb/assembled-back.png" rel="noopener" target="_blank">
+<img alt="On the back of the USB dual-channel capture card, there are a USB 3.0 Type-A data port and a power supply circuit." decoding="async" height="1199" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/boards/usb/assembled-back.768.webp" srcset="../../assets/previews/boards/usb/assembled-back.768.webp 768w, ../../assets/previews/boards/usb/assembled-back.1024.webp 1024w" width="1312"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>On the back side, there is a USB 3.0 Type-A data port, along with a power supply circuit.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="schematic-heading" class="detail-section" id="schematic">
+<div class="prose">
+<h2 id="schematic-heading">Schematic</h2>
+<p>There are five pages in total, covering information regarding power supply, ADCs, USB 3.0 Type-A data interfaces, as well as details related to the two pages of FMC connections.</p>
+<a class="button button-dark board-download" href="../../assets/boards/usb/schematic.pdf" rel="noopener" target="_blank">Open the PDF file containing the complete schematic. <span aria-hidden="true">↗</span></a>
+</div>
+<figure class="figure">
+<a aria-label="EasyEDA’s EDA software generated the schematic for the USB dual-channel ADC circuit. The diagram includes components such as RF1, RF2, and U4. Please view the original file in a new window." class="figure-link" href="../../assets/boards/usb/schematic-adc.png" rel="noopener" target="_blank">
+<img alt="The ADC schematic for the USB dual-channel board, generated by EasyEDA's EDA tools. It includes components RF1, RF2, and U4." decoding="async" height="1234" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" src="../../assets/previews/boards/usb/schematic-adc.768.webp" srcset="../../assets/previews/boards/usb/schematic-adc.768.webp 768w, ../../assets/previews/boards/usb/schematic-adc.1440.webp 1440w" width="1741"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>The ADC page is included in the complete drawing.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="software-heading" class="detail-section" id="software">
+<div class="prose">
+<h2 id="software-heading">PC Software</h2>
+<p>The complete FT601 DDR acquisition tool window. Here, you can view information about the device and acquisition options, the acquisition status bar, the waveforms from channels A and B, the time axis, as well as the scaling, translation, and saving tools located at the bottom of the window.</p>
+</div>
+<figure class="figure host-figure">
+<a aria-label="In the complete FT601 DDR acquisition interface, you can see the device and acquisition options, waveforms A and B, the time axis, as well as the toolbar at the bottom. You can also view the original image in a new window." class="figure-link" href="../../assets/boards/usb/host-ui.png" rel="noopener" target="_blank">
+<img alt="In the complete FT601 DDR acquisition interface, you can see the device and acquisition options, as well as the A and B waveforms, time axis, and the toolbar at the bottom." decoding="async" height="987" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" src="../../assets/previews/boards/usb/host-ui.768.webp" srcset="../../assets/previews/boards/usb/host-ui.768.webp 768w, ../../assets/previews/boards/usb/host-ui.1404.webp 1404w" width="1404"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Here is the screenshot of the full window of the actual software. The waveform shown is synthetic data used to demonstrate the interface.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>You are welcome to discuss board design, interfaces, or any specific collection requirements with us in the GitHub discussion forum.</p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

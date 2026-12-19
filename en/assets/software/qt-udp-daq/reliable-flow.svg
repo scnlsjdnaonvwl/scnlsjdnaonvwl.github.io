@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1880 1250" width="1880" height="1250" aria-labelledby="svg-title">
+<title id="svg-title">Reliable capture</title>
+<defs>
+  <linearGradient id="top" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#11283a"/><stop offset="1" stop-color="#1b4a4d"/></linearGradient>
+  <linearGradient id="paper" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f5f9f8"/><stop offset="1" stop-color="#eaf2f1"/></linearGradient>
+  <marker id="arrow" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" refX="10" refY="6" orient="auto"><path d="M1 1l10 5-10 5z" fill="#3e6b77"/></marker>
+  <marker id="return" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" refX="10" refY="6" orient="auto"><path d="M1 1l10 5-10 5z" fill="#107d73"/></marker>
+  <marker id="warm" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" refX="10" refY="6" orient="auto"><path d="M1 1l10 5-10 5z" fill="#a26525"/></marker>
+</defs>
+<style>
+  text {font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;}
+  .headline{font-size:51px;font-weight:750;fill:#f5fbfa;}
+  .sub{font-size:25px;fill:#c9e2df;}
+  .section{font-size:25px;font-weight:750;fill:#20576a;}
+  .small{font-size:21px;fill:#3c5c69;}
+  .label{font-size:22px;font-weight:700;}
+  .card-title{font-size:32px;font-weight:750;fill:#183746;}
+  .card-line{font-size:22px;fill:#355562;}
+  .flow-title{font-size:30px;font-weight:750;fill:#183746;}
+  .flow-line{font-size:23px;fill:#355562;}
+  .route{fill:none;stroke:#3e6b77;stroke-width:3;stroke-linejoin:round;marker-end:url(#arrow);}
+  .return{fill:none;stroke:#107d73;stroke-width:3;stroke-dasharray:8 6;stroke-linejoin:round;marker-end:url(#return);}
+  .warm{fill:none;stroke:#a26525;stroke-width:3;stroke-linejoin:round;marker-end:url(#warm);}
+</style>
+<rect width="1880" height="1250" fill="url(#paper)"/>
+<rect width="1880" height="159" fill="url(#top)"/>
+<rect width="1880" height="7" fill="#70dac1"/>
+<text x="62" y="79" class="headline">Reliable capture</text>
+<text x="65" y="123" class="sub">Staggered board readout and selective retries</text>
+<rect x="180" y="188" width="1015" height="115" rx="17" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="182" y="197" width="7" height="97" rx="3" fill="#107d73"/>
+<text x="211" y="240" class="flow-title">Preflight</text>
+<path d="M520 210v71" stroke="#dbe6e8" stroke-width="2"/>
+<text x="550" y="231" class="flow-line">Check config, per-board sampling, link and disk space</text>
+<text x="550" y="267" class="flow-line" textLength="392.15" lengthAdjust="spacingAndGlyphs">Preparing files for the original data of each board.</text>
+<rect x="180" y="332" width="1015" height="115" rx="17" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="182" y="341" width="7" height="97" rx="3" fill="#107d73"/>
+<text x="211" y="384" class="flow-title" textLength="325.5" lengthAdjust="spacingAndGlyphs">Trigger after all cards are ready.</text>
+<path d="M520 354v71" stroke="#dbe6e8" stroke-width="2"/>
+<text x="550" y="375" class="flow-line" textLength="634" lengthAdjust="spacingAndGlyphs">Confirm that all cards are ready, then distribute the software to them in batches.</text>
+<text x="550" y="411" class="flow-line" textLength="633" lengthAdjust="spacingAndGlyphs">The co-external trigger mode waits for external signals after preparation is completed.</text>
+<rect x="180" y="476" width="1015" height="115" rx="17" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="182" y="485" width="7" height="97" rx="3" fill="#21718b"/>
+<text x="211" y="528" class="flow-title">First pass</text>
+<path d="M520 498v71" stroke="#dbe6e8" stroke-width="2"/>
+<text x="550" y="519" class="flow-line" textLength="526.49" lengthAdjust="spacingAndGlyphs">Wait for all boards to complete data collection and retain the DDR records.</text>
+<text x="550" y="555" class="flow-line" textLength="633" lengthAdjust="spacingAndGlyphs">Each board is assigned a fixed transmission window; only one board can send data at a time.</text>
+<rect x="180" y="620" width="1015" height="115" rx="17" fill="#fff" stroke="#c6d7db" stroke-width="2"/>
+<rect x="182" y="629" width="7" height="97" rx="3" fill="#5c518e"/>
+<text x="211" y="672" class="flow-title">Check and retry</text>
+<path d="M520 642v71" stroke="#dbe6e8" stroke-width="2"/>
+<text x="550" y="663" class="flow-line">Check ID/CRC · store by sequence · log gaps</text>
+<text x="550" y="699" class="flow-line">After first pass, request missing ranges per board</text>
+<path d="M687 310V322" class="route"/>
+<path d="M687 454V466" class="route"/>
+<path d="M687 598V610" class="route"/>
+<path d="M687 742V772" class="route"/>
+<path d="M687 775l180 68-180 68-180-68z" fill="#e4f4ed" stroke="#82b6a4" stroke-width="2"/>
+<text x="687" y="852" class="flow-title" text-anchor="middle">Complete?</text>
+<path d="M687 917V967" class="route"/>
+<text x="705" y="951" class="label" fill="#107d73" textLength="102.3" lengthAdjust="spacingAndGlyphs">All received</text>
+<path d="M875 844H1271" class="warm"/>
+<text x="930" y="824" class="label" fill="#a26525">Gaps at retry limit</text>
+<rect x="180" y="974" width="1015" height="115" rx="17" fill="#f7fcfa" stroke="#c6d7db" stroke-width="2"/>
+<rect x="182" y="983" width="7" height="97" rx="3" fill="#107d73"/>
+<text x="211" y="1026" class="flow-title">Save and free DDR</text>
+<path d="M520 996v71" stroke="#dbe6e8" stroke-width="2"/>
+<text x="550" y="1017" class="flow-line">Commit RAW files and integrity status</text>
+<text x="550" y="1053" class="flow-line">Free board memory after saving for playback</text>
+<rect x="1284" y="708" width="527" height="203" rx="20" fill="#fffbf4" stroke="#c6d7db" stroke-width="2"/>
+<rect x="1285" y="720" width="7" height="179" rx="3" fill="#a26525"/>
+<text x="1312" y="750" class="label" fill="#a26525">Resume</text>
+<text x="1312" y="795" class="card-title">Keep progress</text>
+<text x="1312" y="833" class="card-line" textLength="488" lengthAdjust="spacingAndGlyphs">Save existing data, diagrams, and session information.</text>
+<text x="1312" y="869" class="card-line">Resume if board data remains</text>
+<rect x="1284" y="708" width="527" height="203" rx="20" fill="none" stroke="#ddc6a8" stroke-width="2"/>
+<path d="M1538 700V664H1205" class="return"/>
+<text x="1382" y="646" class="small" text-anchor="middle">Same session</text>
+<path d="M687 1097V1141" class="route"/>
+<rect x="280" y="1149" width="815" height="54" rx="13" fill="#dceeee"/>
+<text x="688" y="1184" class="label" text-anchor="middle" fill="#205d63" textLength="477.4" lengthAdjust="spacingAndGlyphs">Open the records by time window, and view the waveforms.</text>
+</svg>

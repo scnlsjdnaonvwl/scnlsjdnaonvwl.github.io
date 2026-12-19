@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="I developed FPGA trigger logic and Windows software to test the dual-channel 10GbE card with other instruments. With each device on a separate output, I can adjust the start order and intervals without rewiring or reprogramming the FPGA." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>Programmable Multi-Channel FPGA Trigger · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<link href="../../assets/sync-trigger/demo.css" rel="stylesheet"/>
+<script defer="" src="../assets/sync-trigger/demo.js"></script>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/sync-trigger.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/sync-trigger.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#projects" title="Return to the FPGA portfolio page."><span aria-hidden="true">←</span> <span class="return-name">FPGA</span></a>
+<p class="project-type">Multi-device synchronization</p>
+<h1>Programmable Multi-Channel FPGA Trigger</h1>
+<p class="detail-intro">I developed FPGA trigger logic and Windows software to test the dual-channel 10GbE card with other instruments. With each device on a separate output, I can adjust the start order and intervals without rewiring or reprogramming the FPGA.</p>
+<dl class="fact-grid">
+<div><dt>FPGA</dt><dd>Kintex-7 XC7K325T</dd></div>
+<div><dt>Triggering the output</dt><dd>Main output: 16 damage: +1 to support capabilities</dd></div>
+<div><dt>Minimum adjustment step</dt><dd>1 ns</dd></div>
+<div><dt>Nominal pulse width</dt><dd>1 ms</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article">
+<nav aria-label="Chapter on this page" class="article-nav"><a href="ac7k325.html">Introduction to the Kintex-7 Core Board →</a><a hidden="" href="#demo">Interactive demonstration</a><a href="#architecture">System architecture</a><a href="#host">Windows Host PC</a><a href="#timing">Scheduling of timing operations</a><a href="#hardware">Supporting circuits</a><a href="#validation">Bench Tests and Results</a><a href="#schematic-pdf">Full PDF</a></nav>
+<section aria-labelledby="demo-title" class="detail-section" hidden="" id="demo">
+<div class="prose">
+<h2 id="demo-title">Interactive Trigger Demo</h2>
+<p>Select Trigger to see the output order. Advance CH2A by 1 μs and watch how EX_TRIG follows it.</p>
+</div>
+<div class="tr-console">
+<div class="tr-bar">
+<label>Preset <select id="tr-preset">
+<option>Staggered</option><option>Fine adjustment</option><option>Aux tracking</option><option>16 in sync</option>
+</select></label>
+<div><button id="tr-reset">Reset</button> <button id="tr-run">Trigger</button></div>
+</div>
+<div class="tr-layout">
+<div class="tr-edit">
+<div class="tr-head"><strong>Channel setup</strong><span id="tr-count"></span></div>
+<div aria-label="Select the channel you want to configure." class="tr-bank" role="group"></div>
+<div class="tr-head"><button id="tr-ex">EX_TRIG</button>
+<label>Follow <select aria-label="Auxiliary trigger reference channel" id="tr-ref"></select></label>
+</div>
+<div class="tr-head tr-selected"><strong id="tr-name"></strong>
+<label><input id="tr-enable" type="checkbox"/> Enable output</label>
+</div>
+<label class="tr-head"><span id="tr-label">Delay</span><span><input id="tr-delay" max="32767" min="-32768" step="1" type="number"/> ns</span></label>
+<input aria-label="Adjustment delay (in nanoseconds)" id="tr-range" max="32767" min="-32768" type="range"/>
+<div class="tr-steps">
+<button data-step="-1000">−1 μs</button><button data-step="-1">−1 ns</button>
+<button data-step="1">+1 ns</button><button data-step="1000">+1 μs</button>
+</div>
+<p id="tr-sum"></p>
+</div>
+<div class="tr-view">
+<div class="tr-head"><strong>Output timing</strong><label>Time scale <select id="tr-zoom">
+<option value="auto">Fit edges</option><option value="full">Full pulses</option>
+<option value="10000">10 μs/div</option><option value="1000">1 μs/div</option>
+<option value="100">100 ns/div</option><option value="10">10 ns/div</option><option value="1">1 ns/div</option>
+</select></label></div>
+<div class="tr-scope">
+<div id="tr-plot"></div>
+<div class="tr-readout"><span id="tr-state" role="status"></span><span id="tr-clock"></span></div>
+</div>
+<p id="tr-hint"></p>
+</div>
+</div>
+</div>
+<p class="tr-note">Browser simulation with CH1A as the time reference. Negative offsets advance a pulse. Each channel supports −32,768 to +32,767 ns with a 1 ms pulse width. Playback is slowed down and runs without hardware. Cable compensation and physical channel skew are excluded.</p>
+</section>
+<section class="detail-section" id="architecture">
+<div class="prose"><h2>One trigger, individually timed outputs</h2>
+<p>Route 16’s main output is divided into two groups: A and B, with each group consisting of 8 channels. CH1A is fixed at the time zero point, while the remaining 15 channels can be adjusted to be either earlier or later than CH1A. The auxiliary output, EX_TRIG, can follow any of the main channels, with an additional independent offset applied. In this way, even after changing the delay of the reference channel, devices that follow it can still maintain the same time difference.</p>
+<p>The computer sends control commands via serial ports or UDP. The FPGA stores the status of command parsing for both channels. After receiving the “OUT” signal, the channel selection and delay parameters are locked into memory. The selected channel starts timing from the same event, ensuring that the output order is not affected by the communication delays associated with sending commands one by one.</p>
+</div>
+<figure class="figure">
+<a class="figure-link" href="../assets/sync-trigger/architecture.svg" rel="noopener" target="_blank">
+<img alt="System diagram" decoding="async" height="960" loading="lazy" src="../assets/sync-trigger/architecture.svg" width="1440"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>System diagram. The host PC sets the trigger parameters, while the FPGA is responsible for command parsing, transferring data across different clock domains, and scheduling the output of 17 channels simultaneously.</figcaption>
+</figure>
+</section>
+<section class="detail-section" id="host">
+<div class="prose"><h2>Windows software · From channel selection to pulse output</h2>
+<p>I used Python and Tkinter to create the control interface, and packaged it as a Windows executable program. In the connection section, you can choose to use a serial port or an UDP connection over the network. In serial mode, you need to select the COM port and the baud rate. In network mode, you need to enter the IP addresses and ports of both the computer and the board.</p>
+<p>The two columns on the interface correspond to groups A and B of outputs on the board. Each row allows coarse adjustment by ±1 μs and fine adjustment by ±1 ns. You can decide whether to participate in the next trigger by selecting the “Output” option. There is a separate setting for the reference channel of EX_TRIG at the bottom. The communication record area displays both the sent commands and the received responses.</p>
+</div>
+<figure class="figure">
+<a class="figure-link" href="../../assets/sync-trigger/ui.png" rel="noopener" target="_blank">
+<img alt="Host application screenshot" decoding="async" height="760" loading="lazy" src="../../assets/sync-trigger/ui.png" width="1100"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>Windows application running from the Python source with no device connected.</figcaption>
+</figure>
+<div class="prose"><h3>Example: Make the auxiliary output occur 1 ns later than CH3B.</h3>
+<ol class="board-flow">
+<li>Starting from a zero offset, add 1 μs to CH3B, then another 1 ns. This will result in a relative offset of +1001 ns compared to CH1A.</li>
+<li>Set the reference for EX_TRIG to CH3B, and the auxiliary offset to +1 ns.</li>
+<li>Select CH1A, CH3B, and EX_TRIG. Then click “OUT to trigger the selected channels”. The relative timing of these three settings is 0, 1001, and 1002 nanoseconds respectively.</li>
+</ol>
+<p>“Resetting accumulated values” only clears the display values on the computer side. The parameters stored in the board remain unchanged. During integration testing, it’s necessary to compare the output with the actual waveforms and communication signals to ensure accuracy.</p>
+</div>
+</section>
+<section class="detail-section" id="timing">
+<div class="prose"><h2>Achieving 1 ns steps with a 500 MHz clock</h2>
+<p>To allow outputs before CH1A, all channels share an extra 65,536 ns wait. A +3 ns offset adds one full 2 ns cycle and another half cycle relative to the reference.</p>
+<p>A whole-cycle countdown selects the output cycle. The least significant bit selects the rising or falling ODDR edge. Using the same edge phase at the end keeps the pulse high for 500,000 cycles.</p>
+</div>
+<figure class="figure">
+<a class="figure-link" href="../assets/sync-trigger/timing.svg" rel="noopener" target="_blank">
+<img alt="Schematic diagram of timing relationships" decoding="async" height="710" loading="lazy" src="../assets/sync-trigger/timing.svg" width="1440"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>Schematic diagram showing the timing relationship. By adjusting the offset of the same path from 0 to +1 ns and +2 ns, it can be seen that the pulse origins fall at adjacent clock edges, one after another.</figcaption>
+</figure>
+</section>
+<section class="detail-section" id="hardware">
+<div class="prose"><h2>Trigger board · Two command paths</h2>
+<p>This project utilizes existing trigger signal boards. On page 1 of the schematic, the clock circuit for LMK04828 is depicted. Pages 2 and 3 show the USB and Ethernet interfaces respectively. Both interfaces ultimately send control commands to the UART reception logic within the FPGA.</p>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a class="figure-link" href="../../assets/sync-trigger/usb.png" rel="noopener" target="_blank">
+<img alt="Page 2 of the schematic: USB-C and CH342K" decoding="async" height="404" loading="lazy" src="../../assets/sync-trigger/usb.webp" width="1050"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>Page 2 of the schematic: USB-C and CH342K. The host PC sends and receives commands via a virtual serial port.</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-link" href="../../assets/sync-trigger/ethernet.png" rel="noopener" target="_blank">
+<img alt="Page 3 of the schematic · CH9121T and Ethernet interface" decoding="async" height="482" loading="lazy" src="../../assets/sync-trigger/ethernet.webp" width="1050"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>Page 3 of the schematic: CH9121T and Ethernet interface. The network module is responsible for forwarding data between UDP and serial ports.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="heading-validation" class="detail-section" id="validation">
+<div class="prose" id="test">
+<h2 id="heading-validation">Bench Tests and Results</h2>
+<p>After the host PC issues an OUT command, which channels will participate in the triggering process? How many clock cycles separate them? Can the half-cycle offset be observed outside the board? I’ve divided the verification into three steps: first, checking the internal scheduling of the FPGA; then, repeating the test using two different communication methods; finally, using an oscilloscope to compare the rising edges at the output.</p>
+</div>
+<dl class="fact-grid">
+<div><dt>Main output</dt><dd>2 groups × 8 paths</dd></div>
+<div><dt>Auxiliary output</dt><dd>EX_TRIG</dd></div>
+<div><dt>Scheduling clock</dt><dd>500 MHz</dd></div>
+<div><dt>Each time ILA depth is calculated</dt><dd>4,096 points</dd></div>
+</dl>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">01 Expand the channels and see who will be the first to output data.</h3>
+<p>The following two images show the results of rendering two original ILA files using Vivado 2019.2. The red markers indicate the positions where the capture events occur, while the yellow cursors represent the values read from the left side of the image. In both cases, the gate mask used is 0x1FFFF, and all 16 main outputs as well as auxiliary outputs are enabled. The lowest bits of buses A and B correspond to CH1A and CH1B respectively.</p>
+</div>
+<figure class="figure figure-image">
+<a class="figure-link" href="../../assets/trigger-validation/triggerA-panel.png" rel="noopener" target="_blank">
+<img alt="The first capture occurred at index position 2,048. At index 2,049, group B is set to FF, while group A is set to 7F. It can be seen that CH8A is set to FF only at index 2,050." height="790" loading="lazy" src="../../assets/trigger-validation/triggerA-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>The first capture occurred at index position 2,048. At index 2,049, group B is set to FF, while group A is set to 7F. It can be seen that CH8A is set to FF only at index 2,050.</figcaption>
+</figure>
+<figure class="figure figure-image">
+<a class="figure-link" href="../../assets/trigger-validation/triggerB-panel.png" rel="noopener" target="_blank">
+<img alt="During the second capture, at index position 2,047, both groups A and B become FF simultaneously. At this point, EX_TRIG remains at 0; it will be set to 1 only in the next frame." height="790" loading="lazy" src="../../assets/trigger-validation/triggerB-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>During the second capture, at index position 2,047, both groups A and B become FF simultaneously. At this point, EX_TRIG remains at 0; it will be set to 1 only in the next frame.</figcaption>
+</figure>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">02 How to read values with a step of 1 ns using a sampling interval of 2 ns</h3>
+<p>ILA captures the internal scheduling signals that are sent to ODDR. With a clock frequency of 500 MHz, and a cycle time of 2 ns, simply looking at the order in which the buses are activated would lead to missing half of the possible signal changes within a single cycle. The engineering verification script also reads each channel’s… <code>debug_phase</code> Position.</p>
+<p><strong>Relative delay = 2 ns × difference between the two bit placement indices + 1 ns × difference between the two phase positions.</strong> Both cases involve subtracting CH1A from the target channel. In the first diagram, EX_TRIG occurs one clock cycle earlier than CH1A. However, its phase position is 1, while CH1A’s phase position is 0. Therefore, the scheduling time difference is −2 + 1 = −1 ns. In the second diagram, all elements have a phase position of 0, and EX_TRIG occurs 2 ns later than CH1A.</p>
+<p>Six sets of configurations were sent via serial port and UDP respectively. After checking each line of the ILA CSV files generated from both methods, it was confirmed that all 12 records matched the corresponding configurations. The following table shows the scheduling results relative to CH1A.</p>
+</div>
+<table class="spec-table" style="margin-bottom:1.25rem">
+<thead><tr><th scope="col">Test configuration</th><th scope="col">Results of the comparison between serial ports and UDP protocols</th></tr></thead>
+<tbody>
+<tr><th scope="row">Positive combination</th><td>CH3B: late by 1,001 nanoseconds; all other adjustable master channels: late by 1,000 nanoseconds; EX_TRIG: late by 2,001 nanoseconds.</td></tr>
+<tr><th scope="row">Reverse combination</th><td>CH3B is delayed by 1,001 nanoseconds. All other adjustable main channels are delayed by 1,000 nanoseconds. EX_TRIG is delayed by 2,001 nanoseconds.</td></tr>
+<tr><th scope="row">Select the output destination.</th><td>Only CH1A, CH4B, and EX_TRIG should be selected. The last two channels are set to rise by 1,000 ns and 2,001 ns respectively. All other channels remain at a low level during this period.</td></tr>
+<tr><th scope="row">Fine-tuning and resetting</th><td>The values for +1 ns, −1 ns, and 0 ns were set separately. The results for the remaining 15 main outputs and EX_TRIG relative to CH1A are consistent with these settings.</td></tr>
+</tbody>
+</table>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">03 Switch the reference channel for EX_TRIG</h3>
+<p>Set CH3B to +4 ns, and CH4B to -4 ns. First, let EX_TRIG track CH3B; adjust the fine-tuning from +1 ns to -1 ns. Then, maintain the value at -1 ns and switch to CH4B. This way, we can verify both the direction of fine-tuning and the selection of the reference channel.</p>
+</div>
+<figure class="figure figure-image">
+<a class="figure-link" href="../assets/trigger-validation/follow.svg" rel="noopener" target="_blank">
+<img alt="Three independent ILA CSV calculation results. Each row represents one configuration, with the scheduling time indicated by dots. The values for EX_TRIG relative to CH1A are +5, +3, and −5 ns, respectively." height="464" loading="lazy" src="../assets/trigger-validation/follow.svg" style="height:auto" width="1080"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Three independent ILA CSV calculation results. Each row represents one configuration, with the scheduling time indicated by dots. The values for EX_TRIG relative to CH1A are +5, +3, and −5 ns, respectively.</figcaption>
+</figure>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">04: Verifying the rising edge outside of the board</h3>
+<p>The internal probes can only confirm the scheduling results. To check the ODDR and the output signals on the board, I used CH1A to trigger the oscilloscope. I fixed the probe position and set the time base to 1 ns per grid. According to the engineering integration records, when CH3B was set to 0, +1, and +2 ns respectively, the timing of the two signals changed—the timing of the rising edges became slightly different, with a difference of one or two grids.</p>
+<p>This set of observations confirms that there is a corresponding displacement at the edges of adjacent settings. To obtain the absolute synchronization errors for all channels, it is necessary to calibrate the delays associated with probes and cables, and to calculate the deviations after multiple triggers have occurred.</p>
+</div>
+<div class="hero-actions"><a class="back-link" href="optical-acquisition.html">Supporting Projects: Dual-channel 2.5 GS/s 10G optical interface card →</a></div>
+</section>
+<section class="detail-section" id="schematic-pdf">
+<div class="prose"><h2>Full Schematic PDF</h2></div>
+<a class="button button-dark board-download" href="../../assets/sync-trigger/trigger.pdf" rel="noopener" target="_blank">View the PDF file containing the schematic of the trigger signal board (6 pages). ↗</a>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>Please indicate the features, interfaces, or application scenarios that you are interested in. <span class="contact-note">When leaving comments in the GitHub discussion area, please include the name of your project.</span></p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

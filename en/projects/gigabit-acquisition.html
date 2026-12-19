@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Two AD9680 converters feed a Kintex-7 via JESD204B. The FPGA buffers both channels in DDR3, interleaves their samples and returns UDP packets over Gigabit Ethernet." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>Dual-Channel Gigabit Ethernet DAQ Card · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/gigabit-acquisition.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/gigabit-acquisition.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#projects" title="Return to the FPGA portfolio page."><span aria-hidden="true">←</span> <span class="return-name">FPGA</span></a>
+<p class="project-type">Capture and network readout</p>
+<h1>Dual-Channel Gigabit Ethernet DAQ Card</h1>
+<p class="detail-intro">This card uses Gigabit Ethernet for host communication. Two AD9680 streams go to separate DDR3 regions. After capture, the FPGA reads the data back, interleaves samples and builds UDP packets onboard.</p>
+<dl class="fact-grid">
+<div><dt>Sampling devices</dt><dd>2 × AD9680</dd></div>
+<div><dt>JESD204B</dt><dd>Each path: 4 × 5 Gb/s</dd></div>
+<div><dt>DDR user interface</dt><dd>256-bit AXI4</dd></div>
+<div><dt>Host interface</dt><dd>1GbE · UDP</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article">
+<nav aria-label="Chapter on this page" class="article-nav"><a href="ac7k325.html">Introduction to the Kintex-7 Core Board →</a><a href="#architecture">Dual JESD204B inputs</a><a href="#capture">Triggering, clock domains and DDR storage</a><a href="#udp">Interleaving and packetizing for Gigabit Ethernet</a><a href="#validation">Bench Tests and Results</a></nav>
+<section aria-labelledby="heading-architecture" class="detail-section" id="architecture">
+<div class="prose">
+<h2 id="heading-architecture">Dual JESD204B inputs</h2>
+<p>LMK04828 provides sampling clocks, GT reference clocks, and SYSREF signals. The FPGA uses SPI to configure the clocking components and two ADCs. Each ADC generates a valid data stream, which is received via four GTX channels.</p>
+<p>After the links are aligned, the sample points are reorganized according to the JESD byte order. The collected data is organized into 16-bit samples, with 128-bit data packets being transmitted per clock cycle.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Detailed diagrams of the dual-channel AD9680 device, including the JESD204B interface, DDR3 memory cache, and Gigabit Ethernet port. Click to view the full size images in a new window." class="figure-link" href="../assets/gigabit-acquisition-architecture-public.svg?v=3" rel="noopener" target="_blank">
+<img alt="Detailed schematics of the dual-channel AD9680, JesD204B, DDR3 cache, and Gigabit network interface." decoding="async" height="1450" loading="lazy" src="../assets/gigabit-acquisition-architecture-public.svg?v=3" width="2400"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Detailed schematics of the dual-channel AD9680, JesD204B, DDR3 cache, and Gigabit network interface.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-capture" class="detail-section" id="capture">
+<div class="prose">
+<h2 id="heading-capture">Triggering, clock domains and DDR storage</h2>
+<p>The host can be immediately monitored using UDP commands, or it can be set up to wait for triggers from the front-end or backplane. After the gatekeeping mechanism is activated, two streams of 128-bit data are sent to the asynchronous FIFO. In the DDR user clock domain, these data are expanded to 256 bits in size.</p>
+<p>The two AXI4 Master devices share the same DDR3 controller, allowing them to write data to their respective address regions. Each write operation involves 512 bytes of data. Once the configured collection rate is reached, the state machine stops writing data and enters the read phase.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="A detailed flowchart illustrating the process of Gigabit capture cards from power-on, command activation, to subsequent UDP read operations. View the full image in a new window." class="figure-link" href="../assets/gigabit-acquisition-flow-public.svg?v=3" rel="noopener" target="_blank">
+<img alt="A detailed flowchart showing the process of Gigabit capture cards from power-on, command activation, to UDP read-back after data acquisition." decoding="async" height="1700" loading="lazy" src="../assets/gigabit-acquisition-flow-public.svg?v=3" width="2400"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>A detailed flowchart showing the process of Gigabit capture cards from power-on, command activation, to UDP read-back after data acquisition.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-udp" class="detail-section" id="udp">
+<div class="prose">
+<h2 id="heading-udp">Interleaving and packetizing for Gigabit Ethernet</h2>
+<p>Through the conversion of DDR read-back bandwidth, 16-bit samples are obtained. These samples are interleaved in sequence and then sent to the FIFO located in the network clock domain. The transmission logic schedules data packets based on the level of the FIFO, and network processing is carried out by the ARP, IPv4, ICMP, and UDP modules within the FPGA.</p>
+<p>A sampled UDP packet contains 1,005 bytes of application data, of which 1,000 bytes are actual sampled data. The rate at which the network interface returns results depends on the link speed and the host’s processing capabilities. The DDR3 memory module handles the high-speed sampling phase independently.</p>
+</div>
+</section>
+<section aria-labelledby="heading-validation" class="detail-section" id="validation">
+<div class="prose">
+<h2 id="heading-validation">Bench Tests and Results</h2>
+<p>During the debugging process for the dual-channel JESD204B receiver, I placed the ILA probe after the byte reassembly step. First, two parallel fields from each link were read out in the same frame, then they were expanded into continuous sample points according to the FPGA’s splicing order. Finally, I checked the full flag status of the FIFO on the DDR write side.</p>
+</div>
+<dl class="fact-grid">
+<div><dt>Receiving link</dt><dd>Route 2</dd></div>
+<div><dt>Width of each character line</dt><dd>128 bits</dd></div>
+<div><dt>Parallel processing</dt><dd>16,384 beats</dd></div>
+<div><dt>Each path is expanded.</dt><dd>131,072 points</dd></div>
+</dl>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">01 Receiving sample points from JESD204B format signals</h3>
+<p>Each 128-bit word represents 8 16-bit samples. The two bytes of a sample are not adjacent on the receive bus. For example, the first sample in the first group consists of the 7th to 0th bits as the high byte, and the 39th to 32nd bits as the low byte. The first sample in the second group, on the other hand, consists of the 71st to 64th bits and the 103rd to 96th bits.</p>
+<p>In the figure, u1 and u2 correspond to two different reception links. Each link is further divided into two groups of fields: adc1 and adc2. To recover a single waveform, it is necessary to alternately extract data from these two groups of fields.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/gigabit-validation/card0-panel.png" rel="noopener" target="_blank">
+<img alt="Vivado 2019.2 raw ILA playback. Four fields are displayed for each link. The yellow cursor is located at index 8,192. The values on the left side are represented in hexadecimal format." height="500" loading="lazy" src="../../assets/gigabit-validation/card0-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Vivado 2019.2 raw ILA playback. Four fields are displayed for each link. The yellow cursor is located at index 8,192. The values on the left side are represented in hexadecimal format.</figcaption>
+</figure>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">02 Expand the parallel fields of the same beat into a continuous waveform.</h3>
+<p>Taking the first link as an example, the values in the first four rows of the data read by the cursor are 0794, 0798, 07A4, and 07D0. When converted to signed decimal format, these values become 1,940, 1,944, 1,956, and 2,000 respectively. The following table shows the values of the other four fields in the same batch.</p>
+</div>
+<table class="spec-table" style="margin-bottom:1.25rem">
+<thead><tr><th scope="col">Index 8,192</th><th scope="col">The 16-bit sample value of the first link</th></tr></thead>
+<tbody>
+<tr><th scope="row">ADC1 group</th><td>1,940　1,956　2,000　2,056</td></tr>
+<tr><th scope="row">ADC2 group</th><td>1,944　2,000　2,032　2,092</td></tr>
+<tr><th scope="row">Interleave according to RTL</th><td>1,940　1,944　1,956　2,000　2,000　2,032　2,056　2,092</td></tr>
+</tbody>
+</table>
+<div class="prose">
+<p>Each time, one field from each of the two groups is selected, and these fields are concatenated in order from 1 to 4. Then, the result is combined with the next set of data. In this way, 16,384 samples per channel are generated, totaling 131,072 sample points. The two sets of data remain independent of each other.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../assets/gigabit-validation/unpack.svg" rel="noopener" target="_blank">
+<img alt="The same original ILA data was recombined offline. Starting from index 8,192, 2,049 sample points were selected for use in the reconstruction. Both curves share the same vertical axis, with their respective starting code values being 1,940 and −2,000." height="464" loading="lazy" src="../assets/gigabit-validation/unpack.svg" style="height:auto" width="1080"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>The same original ILA data was recombined offline. Starting from index 8,192, 2,049 sample points were selected for use in the reconstruction. Both curves share the same vertical axis, with their respective starting code values being 1,940 and −2,000.</figcaption>
+</figure>
+<div class="prose">
+<p>After averaging the values of both sequences, and performing FFT analysis on them, it can be seen that both sequences’ main peaks occur at frequency point 131. When looking at the time-domain graph again, it can be observed that both sequences exhibit a period of approximately two cycles along the same horizontal axis.</p>
+<h3 style="margin:1.8rem 0 .8rem">03 Writing the full flag for the side FIFO</h3>
+<p>The sampling side and the DDR writing side operate in different clock domains. To determine when the buffer becomes full, I checked the writing side in another ILA record. <code>full_wr</code> Symbol.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/gigabit-validation/card1-panel.png" rel="noopener" target="_blank">
+<img alt="In Vivado's original ILA implementation, the full mark is set at index 512, and the state returns to low level at index 602. This process lasts for 90 sampling cycles in total." height="230" loading="lazy" src="../../assets/gigabit-validation/card1-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>In Vivado's original ILA implementation, the full mark is set at index 512, and the state returns to low level at index 602. This process lasts for 90 sampling cycles in total.</figcaption>
+</figure>
+<div class="prose">
+<p>In this round of 1,024 transactions, the writing side went through a process where the “full” status was temporarily lost, then regained again. The “full” status indicates the regions where writing should be paused. To determine whether there are still write requests for those regions, it’s necessary to monitor the write enablement status at the same time.</p>
+</div>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>Please indicate the features, interfaces, or application scenarios that you are interested in. <span class="contact-note">When leaving comments in the GitHub discussion area, please include the name of your project.</span></p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

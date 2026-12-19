@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Two AD9625 converters sample over the same window. Each channel has its own DDR3 buffer for block readout over 10GbE." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>Dual-Channel 2.5 GS/s 10GbE Optical DAQ Card · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/optical-acquisition.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/optical-acquisition.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#projects" title="Return to the FPGA portfolio page."><span aria-hidden="true">←</span> <span class="return-name">FPGA</span></a>
+<p class="project-type">Capture and optical readout</p>
+<h1>Dual-Channel 2.5 GS/s 10GbE Optical DAQ Card</h1>
+<p class="detail-intro">Capture and transfer run in two stages. Separate DDR3 buffers store the two AD9625 streams during a finite acquisition window. Once the window closes, the PC reads and reassembles the data over an SFP+ 10GbE link.</p>
+<dl class="fact-grid">
+<div><dt>Sampling</dt><dd>2.5 GS/s × 2 channels</dd></div>
+<div><dt>Resolution</dt><dd>12 digits</dd></div>
+<div><dt>Collection window</dt><dd>Up to 100 ms</dd></div>
+<div><dt>Read-back interface</dt><dd>SFP+ · 10GbE</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article">
+<nav aria-label="Chapter on this page" class="article-nav"><a href="#architecture">Parallel capture on two links</a><a href="#schematics">PCB schematic</a><a href="#window">Why store data in windows?</a><a href="#readback">Block readout, validation and retries</a><a href="#validation">Bench Tests and Results</a><a href="#schematic-pdf">Full PDF</a></nav>
+<section aria-labelledby="heading-architecture" class="detail-section" id="architecture">
+<div class="prose">
+<h2 id="heading-architecture">Parallel capture on two links</h2>
+<p>The LMK04828 component located on the backplane serves to provide the necessary clock signals for sampling and synchronization between the two ADCs and the FPGA. Each AD9625 device connects to the Virtex-7 GTH via six JESD204B interfaces, each capable of transmitting data at a rate of 6.25 Gb/s. After the data is aligned and decompressed, each channel can generate 16 12-bit samples at a word clock frequency of 156.25 MHz.</p>
+<p>Both acquisition paths share the same initialization events. Each asynchronous FIFO sends the samples to the corresponding DDR3 controller. Packing logic then converts the data into 256-bit AXI4 format. Byte masks are used to define the actual range of data that can be written to memory.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Detailed diagram of the dual-channel high-speed capture card, including the initialization process at the board level, the dual DDR3 memory cache, and the connection to the 10GbE optical port. View the full diagram in a new window." class="figure-link" href="../assets/optical-acquisition-architecture-public.svg" rel="noopener" target="_blank">
+<img alt="Detailed diagram of the dual-channel high-speed capture card, including the initialization at the board level, the dual DDR3 memory cache, and the connection to the 10GbE optical port." decoding="async" height="3010" loading="lazy" src="../assets/optical-acquisition-architecture-public.svg" width="3840"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Detailed diagram of the dual-channel high-speed capture card, including the initialization at the board level, the dual DDR3 memory cache, and the connection to the 10GbE optical port.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-schematics" class="detail-section" id="schematics">
+<div class="prose"><h2 id="heading-schematics">Carrier schematic · AD9625 to SFP+</h2></div>
+<div class="prose"><p>In V1.1, the acquisition board is responsible for handling analog inputs, sampling clocks, and optical port connections. The Virtex-7 core board receives data from two AD9625 devices. This data is first written to two groups of DDR3 memory modules. Then, it is read back using SFP+ interfaces, in accordance with requests from the host PC. Sampling and transmission processes are separated. The ten-gigabit ports do not need to carry all the raw data generated by the two ADCs in real-time.</p></div>
+<figure class="figure">
+<a aria-label="Page 1 · The sampling clock, SYSREF, and high-speed serial output of the AD9625 on Route A. View high-resolution details in a new window." class="figure-link" href="../../assets/fpga-schematics/optical-adc.png" rel="noopener" target="_blank">
+<img alt="Page 1 · Sampling Clock, SYSREF, and High-Speed Serial Output of AD9625" decoding="async" height="1008" loading="lazy" src="../../assets/fpga-schematics/optical-adc.webp" width="1200"/>
+<span aria-hidden="true">View high-resolution images ↗</span>
+</a>
+<figcaption>Page 1 · Serial outputs of the AD9625, as well as its sampling clock and SYSREF signals. The diagram shows the serial output pins of the chip. In this FPGA project, six JESD204B channels are used for each ADC.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="Page 4 · SFP+ Module Interface – View high-resolution images in a new window" class="figure-link" href="../../assets/fpga-schematics/optical-sfp.png" rel="noopener" target="_blank">
+<img alt="Page 4 · SFP+ Module Interfaces" decoding="async" height="433" loading="lazy" src="../../assets/fpga-schematics/optical-sfp.webp" width="1199"/>
+<span aria-hidden="true">View high-resolution images ↗</span>
+</a>
+<figcaption>Page 4: SFP+ Module Interface. The high-speed differential pairs are used for transmitting data, while the low-speed signals nearby are used for module control and status monitoring. The host sends read requests via the same optical interface, and receives the returned data.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-window" class="detail-section" id="window">
+<div class="prose">
+<h2 id="heading-window">Why store data in windows?</h2>
+<p>The ADCs produce 60 Gb/s in total at full speed. Two independent DDR3 banks buffer the data for later readout at the network rate. Packing two samples into three bytes gives 750 MB per 100 ms dual-channel capture.</p>
+<p>The window is configured on a microsecond basis, with an additional 2,500 valid samples added per microsecond for each channel. After the collection is completed, the system will compare the number of samples for both channels, the number of bytes written, and any error conditions to determine whether the current window can be read back.</p>
+</div>
+</section>
+<section aria-labelledby="heading-readback" class="detail-section" id="readback">
+<div class="prose">
+<h2 id="heading-readback">Block readout, validation and retries</h2>
+<p>The 10GBASE-R link is utilized for both control and data transmission, with SFP+ being used for transmission. The V7AQ UDP protocol is used at the application layer. Hosts request data based on channel and block numbers. Each packet includes a 32-byte header, with a regular data payload of 1,024 bytes. The last block is extracted based on the remaining number of bytes.</p>
+<p>The collection number, block offset, and CRC32C values are used to verify the integrity of the received data and to reconstruct the original data. When the host identifies a missing block, it attempts to retrieve the data from the same existing window. The new window and the old received data are distinguished by their collection numbers.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Flowchart showing the process of initiating dual-channel operations for the gigabit optical port collection task, including storage, block-based reading, and verification steps. View the full image in a new window." class="figure-link" href="../assets/optical-acquisition-flow-public.svg" rel="noopener" target="_blank">
+<img alt="Flowchart for the dual-processed start-up, storage, block-based reading, and verification procedures of the ten-gigabit optical port collection task" decoding="async" height="3690" loading="lazy" src="../assets/optical-acquisition-flow-public.svg" width="3840"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Flowchart for the dual-processed start-up, storage, block-based reading, and verification procedures of the ten-gigabit optical port collection task</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-validation" class="detail-section" id="validation">
+<div class="prose">
+<h2 id="heading-validation">Bench Tests and Results</h2>
+<p>When both channels of ADCs generate waveforms, how can we ensure that the data stored on the computer corresponds exactly to the data collected by the board? During debugging, I first examine the unpacked data inside the FPGA, then check each point using incremental patterns for storage and read-out operations. Finally, I introduce an external sine signal to verify that the phase relationship between the two channels remains stable after reconnection.</p>
+<p>The project passed acceptance in December 2026. These results come from board tests recorded before acceptance. I opened the original ILA captures offline in Vivado 2019.2 for the two screenshots. The time traces, spectra and phase plots use acquisition files and acceptance data.</p>
+</div>
+<dl class="fact-grid">
+<div><dt>Maximum verification window</dt><dd>100 ms</dd></div>
+<div><dt>Number of samples per channel</dt><dd>250 million</dd></div>
+<div><dt>Dual-channel effective data</dt><dd>750 MB</dd></div>
+<div><dt>Incremental pattern errors</dt><dd>0</dd></div>
+</dl>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">01: Checking both links from the JESD204B receiver side</h3>
+<p>The optimal location for capturing this data is after the data is unpacked at the receiving end, but before it is written into the DDR3 memory. Let’s take a look… <code>link_up</code> Whether to keep it as 1. Let’s wait and see. <code>sample_valid</code> Whether it remains valid continuously after the final check. <code>sample_error</code> Whether pulses are detected. This allows us to first check the receiving end, and then proceed to examine the cache and read-back operations.</p>
+<p>Each link stores 4,096 word clock cycles. After checking each row, it is found that three of the status values in both records remain as 1, 1, 0. The values of the 16 sample points have changed. The image below shows a magnified view of the area around the red trigger mark; the yellow cursor corresponds to the reading on the left side.</p>
+</div>
+<figure class="figure figure-image">
+<a class="figure-link" href="../../assets/optical-validation/V7A-panel.png" rel="noopener" target="_blank">
+<img alt="Link A · Vivado ILA actual measurement results. Sampling point 2,048 serves as the trigger indicator. The first three lines of data indicate whether the link is ready, whether the data is valid, or there are errors." height="790" loading="lazy" src="../../assets/optical-validation/V7A-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Link A · Vivado ILA actual measurement results. Sampling point 2,048 serves as the trigger indicator. The first three lines of data indicate whether the link is ready, whether the data is valid, or there are errors.</figcaption>
+</figure>
+<figure class="figure figure-image">
+<a class="figure-link" href="../../assets/optical-validation/V7B-panel.png" rel="noopener" target="_blank">
+<img alt="Link B · Measured results using Vivado ILA. Expand the three sample points, and check whether the data for the second link is continuously updated." height="790" loading="lazy" src="../../assets/optical-validation/V7B-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Link B · Measured results using Vivado ILA. Expand the three sample points, and check whether the data for the second link is continuously updated.</figcaption>
+</figure>
+<div class="prose">
+<p><strong>How should these three green curves be read?</strong> For each 156.25 MHz word clock cycle, the receiver outputs 16 12-bit samples in parallel. In the diagram, the 1st, 8th, and 16th fields of the same link are represented as signed numbers. If we look along the horizontal axis, we see that adjacent readings are separated by 16 ADC samples, which corresponds to a interval of 6.4 nanoseconds. To reconstruct the continuous sampling waveform with an interval of 0.4 nanoseconds, it is necessary to reconstruct all the fields in order.</p>
+<p>The two screenshots are used to check the status of each link respectively. The time difference between the two channels needs to be calculated based on two consecutive sets of data collected from the same window.</p>
+<h3 style="margin:1.8rem 0 .8rem">02 Using an incremental pattern to check DDR3 write operations and 10GbE read operations</h3>
+<p>There is one sample point missing from the sine wave. It may be difficult to notice this with the naked eye, even in the thumbnail view. After switching to the incremental testing pattern, the host can check each point to ensure that the next code value meets expectations. Then, the data is saved to a file. Finally, the system disables reliance on the network interface for a second round of verification.</p>
+<p>This step specifically tests the handling of non-contiguous windows. For example, 1 μs corresponds to 2,500 sample points per window. After packing these points into blocks, the total size becomes 3,750 bytes. When divided into blocks of 1,024 bytes, the last block contains only 678 bytes. If there are any errors in the processing of the length of the last block or the write mask, it’s possible that extra bytes might be written, or some bytes might be omitted or misplaced at the end of the file.</p>
+</div>
+<table class="spec-table" style="margin-bottom:1.25rem">
+<thead><tr><th scope="col">Testing window</th><th scope="col">Check results and details</th></tr></thead>
+<tbody>
+<tr><th scope="row">0 μs</th><td>Empty windows are allowed. Non-zero values are reset to zero after collection, and no valid data from the previous frame is carried over.</td></tr>
+<tr><th scope="row">1、2、17、257、1,000 μs</th><td>Checked that the counts of sample points for different lengths, block division, and file replay all passed.</td></tr>
+<tr><th scope="row">99,999 μs</th><td>The total capacity for both paths is 749,992,500 bytes. This is 7,500 bytes less than the upper limit, which corresponds to a step size of 1 μs.</td></tr>
+<tr><th scope="row">100,000 μs</th><td>The total capacity of both channels is 750,000,000 bytes. The incremental pattern is checked for zero errors at each point. The file’s CRC check remains consistent with that performed during data collection.</td></tr>
+</tbody>
+</table>
+<div class="prose">
+<p><strong>Double verification for the largest window.</strong> In the 100 ms incremental pattern records after the cold start, both A and B have CRC32C values of… <code>F7777B31</code> Repeating the process offline yields the same results. When using an external sinusoidal input instead, paths A and B produce different outputs. <code>FE2D070F</code> and <code>5C4443C9</code> Each of them corresponds to the same reading results as the original file.</p>
+<p>Together the ADCs produce 60 Gb/s of payload. Two 100 ms acceptance captures returned data at 2.74 and 2.75 Gb/s. After cold startup the rates were 2.22 and 2.26 Gb/s. These are measured readout rates over a 10GbE interface. Buffering the entire window in DDR3 lets capture run at the ADC clock and readout follow the host throughput.</p>
+<h3 style="margin:1.8rem 0 .8rem">03 Connecting an external 5 MHz sine wave signal</h3>
+<p>During the integration process, I used the Windows desktop software provided by the project to set the acquisition duration, view the waveforms from both channels, and save the original data. The desktop software was developed by other members of the team. As shown in the figure below, the acquisition duration is 1 μs, with a sampling rate of 2.5 GS/s per channel. Each channel returns 2,500 sample points. There are approximately five complete cycles in the window, which correspond to the 5 MHz sine signal input from the external source.</p>
+</div>
+<figure class="figure figure-image">
+<a class="figure-link" href="../../assets/optical-validation/workbench.png" rel="noopener" target="_blank">
+<img alt="Host application during testing · Channel A in blue nearly overlaps channel B in purple. The status bar shows complete data for both channels and 0 invalid packets." height="860" loading="lazy" src="../../assets/optical-validation/workbench.png" style="height:auto" width="1008"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Host application during testing · Channel A in blue nearly overlaps channel B in purple. The status bar shows complete data for both channels and 0 invalid packets.</figcaption>
+</figure>
+<div class="prose">
+<p>To clearly distinguish the subtle differences between the two waveforms, I obtained another 1 ms acquisition file. I skipped the 128 bytes of the file header and read the data channel by channel. For every 3 bytes of data, I extracted two 12-bit complement sample points. The figure below shows the original ADC code values.</p>
+</div>
+<figure class="figure figure-image">
+<a class="figure-link" href="../assets/optical-validation/sine.svg" rel="noopener" target="_blank">
+<img alt="The original collection files were decoded offline. Only the first 400 nanoseconds were considered; for each channel, 1,000 consecutive samples were extracted. Both channels completed approximately two cycles during this period." height="464" loading="lazy" src="../assets/optical-validation/sine.svg" style="height:auto" width="1080"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>The original collection files were decoded offline. Only the first 400 nanoseconds were considered; for each channel, 1,000 consecutive samples were extracted. Both channels completed approximately two cycles during this period.</figcaption>
+</figure>
+<div class="prose">
+<p>I removed the mean from each 1 ms trace and computed the FFT at 1 kHz bin spacing. Both peaks fell at 5 MHz. A separate 100 ms cold-start sine test gave 5,000,020.9 Hz on A and 5,000,035.3 Hz on B, with no clipped samples.</p>
+</div>
+<figure class="figure figure-image">
+<a class="figure-link" href="../assets/optical-validation/fft.svg" rel="noopener" target="_blank">
+<img alt="Based on the same 1 ms recording, calculations were performed offline. Only the frequencies between 4.95 and 5.05 MHz were considered. Both channels were normalized to have a peak value of 0 dB. The graph shows the peak positions of these frequencies." height="464" loading="lazy" src="../assets/optical-validation/fft.svg" style="height:auto" width="1080"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Based on the same 1 ms recording, calculations were performed offline. Only the frequencies between 4.95 and 5.05 MHz were considered. Both channels were normalized to have a peak value of 0 dB. The graph shows the peak positions of these frequencies.</figcaption>
+</figure>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">04 After a power outage and reboot, can the phase relationship between the channels be maintained?</h3>
+<p>Overlaying two sine waves shows the phase relationship at one instant. I re-established the links 16 times before programming flash and 16 times after a cold start. Each capture covers 17 μs with 42,500 samples per channel. At cold start, the board loaded its configuration from flash without a programmer.</p>
+<p>Calculate Δφ by subtracting A phase from B phase. Then, convert this value to equivalent time using the formula: Δt = Δφ / (2πf). For a 5 MHz sine wave, with a period of 200 ns, a phase difference of −3.6° corresponds to −2 ns.</p>
+</div>
+<figure class="figure figure-image">
+<a class="figure-link" href="../assets/optical-validation/phase.svg" rel="noopener" target="_blank">
+<img alt="The acceptance log contains 32 records of reconstruction events. Both sets of horizontal axes start at 1. The vertical axis highlights changes around −2 ns; the connecting lines are used only to distinguish between different test groups." height="464" loading="lazy" src="../assets/optical-validation/phase.svg" style="height:auto" width="1080"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>The acceptance log contains 32 records of reconstruction events. Both sets of horizontal axes start at 1. The vertical axis highlights changes around −2 ns; the connecting lines are used only to distinguish between different test groups.</figcaption>
+</figure>
+<div class="prose">
+<p>Both of the two groups of 16 coarse alignment tests were successful. No frame-level jumps were observed during the testing process. After the cold start, the phase calculations for the 16 original files also matched the acceptance criteria. The difference of approximately 2 nanoseconds is due to factors related to the simulation circuit and input connections. Since no simulation-based phase calibration was performed during the testing, this value cannot be used as an indicator of the FPGA’s synchronization accuracy or clock jitter.</p>
+</div>
+</section>
+<section aria-labelledby="heading-pdf" class="detail-section" id="schematic-pdf">
+<div class="prose"><h2 id="heading-pdf">Full Schematic PDF</h2></div>
+<div class="hero-actions">
+<a class="button button-dark" href="../../assets/fpga-schematics/optical-acquisition.pdf" rel="noopener" target="_blank">View the full PDF file containing the schematic (8 pages). <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<div class="hero-actions">
+<a class="back-link" href="sync-trigger.html">Supporting Projects · FPGA Multi-channel Programmable Synchronous Triggering System →</a>
+</div>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>Please indicate the features, interfaces, or application scenarios that you are interested in. <span class="contact-note">When leaving comments in the GitHub discussion area, please include the name of your project.</span></p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

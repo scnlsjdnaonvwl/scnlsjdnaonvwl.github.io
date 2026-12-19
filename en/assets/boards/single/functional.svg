@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="790" viewBox="0 0 1860 790">
+  <title>Hardware and software components for single-channel Gigabit capture cards</title>
+  <desc>The data is transmitted from SMA, then converted to DDR cache using ADS807, and finally read back via UDP. The solid lines represent the data flow, while the dashed lines indicate host-controlled operations.</desc>
+  <defs>
+    <linearGradient id="header"><stop stop-color="#0f2738"/><stop offset="1" stop-color="#183f4b"/></linearGradient>
+    <marker id="data" markerWidth="8" markerHeight="8" viewBox="0 0 8 8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#33667a"/></marker>
+    <marker id="control" markerWidth="7" markerHeight="7" viewBox="0 0 7 7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#59719c"/></marker>
+  </defs>
+  <rect width="1860" height="790" fill="#eef4f3"/>
+  <rect width="1860" height="178" fill="url(#header)"/>
+  <rect width="1860" height="7" fill="#68d6be"/>
+  <g font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#102937">
+    <text x="58" y="88" font-size="51" font-weight="780" fill="#f5fdfc" textLength="632.4" lengthAdjust="spacingAndGlyphs">Single-channel Gigabit capture card</text>
+    <text x="58" y="137" font-size="24" fill="#bbdcd9" textLength="910.26" lengthAdjust="spacingAndGlyphs">From SMA input, conversion to ADS807, then to DDR cache, and finally to UDP read-back mechanism.</text>
+    <text x="60" y="221" font-size="21" font-weight="700" fill="#275769" textLength="229.4" lengthAdjust="spacingAndGlyphs">Sample points and waveform data</text>
+    <path d="M379 365 H405" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/><path d="M732 365 H758" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/><path d="M1085 365 H1111" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/><path d="M1438 365 H1464" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/>
+    <rect x="58" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="59" y="257" width="7" height="224" rx="3.5" fill="#178579"/>
+  <text x="83" y="292" font-size="20" font-weight="700" fill="#178579">Analog PCB</text>
+  <text x="83" y="355" font-size="35" font-weight="760">SMA input</text>
+  <text x="83" y="411" font-size="22" fill="#345162">ADT4-1WT+ Transformer</text>
+  <text x="83" y="448" font-size="22" fill="#345162">AC to differential</text>
+<rect x="411" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="412" y="257" width="7" height="224" rx="3.5" fill="#2169A8"/>
+  <text x="436" y="292" font-size="20" font-weight="700" fill="#2169A8" textLength="187.09" lengthAdjust="spacingAndGlyphs">Self-drawn boards · Sampling</text>
+  <text x="436" y="355" font-size="35" font-weight="760">ADS807E</text>
+  <text x="436" y="411" font-size="22" fill="#345162" textLength="245.36" lengthAdjust="spacingAndGlyphs">Single-channel 12-bit ADC</text>
+  <text x="436" y="448" font-size="22" fill="#345162" textLength="281" lengthAdjust="spacingAndGlyphs">Parallel CMOS signals are sent to FMC.</text>
+<rect x="764" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="765" y="257" width="7" height="224" rx="3.5" fill="#58529A"/>
+  <text x="789" y="292" font-size="20" font-weight="700" fill="#58529A" textLength="158.1" lengthAdjust="spacingAndGlyphs">External core board</text>
+  <text x="789" y="355" font-size="35" font-weight="760">Kintex-7 / DDR</text>
+  <text x="789" y="411" font-size="22" fill="#345162" textLength="221.92" lengthAdjust="spacingAndGlyphs">50 MSPS configuration</text>
+  <text x="789" y="448" font-size="22" fill="#345162">Triggered window</text>
+<rect x="1117" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="1118" y="257" width="7" height="224" rx="3.5" fill="#A46126"/>
+  <text x="1142" y="292" font-size="20" font-weight="700" fill="#A46126">Custom GbE board</text>
+  <text x="1142" y="355" font-size="35" font-weight="760">KSZ9031</text>
+  <text x="1142" y="411" font-size="22" fill="#345162" textLength="277.8" lengthAdjust="spacingAndGlyphs">RGMII connection to FPGA</text>
+  <text x="1142" y="448" font-size="22" fill="#345162" textLength="271.59" lengthAdjust="spacingAndGlyphs">UDP is transmitted over RJ45 connections.</text>
+<rect x="1470" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
+  <rect x="1471" y="257" width="7" height="224" rx="3.5" fill="#2C687C"/>
+  <text x="1495" y="292" font-size="20" font-weight="700" fill="#2C687C">Windows Host PC</text>
+  <text x="1495" y="355" font-size="35" font-weight="760">RX and replay</text>
+  <text x="1495" y="411" font-size="22" fill="#345162" textLength="247.46" lengthAdjust="spacingAndGlyphs">Receive and save the DAT file.</text>
+  <text x="1495" y="448" font-size="22" fill="#345162">Trace, level, CSV</text>
+    <path d="M1629 506 V571 H923 V510" fill="none" stroke="#59719c" stroke-width="3.3" stroke-dasharray="10 8" marker-end="url(#control)"/>
+    <text x="946" y="612" fill="#405d87" font-size="22" textLength="785.85" lengthAdjust="spacingAndGlyphs">The host queries the status and sets the duration. Software-triggered commands are issued for reading back the results.</text>
+    <rect x="58" y="661" width="1733" height="70" rx="13" fill="#dfebe8"/>
+    <text x="84" y="704" fill="#2d4e58" font-size="22" textLength="1501.15" lengthAdjust="spacingAndGlyphs">The sampling clock of 50 MHz comes from the configured FPGA design. The PC writes the raw ADC data into a DAT file, and then checks the waveform against the specified time window.</text>
+  </g>
+</svg>

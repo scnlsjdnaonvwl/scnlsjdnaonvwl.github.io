@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="A three-key OLED desktop terminal built using custom-designed ESP32 core board and carrier board. It supports timing functions, lighting control, Chinese text display, spectrum analysis, and Bluetooth remote control." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>ESP32 Desktop Terminal · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<style>
+    .spectrum-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; list-style: none; margin: 0; padding: 1.25rem; background: #f3f7f6; }
+    .spectrum-flow li { position: relative; border: 1px solid var(--line); border-radius: 9px; padding: 1rem; background: white; color: #324958; font-size: .92rem; }
+    .spectrum-flow strong { display: block; color: var(--accent); margin-bottom: .4rem; }
+    .spectrum-flow li + li::before { content: "→"; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); width: 2rem; text-align: center; font-size: 1.2rem; color: var(--accent); }
+    @media (max-width: 900px) {
+      .spectrum-flow { grid-template-columns: 1fr; }
+      .spectrum-flow li + li::before { content: "↓"; left: 50%; top: -1rem; transform: translate(-50%, -50%); }
+    }
+  </style>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/esp32-desktop-terminal.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/esp32-desktop-terminal.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#esp32-projects" title="Return to the ESP32 portfolio."><span aria-hidden="true">←</span> <span class="return-name">ESP32</span></a>
+<h1>ESP32 Desktop Terminal</h1>
+<p class="detail-intro">I designed the core board and carrier, added an OLED and a 3D-printed enclosure, and built a three-button desktop terminal. I started with a clock and lighting controls, then added LAN messages, a PC audio spectrum display and Bluetooth media control.</p>
+<dl class="fact-grid">
+<div><dt>Core board</dt><dd>ESP32-WROOM-32E</dd></div>
+<div><dt>screen</dt><dd>128 × 64 I²C OLED</dd></div>
+<div><dt>Operation/action</dt><dd>Three-key interface · RGB lighting effect · Three LED lights</dd></div>
+<div><dt>Firmware</dt><dd>ESP-IDF</dd></div>
+</dl>
+<div class="hero-actions">
+<a class="button button-dark" href="https://github.com/yancheng-wen/esp32-desktop-terminal">View GitHub repository <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div>
+<article class="wrap article board-article">
+<nav aria-label="Chapter on this page" class="article-nav">
+<a href="#hardware">System structure</a>
+<a href="#functions">Local and network-based functions</a>
+<a href="#spectrum">Windows Audio Spectrum Tool</a>
+<a href="#board-design">Schematic and PCB</a>
+<a href="#enclosure-design">3D-Printed Enclosure</a>
+<a href="#gallery">Hardware Photos</a>
+</nav>
+<section aria-labelledby="hardware-title" class="detail-section" id="hardware">
+<div class="prose">
+<h2 id="hardware-title">Removable core and carrier boards</h2>
+<p>The core board integrates USB-C port, CH343 serial port, and on-board RGB functionality. It is connected to the motherboard via header pins on both sides. The motherboard distributes GPIO signals to three buttons and three LEDs, and provides an I²C interface for the OLED display. Both PCB boards were designed and fabricated by me.</p>
+<p>A ledge supports the carrier and leaves space for the USB plug, OLED and buttons. Software debounces the buttons, and the same controls drive the menu and display.</p>
+</div>
+<figure class="figure">
+<a aria-label="View the high-quality flow diagram in a new window." class="figure-link" href="../assets/esp32/desktop-architecture.svg?v=3" rel="noopener" target="_blank">
+<img alt="Signal and functional diagrams for the components ranging from USB-C, to the custom-designed core board, OLED display, and ESP-IDF applications." decoding="async" height="1030" src="../assets/esp32/desktop-architecture.svg?v=3" width="1640"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>These three functional chains are activated through buttons on the board, a local area network browser, and a Windows-based spectrum analysis tool.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="functions-title" class="detail-section" id="functions">
+<div class="prose">
+<h2 id="functions-title">From the onboard menu to the local network</h2>
+<p>Three buttons allow access to functions such as the clock, timer, timer with a fixed interval, and reaction games. The clock syncs with the internet to keep the time accurate. Both the timer and the timer with a fixed interval continue to count time even after the page is closed.</p>
+<p>Mobile phones or computers within the same local network can access the terminal web page, precisely adjust the RGB colors and brightness, or send Chinese messages. The OLED will synchronize the status updates, and the messages will be displayed in a sequential manner. There is also a small interface for sending short messages. The device is connected to the official service, and paged displays are shown on the OLED after receiving replies.</p>
+<p>Bluetooth media control can be used independently. The terminal’s buttons send commands for playing music, switching songs, and adjusting volume to the paired smartphone or computer via BLE technology. This means that there’s no need to launch any spectral analysis tools on the computer side.</p>
+</div>
+</section>
+<section aria-labelledby="spectrum-title" class="detail-section" id="spectrum">
+<div class="prose">
+<h2 id="spectrum-title">Windows Audio Spectrum Tool</h2>
+<p>When the computer plays music, the MUSIC page is displayed on the terminal. The OLED screen shows the frequency spectrum that changes along with the music. Three LEDs are used to represent low, middle, and high frequencies respectively. The onboard RGB lights mix colors based on the intensity of each frequency band.</p>
+<p>I place the audio analysis process on the Windows side, using Python to read sound signals from the system’s playback devices. The raw audio data is processed directly in memory, and no recordings are saved. The ESP32 only receives data related to frequency spectra and electrical characteristics.</p>
+</div>
+<figure class="figure">
+<ol aria-label="Play audio from the computer and display the spectrum on the terminal." class="spectrum-flow">
+<li><strong>01 Loopback Collection</strong> It allows reading the audio being played by the speaker or headphones via WASAPI, without the need for a microphone.</li>
+<li><strong>02 Spectrum Analysis</strong> Apply Hanning windows to each channel separately. Then perform a 4096-point FFT on the signals. Finally, combine the energies of all channels together, and divide the result into 16 segments based on logarithmic frequency.</li>
+<li><strong>03 Local Area Network Transmission</strong> The computer sends UDP data at a target rate of 25 frames per second. Each frame contains 16 segments, each representing different intensities, along with the overall level of the signal.</li>
+<li><strong>04 Display and Lighting Effects</strong> The ESP32 verifies the session identifier and frame sequence numbers. Expired data is discarded, and the OLED display and lighting effects are updated with the latest frame data.</li>
+</ol>
+<figcaption>The UDP payload for each frame is 29 bytes in size. This includes 4 bytes for identification, 4 bytes for session token, 4 bytes for sequence number, 16 bytes for frequency band strength, and 1 byte for level value.</figcaption>
+</figure>
+<div class="prose">
+<h3>Connection and operation</h3>
+<ol class="board-flow">
+<li>Connect the computer and the terminal with the burned-in firmware to the same local network. The USB port only needs to provide power; you can check the terminal’s IP address on the OLED screen’s Wi-Fi page.</li>
+<li>When using it for the first time, please follow these steps: <code>firmware/pc_tools</code> The directory was created using Python 3.11. <code>.venv</code> Virtual environment, and install applications within it. <code>requirements.txt</code> Listed dependencies. Double-click to proceed. <code>start_music.cmd</code> Enter the terminal IP address, then click “Start”.</li>
+<li>Open MUSIC and play audio on the PC. K1 switches between bars, mirrored bars and three bands. K2 changes sensitivity and K3 returns to the menu.</li>
+</ol>
+<p>The computer queries the page status of the terminal via HTTP. After exiting MUSIC, the tool automatically pauses all collection and transmission processes. It resumes these processes when the user returns to the application. You can also enable the “Simulate Spectrum” option to test the network and display capabilities without actually capturing sound signals.</p>
+<div class="hero-actions">
+<a class="back-link" href="https://github.com/yancheng-wen/esp32-desktop-terminal/tree/main/firmware/pc_tools">Windows tools' source code and usage instructions ↗</a>
+<a class="back-link" href="https://github.com/yancheng-wen/esp32-desktop-terminal/blob/main/firmware/main/music_stream.cpp">ESP32 spectrum reception source code ↗</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="board-design-title" class="detail-section esp32-design-boards" id="board-design">
+<div class="prose"><h2 id="board-design-title">Schematic and PCB</h2></div>
+<div class="esp32-design-board">
+<div class="prose">
+<h3>ESP32 Core Board</h3>
+<p>The ESP32-WROOM-32E chip, USB-to-serial converter, voltage regulation circuits, and startup circuitry are all integrated onto this single board.</p>
+<a class="button button-dark board-download" href="../../assets/esp32/design/desktop-core/schematic.pdf" rel="noopener" target="_blank">Open the PDF file containing the complete schematic. <span aria-hidden="true">↗</span></a>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="ESP32 core board's 2D layout and wiring arrangements. Click to view the original image. New window." class="figure-link native-preview" href="../../assets/esp32/design/desktop-core/pcb-2d.png" rel="noopener" target="_blank">
+<img alt="2D layout and wiring of the ESP32 core board" decoding="async" height="915" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/design/desktop-core/pcb-2d.768.webp" srcset="../../assets/previews/esp32/design/desktop-core/pcb-2d.768.webp 768w, ../../assets/previews/esp32/design/desktop-core/pcb-2d.1024.webp 1024w" width="1109"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform’s native 2D drawing interface.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="ESP32 core board in 3D view. Click to view the original image in a new window." class="figure-link native-preview" href="../../assets/esp32/design/desktop-core/pcb-3d.png" rel="noopener" target="_blank">
+<img alt="3D view of the ESP32 core board" decoding="async" height="1782" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/design/desktop-core/pcb-3d.768.webp" srcset="../../assets/previews/esp32/design/desktop-core/pcb-3d.768.webp 768w, ../../assets/previews/esp32/design/desktop-core/pcb-3d.1024.webp 1024w" width="2160"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform’s native 3D visualization interface.</figcaption>
+</figure>
+</div>
+<div class="esp32-schematic">
+<figure class="figure">
+<a aria-label="ESP32 core board's schematic for the single-page view. Click to open the original diagram in a new window." class="figure-link" href="../../assets/esp32/design/desktop-core/schematic-1.png" rel="noopener" target="_blank">
+<img alt="ESP32 Core Board's single-page schematic" decoding="async" height="1701" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" src="../../assets/previews/esp32/design/desktop-core/schematic-1.768.webp" srcset="../../assets/previews/esp32/design/desktop-core/schematic-1.768.webp 768w, ../../assets/previews/esp32/design/desktop-core/schematic-1.1440.webp 1440w" width="2400"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Single-page schematic of the core board.</figcaption>
+</figure>
+</div>
+</div>
+<div class="esp32-design-board">
+<div class="prose">
+<h3>Desktop terminal baseplate</h3>
+<p>The pin headers are used to connect to the core board. Three LEDs, buttons, and OLED interfaces are located on the bottom plate.</p>
+<a class="button button-dark board-download" href="../../assets/esp32/design/desktop-base/schematic.pdf" rel="noopener" target="_blank">Open the PDF file containing the complete schematic. <span aria-hidden="true">↗</span></a>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="2D layout and wiring arrangements of the desktop terminal motherboard. View the original image in a new window." class="figure-link native-preview" href="../../assets/esp32/design/desktop-base/pcb-2d.png" rel="noopener" target="_blank">
+<img alt="2D layout and wiring of the desktop terminal motherboard" decoding="async" height="915" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/design/desktop-base/pcb-2d.768.webp" srcset="../../assets/previews/esp32/design/desktop-base/pcb-2d.768.webp 768w, ../../assets/previews/esp32/design/desktop-base/pcb-2d.1024.webp 1024w" width="1109"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform’s native 2D drawing interface.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="Three-dimensional view of the desktop terminal carrier board. Click to view the original image, in a new window." class="figure-link native-preview" href="../../assets/esp32/design/desktop-base/pcb-3d.png" rel="noopener" target="_blank">
+<img alt="3D view of the desktop terminal baseplate" decoding="async" height="1782" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/design/desktop-base/pcb-3d.768.webp" srcset="../../assets/previews/esp32/design/desktop-base/pcb-3d.768.webp 768w, ../../assets/previews/esp32/design/desktop-base/pcb-3d.1024.webp 1024w" width="2160"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform’s native 3D visualization interface.</figcaption>
+</figure>
+</div>
+<div class="esp32-schematic">
+<figure class="figure">
+<a aria-label="This is the schematic for the carrier board of the desktop terminal chassis. Please view the original diagram in a new window." class="figure-link" href="../../assets/esp32/design/desktop-base/schematic-1.png" rel="noopener" target="_blank">
+<img alt="Single-sheet desktop carrier schematic" decoding="async" height="1701" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" src="../../assets/previews/esp32/design/desktop-base/schematic-1.768.webp" srcset="../../assets/previews/esp32/design/desktop-base/schematic-1.768.webp 768w, ../../assets/previews/esp32/design/desktop-base/schematic-1.1440.webp 1440w" width="2400"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Single-page schematic of the carrier board.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section aria-labelledby="enclosure-design-title" class="detail-section esp32-panel-enclosure" id="enclosure-design">
+<div class="prose">
+<h2 id="enclosure-design-title">3D-Printed Enclosure</h2>
+<p>The bottom compartment has a step-like structure that supports the PCB. The upper cover features OLED and LED displays for observation purposes. There is also a space on the front side of the bottom compartment for buttons and a USB-C port.</p>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="View the assembly diagram of the desktop terminal shell. Click to open the original image in a new window." class="figure-link" href="../../assets/esp32/design/desktop-case/assembled.png" rel="noopener" target="_blank">
+<img alt="Assembly view of the desktop terminal shell" decoding="async" height="1030" loading="lazy" src="../../assets/esp32/design/desktop-case/assembled.png" width="1400"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>This is the assembly view generated according to the original Fusion modeling script.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="Detailed view of the desktop terminal shell. Click to view the original image. A new window appears." class="figure-link" href="../../assets/esp32/design/desktop-case/exploded.png" rel="noopener" target="_blank">
+<img alt="Exploded view of the desktop enclosure" decoding="async" height="1030" loading="lazy" src="../../assets/esp32/design/desktop-case/exploded.png" width="1400"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>The exploded view shows the details of the base case, the edges of the buckle, and the openings on the upper cover.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="gallery-title" class="detail-section" id="gallery">
+<div class="prose"><h2 id="gallery-title">Hardware Photos</h2></div>
+<div class="esp32-gallery">
+<figure class="figure">
+<a class="figure-link studio-photo" href="../../assets/esp32/desktop-menu.webp?v=3" rel="noopener" target="_blank">
+<img alt="The ESP32 desktop terminal is placed within a black printing case. The OLED display on the right side shows information such as the clock, timer, Wi-Fi status, and lighting settings." decoding="async" height="1088" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/desktop-menu.768.webp" srcset="../../assets/previews/esp32/desktop-menu.768.webp 768w, ../../assets/previews/esp32/desktop-menu.1024.webp 1024w" width="1445"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>After powering on the device, the OLED display will show menus for setting the clock, timer, Wi-Fi settings, and lighting options.</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-link studio-photo" href="../../assets/esp32/desktop-assembly.webp?v=3" rel="noopener" target="_blank">
+<img alt="Installation locations for the custom-designed core board, OLED display, three buttons, and LED lights in the desktop terminal." decoding="async" height="1088" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/desktop-assembly.768.webp" srcset="../../assets/previews/esp32/desktop-assembly.768.webp 768w, ../../assets/previews/esp32/desktop-assembly.1024.webp 1024w" width="1445"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>The display module, core board, and three physical buttons are all mounted on the same carrier board.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>We welcome discussions regarding the hardware design, assembly, and firmware implementation of this device.</p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Four source-synchronous LVDS receivers support sampling calibration, averaging and decimation. Software or hardware triggers capture waveforms in a DDR3 ring buffer for PCIe readout." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>Four-Channel 250 MSPS Oscilloscope Card · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/oscilloscope.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/oscilloscope.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#projects" title="Return to the FPGA portfolio page."><span aria-hidden="true">←</span> <span class="return-name">FPGA</span></a>
+<p class="project-type">Waveforms and triggering</p>
+<h1>Four-Channel 250 MSPS Oscilloscope Card</h1>
+<p class="detail-intro">Two dual-channel ADS4249 converters digitize four analog inputs for a PC oscilloscope. The Kintex-7 trains the sampling interfaces, records the trigger position and manages the buffers. The host configures acquisition and reads waveforms over PCIe.</p>
+<dl class="fact-grid">
+<div><dt>Design sampling rate</dt><dd>Up to 250 MSPS per channel</dd></div>
+<div><dt>Enter</dt><dd>Route 4 · 14 ADCs</dd></div>
+<div><dt>DDR3</dt><dd>2 GiB</dd></div>
+<div><dt>Host interface</dt><dd>PCIe Gen2 ×4</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article">
+<nav aria-label="Chapter on this page" class="article-nav"><a href="ac7k325.html">Introduction to the Kintex-7 Core Board →</a><a href="#architecture">Four source-synchronous receivers</a><a href="#schematics">PCB schematic</a><a href="#buffer">Decimation, transfers and circular buffering</a><a href="#trigger">Locating the waveform after a trigger</a><a href="#validation">Bench Tests and Results</a><a href="#schematic-pdf">Full PDF</a></nav>
+<section aria-labelledby="heading-architecture" class="detail-section" id="architecture">
+<div class="prose">
+<h2 id="heading-architecture">Four source-synchronous receivers</h2>
+<p>The front end consists of four programmable gain stages and two ADS4249 devices. The FPGA is used to configure the clock chip, ADC, analog front end, and DAC using SPI interfaces. The seven pairs of LVDS signals per channel are converted into 14-bit parallel values through double-edge sampling techniques.</p>
+<p>The receiver uses an ADC to scan 32 different IDELAY settings, thereby identifying the stable reception range and selecting the appropriate middle position. Two separate ADCs are used for training purposes, each adapted to accommodate the respective clock signals and board layout characteristics.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Four-way analog front end, dual ADS4249s, Kintex-7 processor, and DDR3 ring buffer. View the detailed diagram in a new window." class="figure-link" href="../assets/oscilloscope-architecture.svg?v=3" rel="noopener" target="_blank">
+<img alt="Engineering structure for the four-channel analog front end, dual ADS4249s, Kintex-7 processor, and DDR3 ring buffer." decoding="async" height="1400" loading="lazy" src="../assets/oscilloscope-architecture.svg?v=3" width="2200"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Engineering structure for the four-channel analog front end, dual ADS4249s, Kintex-7 processor, and DDR3 ring buffer.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-schematics" class="detail-section" id="schematics">
+<div class="prose"><h2 id="heading-schematics">Carrier schematic · 14-bit samples over seven differential pairs</h2></div>
+<div class="prose"><p>On page 8 of the schematic, the first ADS4249 device receives two analog signals. The second device is responsible for handling the remaining two signals. Taking the A-channel of the first device as an example, the pair of differential lines DA0_1 transmits one bit at each edge of the clock signal. In total, seven pairs of data lines are used to transmit one 14-bit sample per clock cycle.</p></div>
+<figure class="figure">
+<a aria-label="Page 8 · The LVDS data for Groups A and B of U48, along with the CLKOUT differential clock signals, are displayed in high-resolution detail in the new window." class="figure-link" href="../../assets/fpga-schematics/scope-adc.png" rel="noopener" target="_blank">
+<img alt="Page 8 · LVDS data for groups A and B of U48, along with the CLKOUT differential clock signal" decoding="async" height="855" loading="lazy" src="../../assets/fpga-schematics/scope-adc.webp" width="1199"/>
+<span aria-hidden="true">View high-resolution images ↗</span>
+</a>
+<figcaption>Page 8: The A and B groups of LVDS data from U48 are connected to the CLKOUT differential clock. Each of the two ADCs has its own CLKOUT, and the FPGA scans for the appropriate input delays, thereby selecting stable sampling positions for each group of signals.</figcaption>
+</figure>
+<div class="prose"><p>Version description: On page 9 of the schematic, the clock chip is marked as LMK04821. In the engineering files, the corresponding clock configuration module is named lmk04828_Ctrl. There is a discrepancy in the markings, so it’s not possible to determine the actual chip used based solely on the module name.</p></div>
+</section>
+<section aria-labelledby="heading-buffer" class="detail-section" id="buffer">
+<div class="prose">
+<h2 id="heading-buffer">Decimation, transfers and circular buffering</h2>
+<p>The 14 original sample points are stored as 16-bit values, with the first 12 bits being unmodified and the remaining bits corrected. The average number of samples that can be extracted per configuration can reach up to 256. This feature is useful in scenarios where longer observation periods are required.</p>
+<p>Each channel organizes eight 16-bit samples into a 128-bit data packet. After crossing between the ADC and AXI clock domains, the size of the data packet is expanded to 512 bits. Each of the four channels occupies a 512 MiB DDR3 partition. AXI write operations are carried out in bursts of 4 KiB, and when reaching the boundary of a partition, the data is automatically rewound.</p>
+</div>
+</section>
+<section aria-labelledby="heading-trigger" class="detail-section" id="trigger">
+<div class="prose">
+<h2 id="heading-trigger">Locating the waveform after a trigger</h2>
+<p>Software-triggered events are initiated by the host’s registers. Hardware-triggered events can come from external inputs, channel threshold changes, or inter-board triggers from the PXI system. During triggering, a write pointer is recorded, and a specified number of post-triggered samples is retained. The host uses this pointer and the remaining samples to reconstruct the waveform before and after the trigger.</p>
+<p>When performing direct access at a rate of 250 MSPS, with 16-bit storage per sample, the calculated sample rate reaches 2.0 GB/s. The actual throughput during DDR write operations depends on factors such as arbitration mechanisms, transmission methods, and host-side reading techniques.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Detailed flowcharts for oscilloscope initialization, interface training, trigger positioning, DDR3 writing operations, and PCIe read-back functions. View full sizes by opening new windows." class="figure-link" href="../assets/oscilloscope-flow-public.svg?v=3" rel="noopener" target="_blank">
+<img alt="Detailed flowcharts for oscilloscope initialization, interface training, trigger positioning, DDR3 writing, and PCIe read operations." decoding="async" height="1880" loading="lazy" src="../assets/oscilloscope-flow-public.svg?v=3" width="2200"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Detailed flowcharts for oscilloscope initialization, interface training, trigger positioning, DDR3 writing, and PCIe read operations.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-validation" class="detail-section" id="validation">
+<div class="prose">
+<h2 id="heading-validation">Bench Tests and Results</h2>
+<p>Each of the two ADS4249 devices has its own on-the-go clock. I first used the ADC test code to determine the reception delay of each device, then switched back to the sampling mode to check the digital waveform reconstructed by the FPGA. The following two screenshots from Vivado represent, respectively, the training data from the second device and the sampling data from the first device.</p>
+</div>
+<dl class="fact-grid">
+<div><dt>Differential data line</dt><dd>7 pairs per channel</dd></div>
+<div><dt>IDELAY scanning</dt><dd>Station 32</dd></div>
+<div><dt>The second selected value</dt><dd>Step 7</dd></div>
+<div><dt>Output capture depth</dt><dd>4,096 points</dd></div>
+</dl>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">01 Use test code to determine the LVDS sampling position</h3>
+<p>Each pair of LVDS data lines transmits one bit at both the rising and falling edges of the clock signal. The receiver combines the data from seven pairs to form a 14-bit sample point. During debugging, the ADC is used to generate a known test pattern. Then, the position of the IDELAY switch is adjusted, and the received values are compared with the expected values step by step.</p>
+<p>When the reception state machine transitions from FIND to GET, it saves the first boundary. When it transitions from GET to FINISH, it saves the second boundary. By taking the midpoint of these two boundaries, we can ensure that the sampling points are located far away from the point where the data changes direction. This allows for some flexibility in adjusting the relative offset between the clock and the data.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/scope-validation/card129-panel.png" rel="noopener" target="_blank">
+<img alt="Second ADS4249 chip… Using Vivado 2019.2 environment, 1,024 points from the original ILA data are displayed. The first four lines represent the two boundaries, the actual delay levels, and the flag indicating the completion of training." height="530" loading="lazy" src="../../assets/scope-validation/card129-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Second ADS4249 chip… Using Vivado 2019.2 environment, 1,024 points from the original ILA data are displayed. The first four lines represent the two boundaries, the actual delay levels, and the flag indicating the completion of training.</figcaption>
+</figure>
+<table class="spec-table" style="margin-bottom:1.25rem">
+<thead><tr><th scope="col">Observation signals</th><th scope="col">The readings taken after the training session are as follows:</th></tr></thead>
+<tbody>
+<tr><th scope="row">value_1、value_2</th><td>They are 0 and 15 respectively, representing the two boundaries identified during this scan.</td></tr>
+<tr><th scope="row">delay_value</th><td>The hardware configuration is calculated as an integer: (0 + 15) / 2 = 7. The actual setting in the ILA also equals 7.</td></tr>
+<tr><th scope="row">delay_success</th><td>Within the entire 1,024-point window, all values are 1. The selected delay setting remains unchanged.</td></tr>
+</tbody>
+</table>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">02 Restoring the received code to its time-domain waveform</h3>
+<p>The receiver takes the upper 12 bits of a 14-bit sample, appends four 0 bits and applies two’s complement for the board polarity. Set both probes to signed 16-bit analog display in Vivado to compare channels A and B on the same ADC.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/scope-validation/card131-panel.png" rel="noopener" target="_blank">
+<img alt="The first ADS4249 device is shown here in its original ILA format. In the top row, we see Channel A; in the bottom row, we see Channel B. Both channels are displayed with independent scaling capabilities. Channel B can be viewed for approximately two complete cycles." height="735" loading="lazy" src="../../assets/scope-validation/card131-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>The first ADS4249 device is shown here in its original ILA format. In the top row, we see Channel A; in the bottom row, we see Channel B. Both channels are displayed with independent scaling capabilities. Channel B can be viewed for approximately two complete cycles.</figcaption>
+</figure>
+<div class="prose">
+<p>At index 2,048, the 16-bit outputs of paths A and B are 1,664 and −6,544, respectively. After performing a 4-bit arithmetic shift to the right, the values become 104 and −409. By checking each of the 8,192 output values, it can be seen that the lower four bits of all values are 0, which is consistent with the data format of the receiving module.</p>
+<h3 style="margin:1.8rem 0 .8rem">03 The B-channel waveforms of the two ADCs</h3>
+<p>I also extracted two copies of the ILA export records from the reception registers of the two ADCs. Each copy contains 2,048 points of data. These records show periodic changes, and each copy corresponds to a different acquisition window.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../assets/scope-validation/dual-chip.svg" rel="noopener" target="_blank">
+<img alt="Two copies of the ILA CSV file – each containing the B route storage values for the first 513 points. Both captures were performed at separate times. The horizontal axis represents the position of each point, with 0 marking the starting point." height="464" loading="lazy" src="../assets/scope-validation/dual-chip.svg" style="height:auto" width="1080"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Two copies of the ILA CSV file – each containing the B route storage values for the first 513 points. Both captures were performed at separate times. The horizontal axis represents the position of each point, with 0 marking the starting point.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-pdf" class="detail-section" id="schematic-pdf">
+<div class="prose"><h2 id="heading-pdf">Full Schematic PDF</h2></div>
+<div class="hero-actions">
+<a class="button button-dark" href="../../assets/fpga-schematics/oscilloscope.pdf" rel="noopener" target="_blank">View the full PDF file containing the schematic (13 pages). <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>Please indicate the features, interfaces, or application scenarios that you are interested in. <span class="contact-note">When leaving comments in the GitHub discussion area, please include the name of your project.</span></p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

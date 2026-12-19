@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="After block averaging and channel alignment, a CORDIC pipeline calculates phase for live output and records it alongside ADC samples in DDR3." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>Four-Channel Synchronous Acquisition and Real-Time Phase Measurement · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/phase-measurement.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/phase-measurement.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#projects" title="Return to the FPGA portfolio page."><span aria-hidden="true">←</span> <span class="return-name">FPGA</span></a>
+<p class="project-type">Real-time processing</p>
+<h1>Four-Channel Synchronous Acquisition and Real-Time Phase Measurement</h1>
+<p class="detail-intro">The Kintex-7 calculates phase continuously while supporting triggered capture. The DAC and host snapshot registers receive live phase values. The FPGA also aligns phase with four ADC channels and writes the records to DDR3 for PCIe readout.</p>
+<dl class="fact-grid">
+<div><dt>Enter</dt><dd>Route 4 · 14 stations</dd></div>
+<div><dt>Preprocessing</dt><dd>10 units per block on average</dd></div>
+<div><dt>Phase operation</dt><dd>Four-quadrant CORDIC algorithm</dd></div>
+<div><dt>Host interface</dt><dd>PCIe Gen2 ×4</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article">
+<nav aria-label="Chapter on this page" class="article-nav"><a href="ac7k325.html">Introduction to the Kintex-7 Core Board →</a><a href="#architecture">Synchronous sampling and channel alignment</a><a href="#schematics">PCB schematic</a><a href="#phase">From wrapped to continuous phase</a><a href="#capture">Triggering, framing and PCIe readout</a><a href="#validation">Bench Tests and Results</a><a href="#schematic-pdf">Full PDF</a></nav>
+<section aria-labelledby="heading-architecture" class="detail-section" id="architecture">
+<div class="prose">
+<h2 id="heading-architecture">Synchronous sampling and channel alignment</h2>
+<p>The two dual-channel ADCs latch their respective input data using their own local clocks. Four signed-digit samples are extended to 16 bits, with a mean value calculated every 10 samples. Bias correction can be applied to channels A and B. All four FIFO units can be read synchronously only when there is data available in them.</p>
+<p>Clock, reset, and configuration processes are handled independently for ADCs and other clock domains such as storage. Phase processing continues to run, while batch processing is controlled by separate trigger sessions.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Four-way synchronous sampling, real-time phase determination, trigger-based storage, and PCIe interface support. View the full image in a new window." class="figure-link" href="../assets/phase-measurement-architecture.svg" rel="noopener" target="_blank">
+<img alt="After synchronous reading from the four channels, the data is divided into two processes: real-time phase calculation and trigger-based storage. The sampled values and their corresponding phases are then written to the DDR3 memory. These data can be read back by the host via PCIe." decoding="async" height="1100" loading="lazy" src="../assets/phase-measurement-architecture.svg" style="height:auto" width="1680"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>In the engineering structure diagram, the DAC output and the host snapshot utilize the same continuous phase. Triggering mechanism only affects batch storage operations, while real-time phase calculation continues to run as usual.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-schematics" class="detail-section" id="schematics">
+<div class="prose"><h2 id="heading-schematics">Carrier schematic · Four inputs and phase output</h2></div>
+<div class="prose"><p>On page 9 of the schematic, it is indicated that each of the two dual-channel ADCs outputs data along with its own clock signal. To calculate the phase, four sample points at the same time are required. Therefore, the FPGA first receives these samples separately, and then reads them all together when all four FIFO buffers have data available. The calculation results can be sent to the host PC, or they can be converted into analog voltages.</p></div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="Page 9 · Data from both ADCs and DCO pins. View high-resolution images in a new window." class="figure-link" href="../../assets/fpga-schematics/phase-adc.png" rel="noopener" target="_blank">
+<img alt="Page 9 · Data from both ADCs and the DCO pin" decoding="async" height="580" loading="lazy" src="../../assets/fpga-schematics/phase-adc.webp" width="899"/>
+<span aria-hidden="true">View high-resolution images ↗</span>
+</a>
+<figcaption>Page 9: Data from both ADCs and the DCO pin. The AD9269 is indicated in the diagram; there is also a description of how to use the AD9251. This section only describes the interface connections. For actual implementation details, refer to the device specifications on the board.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="Page 12 · AD9767’s Channel A parallel inputs – view high-resolution details in a new window." class="figure-link" href="../../assets/fpga-schematics/phase-dac.png" rel="noopener" target="_blank">
+<img alt="Page 12 · AD9767’s Channel A Parallel Inputs" decoding="async" height="1040" loading="lazy" src="../../assets/fpga-schematics/phase-dac.webp" width="899"/>
+<span aria-hidden="true">View high-resolution images ↗</span>
+</a>
+<figcaption>Page 12: Parallel inputs for the A route of the AD9767. The FPGA converts the continuous phase into 14-bit code values, which are then fed into the DACs via DAC_A0 to DAC_A13 and the write clock.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="heading-phase" class="detail-section" id="phase">
+<div class="prose">
+<h2 id="heading-phase">From wrapped to continuous phase</h2>
+<p>Amplitudes from A and B and signs from C and D form the inputs for a four-quadrant arctangent. CORDIC returns a wrapped phase. Counting crossings at ±π yields a continuous phase trace. Unwrapping requires the true change between consecutive valid samples to stay below π.</p>
+<p>The continuous phase data is mapped into 14-bit DAC values. The host can maintain a 10 kHz rate of tracking, thereby obtaining 32-bit precise phase snapshots.</p>
+</div>
+</section>
+<section aria-labelledby="heading-capture" class="detail-section" id="capture">
+<div class="prose">
+<h2 id="heading-capture">Triggering, framing and PCIe readout</h2>
+<p>The batch collection session is triggered by software or external hardware actions. The four signals and their phases need to be processed together, taking into account any pipeline delays that may occur. Then, the data is framed into groups. Each group contains four channels of data and their phases. Each channel consists of 128 16-bit values, totaling 1,280 bytes of data.</p>
+<p>The sample data is transferred to the DDR3 write state machine via the asynchronous FIFO. The host device reads the data back in batches using XDMA. The same PCIe link is also used for triggering operations and querying status through the register interface.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Detailed flowchart for four-channel synchronous sampling, phase calculation, real-time output, and batch storage of data. View the full image in a new window." class="figure-link" href="../assets/phase-measurement-flow-public.svg?v=3" rel="noopener" target="_blank">
+<img alt="Detailed flowchart for four-channel synchronous sampling, phase calculation, real-time output, and batch storage of data." decoding="async" height="1923" loading="lazy" src="../assets/phase-measurement-flow-public.svg?v=3" width="2600"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Detailed flowchart for four-channel synchronous sampling, phase calculation, real-time output, and batch storage of data.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-validation" class="detail-section" id="validation">
+<div class="prose">
+<h2 id="heading-validation">Bench Tests and Results</h2>
+<p>I used two sets of input signals at 500 kHz and 700 kHz to verify the sampling and buffering timing of the ADC. I also checked the conversion of digital codes at the DAC output. For each step, both the input and output signals were recorded for later reference.</p>
+</div>
+<dl class="fact-grid">
+<div><dt>ADC resolution</dt><dd>14 digits</dd></div>
+<div><dt>Input frequency</dt><dd>500 / 700 kHz</dd></div>
+<div><dt>Each path performs the capture operation once per time interval.</dt><dd>1,024 points</dd></div>
+<div><dt>DAC matching</dt><dd>8,191 pairs</dd></div>
+</dl>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">01: Dual-channel sampling at 500 kHz input level</h3>
+<p>The two values exported by ILA are interpreted as 14-bit signed numbers. The same scale is used for the vertical axis. In the recorded data, channel A shows a clear periodic waveform. Channel B ranges from -5,608 to 6,051, while channel B ranges from 350 to 358.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../assets/phase-validation/adc500.svg" rel="noopener" target="_blank">
+<img alt="500 kHz – Reading the first 129 sample points from the ILA CSV file saved during the engineering process. Both channels use the same code scale; the horizontal axis represents the sample sequence numbers." height="464" loading="lazy" src="../assets/phase-validation/adc500.svg" style="height:auto" width="1080"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>500 kHz – Reading the first 129 sample points from the ILA CSV file saved during the engineering process. Both channels use the same code scale; the horizontal axis represents the sample sequence numbers.</figcaption>
+</figure>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">02 700 kHz input and storage timing sequence</h3>
+<p>Place the signals after passing through the ADC input buffer on the same time axis. Signals with the IBUF suffix will change first, while signals with the r suffix will receive the same value in the next sample. By amplifying the rising portion of the sine wave, we can clearly observe the offset in that sample.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/phase-validation/inputs-panel.png" rel="noopener" target="_blank">
+<img alt="The Vivado 2019.2 playback indicates that the original ILA values are set to 700 kHz. The first two lines represent the inputs for channel A, while the next two lines represent those for channel B. The vertical axes of each line are scaled independently." height="790" loading="lazy" src="../../assets/phase-validation/inputs-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>The Vivado 2019.2 playback indicates that the original ILA values are set to 700 kHz. The first two lines represent the inputs for channel A, while the next two lines represent those for channel B. The vertical axes of each line are scaled independently.</figcaption>
+</figure>
+<div class="prose">
+<p>This time, the value of route A fluctuated between -5,299 and 5,789. Route B, on the other hand, remained stable, with values ranging from 349 to 358. Although there were also significant fluctuations in the values of route B, the actual peak values were only 9 units.</p>
+<p>I have converted both the hexadecimal numbers output by the buffer and the signed digital signals into 14-bit formats, then performed point-by-point comparisons. The original ILA contains 1,024 sample points; by staggering the comparisons, each channel can compare 1,023 pairs of values. Additionally, two independent CSV files were generated for further verification. The results are as follows:</p>
+</div>
+<table class="spec-table" style="margin-bottom:1.25rem">
+<thead><tr><th scope="col">Data source</th><th scope="col">Match the sample points in a staggered manner after one iteration</th></tr></thead>
+<tbody>
+<tr><th scope="row">700 kHz · ILA</th><td>Route A: 1,023 / 1,023; Route B: 1,023 / 1,023.</td></tr>
+<tr><th scope="row">500 kHz · CSV</th><td>Route A: 1,023 / 1,023; Route B: 1,023 / 1,023.</td></tr>
+<tr><th scope="row">700 kHz · CSV</th><td>Route A: 1,023 / 1,023; Route B: 1,023 / 1,023.</td></tr>
+</tbody>
+</table>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">03: Verifying the encoding of DAC output for each beat</h3>
+<p>Before the digital code is sent to the DAC, the output register flips the highest bit of the 14-bit code, while the remaining 13 bits remain unchanged. During inspection, ensure that the internal bus is functioning properly. <code>dac_data_out</code> for the next beat <code>da1_data_OBUF</code> Align them, then compare each bit individually.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/phase-validation/outputDAC-panel.png" rel="noopener" target="_blank">
+<img alt="In Vivado 2019.2, the DAC output is displayed as follows: The two lines above show the value changes over time, while the two lines below display the same signals in hexadecimal format. This makes it easier to determine the moment of switchover between different states." height="790" loading="lazy" src="../../assets/phase-validation/outputDAC-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>In Vivado 2019.2, the DAC output is displayed as follows: The two lines above show the value changes over time, while the two lines below display the same signals in hexadecimal format. This makes it easier to determine the moment of switchover between different states.</figcaption>
+</figure>
+<div class="prose">
+<p>The yellow cursor is located at index 4,143. The internal code changes from 0x0163 to 0x0158, and the output value remains 0x2163 at this point. Only at index 4,144 does the output value become 0x2158. After performing a bitwise XOR operation between the internal code and 0x2000, it is confirmed that all 8,191 adjacent sample points have consistent output values.</p>
+</div>
+</section>
+<section aria-labelledby="heading-pdf" class="detail-section" id="schematic-pdf">
+<div class="prose"><h2 id="heading-pdf">Full Schematic PDF</h2></div>
+<div class="hero-actions">
+<a class="button button-dark" href="../../assets/fpga-schematics/phase-measurement.pdf" rel="noopener" target="_blank">View the full PDF file containing the schematic (16 pages). <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>Please indicate the features, interfaces, or application scenarios that you are interested in. <span class="contact-note">When leaving comments in the GitHub discussion area, please include the name of your project.</span></p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

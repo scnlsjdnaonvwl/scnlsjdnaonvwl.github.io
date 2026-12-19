@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1845" viewBox="0 0 1920 1845" role="img" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title>Control, write, read and verify</title>
+<desc>The host PC initiates the process; the FPGA state machine performs data collection. After thorough verification of both channels, the results are delivered in .v7cap format.</desc>
+<rect x="0" y="0" width="1920" height="1845" rx="0" fill="#EDF3F8" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1920" height="164" rx="0" fill="#0C2035" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1920" height="6" rx="0" fill="#43C1AA" stroke="none" stroke-width="1"/>
+<polyline points="1590.00,28.00 1660.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1632.00,28.00 1702.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1674.00,28.00 1744.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1716.00,28.00 1786.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1758.00,28.00 1828.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1800.00,28.00 1870.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="40" fill="#88DCCC" font-size="20" font-weight="700" text-anchor="start" textLength="627.37" lengthAdjust="spacingAndGlyphs">Dual-channel DAQ cards / FPGA engineering code process · Detailed version</text>
+<text x="50" y="98" fill="#FFFFFF" font-size="48" font-weight="700" text-anchor="start">Control, write, read and verify</text>
+<text x="53" y="139" fill="#C0D5E5" font-size="22" font-weight="400" text-anchor="start" textLength="1053.25" lengthAdjust="spacingAndGlyphs">The host PC initiates the process; the FPGA state machine performs data collection. After thorough verification of both channels, the results are delivered in .v7cap format.</text>
+<rect x="48" y="187" width="779" height="1506" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1"/>
+<text x="68" y="225" fill="#694893" font-size="25" font-weight="700" text-anchor="start">Windows Host PC</text>
+<text x="807" y="223" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">client.cpp · acquisition.cpp</text>
+<rect x="1000" y="187" width="871" height="1506" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1"/>
+<text x="1020" y="225" fill="#225BB5" font-size="25" font-weight="700" text-anchor="start">FPGA</text>
+<text x="1851" y="223" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">acquisition_top · capture_bank · acquisition_protocol</text>
+<rect x="68" y="254" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="69" y="255" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1"/>
+<text x="87" y="288" fill="#694893" font-size="24" font-weight="700" text-anchor="start">01  Query status</text>
+<text x="87" y="316" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="610.7" lengthAdjust="spacingAndGlyphs">The STATUS parameter allows querying the readiness status of components, their identities, and sampling rates.</text>
+<text x="87" y="342" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="708" lengthAdjust="spacingAndGlyphs">Once the clock, ADC A/B, DDR A/B, and bias circuits A/B are ready, the process can be initiated.</text>
+<rect x="1020" y="254" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="1021" y="255" width="6" height="134" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
+<text x="1039" y="288" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start" textLength="372" lengthAdjust="spacingAndGlyphs">Power on initialization and status reporting</text>
+<text x="1039" y="316" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Configure LMK, AD9625, MCP4726, establish two JESD interfaces, and calibrate MIG.</text>
+<text x="1039" y="342" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="683.11" lengthAdjust="spacingAndGlyphs">V7AQ status packet includes the completion status, collection ID, sample details, and error information.</text>
+<polyline points="438.00,390.00 438.00,432.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="438.00,432.00 432.25,422.62 443.75,422.62" fill="#694893"/>
+<rect x="68" y="432" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="69" y="433" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1"/>
+<text x="87" y="466" fill="#694893" font-size="24" font-weight="700" text-anchor="start" textLength="261.68" lengthAdjust="spacingAndGlyphs">02 Initiating the START process</text>
+<text x="87" y="494" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Send the collection ID, target board, and time T (0–100,000 µs).</text>
+<text x="87" y="520" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="695.13" lengthAdjust="spacingAndGlyphs">If the stored state has not been received yet, send a START request with the same ID and duration.</text>
+<rect x="1020" y="432" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="1021" y="433" width="6" height="134" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
+<text x="1039" y="466" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start" textLength="668.63" lengthAdjust="spacingAndGlyphs">Verification of START → Dual-route ARM → Joint START</text>
+<text x="1039" y="494" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="567.81" lengthAdjust="spacingAndGlyphs">After verifying the target, duration, and readiness status, accept the new collection ID.</text>
+<text x="1039" y="520" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="800" lengthAdjust="spacingAndGlyphs">N = T × 2500, B = T × 3750 (per channel). Both channels will start operating after receiving responses from the ARM.</text>
+<text x="1039" y="546" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Same ID and duration: return active or stored status</text>
+<polyline points="438.00,568.00 438.00,610.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="438.00,610.00 432.25,600.62 443.75,600.62" fill="#694893"/>
+<rect x="68" y="610" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="69" y="611" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1"/>
+<text x="87" y="644" fill="#694893" font-size="24" font-weight="700" text-anchor="start">03  Wait for capture</text>
+<text x="87" y="672" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Poll while busy. Stop on error.</text>
+<text x="87" y="698" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="651.51" lengthAdjust="spacingAndGlyphs">Once the data is stored, and the ID and requested sample count match, the process moves to the reading phase.</text>
+<rect x="1020" y="610" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="1021" y="611" width="6" height="134" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
+<text x="1039" y="644" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">Capture and check DDR writes</text>
+<text x="1039" y="672" fill="#173149" font-size="18" font-weight="400" text-anchor="start">≤16 samples/cycle → CDC FIFO → pack → AXI bursts to two DDR3 banks</text>
+<text x="1039" y="698" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="801" lengthAdjust="spacingAndGlyphs">Wait for both paths to complete, then compare N, B, and error bits. When a match is found, set the state to 2 (already stored).</text>
+<text x="1039" y="724" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="733.68" lengthAdjust="spacingAndGlyphs">The 0 µs window has been successfully captured. Any errors related to links/FIFO or timeouts will be treated as invalid.</text>
+<polyline points="438.00,746.00 438.00,788.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="438.00,788.00 432.25,778.62 443.75,778.62" fill="#694893"/>
+<rect x="68" y="788" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="69" y="789" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1"/>
+<text x="87" y="822" fill="#694893" font-size="24" font-weight="700" text-anchor="start" textLength="347.66" lengthAdjust="spacingAndGlyphs">04 Generate FETCH requests.</text>
+<text x="87" y="850" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Press A or B to sequentially locate the next unrecieved block.</text>
+<text x="87" y="876" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="708.86" lengthAdjust="spacingAndGlyphs">Each request can contain up to 128 consecutive missing blocks. The received blocks are marked with bitmaps.</text>
+<rect x="1020" y="788" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="1021" y="789" width="6" height="134" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
+<text x="1039" y="822" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start" textLength="520.68" lengthAdjust="spacingAndGlyphs">Verify FETCH → Use AXI Reader for data retrieval</text>
+<text x="1039" y="850" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="567.81" lengthAdjust="spacingAndGlyphs">Verifies the stored state, current ID, channel number, and block range.</text>
+<text x="1039" y="876" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="661.95" lengthAdjust="spacingAndGlyphs">Offset = Block Number × 1024. The read length is adjusted to fit within the remaining bytes of the window.</text>
+<text x="1039" y="902" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="707.11" lengthAdjust="spacingAndGlyphs">Each board terminal can accommodate up to 4096 blocks at a time. The host PC uses a strategy of allocating 128 blocks per time.</text>
+<polyline points="438.00,924.00 438.00,966.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="438.00,966.00 432.25,956.62 443.75,956.62" fill="#694893"/>
+<rect x="68" y="966" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="69" y="967" width="6" height="134" rx="3" fill="#694893" stroke="none" stroke-width="1"/>
+<text x="87" y="1000" fill="#694893" font-size="24" font-weight="700" text-anchor="start" textLength="242.96" lengthAdjust="spacingAndGlyphs">05 Receive and verify packets</text>
+<text x="87" y="1028" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="702.22" lengthAdjust="spacingAndGlyphs">The CRC32C value, collection ID, channel number, offset, and length must all match.</text>
+<text x="87" y="1054" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Place by ID. Duplicates must match.</text>
+<rect x="1020" y="966" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="1021" y="967" width="6" height="134" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
+<text x="1039" y="1000" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start" textLength="439.74" lengthAdjust="spacingAndGlyphs">Package the files and send them back via 10Gbps UDP.</text>
+<text x="1039" y="1028" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="703.14" lengthAdjust="spacingAndGlyphs">DDR read FIFO output supports 256 bits of data. The protocol is split into 64-bit packets for transmission.</text>
+<text x="1039" y="1054" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Double buffering links CRC, TX and DDR reads.</text>
+<text x="1039" y="1080" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="678.83" lengthAdjust="spacingAndGlyphs">V7AQ: The first 32 B of the header can be reduced in size, and the remaining payload can be padded to 8 B using zero padding.</text>
+<polyline points="438.00,1102.00 438.00,1144.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="438.00,1144.00 432.25,1134.62 443.75,1134.62" fill="#694893"/>
+<rect x="68" y="1144" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="69" y="1145" width="6" height="134" rx="3" fill="#985514" stroke="none" stroke-width="1"/>
+<text x="87" y="1178" fill="#985514" font-size="24" font-weight="700" text-anchor="start" textLength="319.91" lengthAdjust="spacingAndGlyphs">06 Missing blocks / Completion status</text>
+<text x="87" y="1206" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="615.35" lengthAdjust="spacingAndGlyphs">If there are still missing blocks, request the same window to retrieve the missing portion of the data.</text>
+<text x="87" y="1232" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Report status and RX stats once both channels are complete.</text>
+<rect x="1020" y="1144" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="1021" y="1145" width="6" height="134" rx="3" fill="#985514" stroke="none" stroke-width="1"/>
+<text x="1039" y="1178" fill="#985514" font-size="24" font-weight="700" text-anchor="start" textLength="186" lengthAdjust="spacingAndGlyphs">Reread window</text>
+<text x="1039" y="1206" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Valid FETCH: reread requested block range.</text>
+<text x="1039" y="1232" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="553.08" lengthAdjust="spacingAndGlyphs">Keep the current window in DDR, without re-sampling during the replenishment process.</text>
+<polyline points="438.00,1280.00 438.00,1322.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="438.00,1322.00 432.25,1312.62 443.75,1312.62" fill="#087B73"/>
+<rect x="68" y="1322" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="69" y="1323" width="6" height="134" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
+<text x="87" y="1356" fill="#087B73" font-size="24" font-weight="700" text-anchor="start" textLength="242.96" lengthAdjust="spacingAndGlyphs">07 Show and export the results.</text>
+<text x="87" y="1384" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="679.38" lengthAdjust="spacingAndGlyphs">The GUI provides a preview of each channel every 1 µs. Users can export the raw data for the entire window.</text>
+<text x="87" y="1410" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="583.67" lengthAdjust="spacingAndGlyphs">The file structure consists of a 128 B file header, followed by data of size A and B.</text>
+<rect x="1020" y="1322" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="1021" y="1323" width="6" height="134" rx="3" fill="#516C84" stroke="none" stroke-width="1"/>
+<text x="1039" y="1356" fill="#516C84" font-size="24" font-weight="700" text-anchor="start" textLength="261.95" lengthAdjust="spacingAndGlyphs">Keep the stored state intact.</text>
+<text x="1039" y="1384" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="713.85" lengthAdjust="spacingAndGlyphs">State 2 refers to the currently readable window. The current ID is updated when new data is accepted.</text>
+<text x="1039" y="1410" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Busy flag and capture ID reject stale packets.</text>
+<polyline points="438.00,1458.00 438.00,1500.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="438.00,1500.00 432.25,1490.62 443.75,1490.62" fill="#087B73"/>
+<rect x="68" y="1500" width="739" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="69" y="1501" width="6" height="134" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
+<text x="87" y="1534" fill="#087B73" font-size="24" font-weight="700" text-anchor="start" textLength="281.71" lengthAdjust="spacingAndGlyphs">08 Offline File Rechecking</text>
+<text x="87" y="1562" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="635.14" lengthAdjust="spacingAndGlyphs">The CLI inspect command rereads the values for length, identity, sample count, and CRC.</text>
+<text x="87" y="1588" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="697.5" lengthAdjust="spacingAndGlyphs">The incremental pattern can be checked one by one, with external sinusoidal verification to ensure accurate simulation of the chain.</text>
+<rect x="1020" y="1500" width="831" height="136" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
+<rect x="1021" y="1501" width="6" height="134" rx="3" fill="#A03649" stroke="none" stroke-width="1"/>
+<text x="1039" y="1534" fill="#A03649" font-size="24" font-weight="700" text-anchor="start">Errors and exit</text>
+<text x="1039" y="1562" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="777.88" lengthAdjust="spacingAndGlyphs">An error occurred during data collection at the board end. The STOP button can be used to terminate the ongoing process.</text>
+<text x="1039" y="1588" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="800" lengthAdjust="spacingAndGlyphs">When the host stops, encounters errors, or times out, the results will be marked as incomplete, and not exported as verified data.</text>
+<polyline points="807.00,286.00 1020.00,286.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<polygon points="1020.00,286.00 1010.62,291.75 1010.62,280.25" fill="#694893"/>
+<text x="913" y="274" fill="#694893" font-size="17" font-weight="700" text-anchor="middle">STATUS</text>
+<polyline points="1020.00,334.00 807.00,334.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="807.00,334.00 816.38,328.25 816.38,339.75" fill="#225BB5"/>
+<text x="913" y="322" fill="#225BB5" font-size="17" font-weight="700" text-anchor="middle">Status</text>
+<polyline points="807.00,489.00 1020.00,489.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<polygon points="1020.00,489.00 1010.62,494.75 1010.62,483.25" fill="#694893"/>
+<text x="913" y="477" fill="#694893" font-size="17" font-weight="700" text-anchor="middle">START</text>
+<polyline points="1020.00,680.00 807.00,680.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="807.00,680.00 816.38,674.25 816.38,685.75" fill="#087B73"/>
+<text x="913" y="668" fill="#087B73" font-size="17" font-weight="700" text-anchor="middle">Stored / Errors</text>
+<polyline points="807.00,842.00 1020.00,842.00" fill="none" stroke="#694893" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<polygon points="1020.00,842.00 1010.62,847.75 1010.62,836.25" fill="#694893"/>
+<text x="913" y="830" fill="#694893" font-size="17" font-weight="700" text-anchor="middle">FETCH</text>
+<polyline points="1020.00,1020.00 807.00,1020.00" fill="none" stroke="#985514" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="807.00,1020.00 816.38,1014.25 816.38,1025.75" fill="#985514"/>
+<text x="913" y="1008" fill="#985514" font-size="17" font-weight="700" text-anchor="middle" textLength="80.6" lengthAdjust="spacingAndGlyphs">Data packets</text>
+<polyline points="807.00,1197.00 1020.00,1197.00" fill="none" stroke="#985514" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<polygon points="1020.00,1197.00 1010.62,1202.75 1010.62,1191.25" fill="#985514"/>
+<text x="913" y="1185" fill="#985514" font-size="17" font-weight="700" text-anchor="middle">Retry gaps</text>
+<polyline points="1851.00,1244.00 1860.00,1244.00 1860.00,1056.00 1851.00,1056.00" fill="none" stroke="#985514" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<polygon points="1851.00,1056.00 1860.38,1050.25 1860.38,1061.75" fill="#985514"/>
+<polyline points="1441.00,568.00 1441.00,610.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1441.00,610.00 1435.25,600.62 1446.75,600.62" fill="#225BB5"/>
+<text x="453" y="1307" fill="#087B73" font-size="16" font-weight="700" text-anchor="start">Both ready</text>
+<polyline points="1441.00,924.00 1441.00,966.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1441.00,966.00 1435.25,956.62 1446.75,956.62" fill="#225BB5"/>
+<rect x="68" y="1716" width="1783" height="63" rx="16" fill="#EAF0F6" stroke="none" stroke-width="1"/>
+<text x="88" y="1755" fill="#516C84" font-size="21" font-weight="700" text-anchor="start">State 2: both DDR writes complete. Host completion: both streams received and verified.</text>
+<polyline points="52.00,1799.00 1868.00,1799.00" fill="none" stroke="#CAD9E7" stroke-width="1" stroke-linejoin="round"/>
+<text x="53" y="1825" fill="#4C6479" font-size="16" font-weight="400" text-anchor="start">Sources: top-level FSM, packet protocol, host RX and file I/O</text>
+<text x="1868" y="1825" fill="#4C6479" font-size="16" font-weight="400" text-anchor="end" textLength="474.3" lengthAdjust="spacingAndGlyphs">Horizontal arrows indicate control requests, board status, or data packets.</text>
+</svg>

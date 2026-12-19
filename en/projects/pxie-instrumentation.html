@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Five FPGA designs share a PCIe register interface for analog input, analog output, digital input, digital output and a combined PWM/RS485 board." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>PXIe Measurement and Control · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/pxie-instrumentation.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/pxie-instrumentation.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#projects" title="Return to the FPGA portfolio page."><span aria-hidden="true">←</span> <span class="return-name">FPGA</span></a>
+<p class="project-type">Modular instrumentation</p>
+<h1>PXIe Measurement and Control</h1>
+<p class="detail-intro">I delivered five Kintex-7 designs for this PXIe system. Analog input, analog output, digital input and digital output each have a dedicated board. A fifth board combines PWM and RS485. All five share a common host register interface.</p>
+<dl class="fact-grid">
+<div><dt>Deliver the project on time.</dt><dd>5 items</dd></div>
+<div><dt>FPGA</dt><dd>Kintex-7</dd></div>
+<div><dt>Host interface</dt><dd>PCIe Gen2 ×4</dd></div>
+<div><dt>Control pathways</dt><dd>32-bit registers</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article">
+<nav aria-label="Chapter on this page" class="article-nav"><a href="ac7k325.html">Introduction to the Kintex-7 Core Board →</a><a href="#architecture">Shared PCIe interface and board logic</a><a href="#boards">Five delivered designs</a><a href="#schematics">PCB schematic</a><a href="#flow">Acquisition, protection and communication</a><a href="#validation">Bench Tests and Results</a><a href="#schematic-pdf">Full PDF</a></nav>
+<section aria-labelledby="heading-architecture" class="detail-section" id="architecture">
+<div class="prose">
+<h2 id="heading-architecture">Shared PCIe interface and board logic</h2>
+<p>The board uses XDMA to connect to the PXIe host. The AXI-Lite transactions conducted by the host are converted into 32-bit register access via the AXI BRAM Controller. Each application process performs decoding of requests, maintenance of control values, retrieval of status information, or transmission/ reception of data via the FIFO mechanism.</p>
+<p>The structure used for host access remains the same. For details on the specific functions of each board, please refer to the table below.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Diagram showing the structure of the public PCIe architecture and the five delivery components. View the full diagram in a new window." class="figure-link" href="../assets/pxie-instrumentation-architecture-public.svg?v=3" rel="noopener" target="_blank">
+<img alt="Diagram of the public PCIe architecture and the five delivery components" decoding="async" height="2208" loading="lazy" src="../assets/pxie-instrumentation-architecture-public.svg?v=3" width="2880"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Diagram of the public PCIe architecture and the five delivery components</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-boards" class="detail-section" id="boards">
+<div class="prose">
+<h2 id="heading-boards">Five delivered designs</h2>
+<table class="spec-table"><caption class="sr-only">PXIe delivery engineering and its main functions</caption><thead><tr><th scope="col">Card engineering</th><th scope="col">Main functions</th></tr></thead><tbody>
+<tr><th scope="row">Analog input</th><td>The ADS127L18 supports eight-channel synchronous data acquisition, allowing signed samples and status information to be transmitted to the host device.</td></tr>
+<tr><th scope="row">Analog output</th><td>AD5676R offers eight 16-bit outputs, supporting DC settings and preset waveforms.</td></tr>
+<tr><th scope="row">Digital input</th><td>32 parallel inputs and one dry contact status reading.</td></tr>
+<tr><th scope="row">Digital output</th><td>32 output channels. Faults are latched and disabled per channel. Additionally, two delay signals are provided for timely response.</td></tr>
+<tr><th scope="row">Mixed communication board</th><td>The eight-channel PWM can have its frequency, duty cycle, and phase individually configured. The three half-duplex RS485 channels each manage their own receive/send FIFOs and direction switching capabilities.</td></tr>
+</tbody></table>
+</div>
+</section>
+<section aria-labelledby="heading-schematics" class="detail-section" id="schematics">
+<div class="prose"><h2 id="heading-schematics">Carrier schematics · Field interfaces on three boards</h2></div>
+<div class="prose"><p>The five FPGA circuits share the same set of host register access methods. Below, we will examine the circuits of three different boards. We will see how register writes affect the analog outputs, how the states of external switches can be read back, and how PWM signals and serial communication signals are connected to external devices.</p></div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="PXIe-A5676 Analog Output Board · Page 4. View high-resolution images in a new window." class="figure-link" href="../../assets/fpga-schematics/pxie-dac.png" rel="noopener" target="_blank">
+<img alt="PXIe-A5676 Analog Output Board · Page 4" decoding="async" height="651" loading="lazy" src="../../assets/fpga-schematics/pxie-dac.webp" width="899"/>
+<span aria-hidden="true">View high-resolution images ↗</span>
+</a>
+<figcaption>PXIe-A5676 Analog Output Board · Page 4. The FPGA sends signals to the AD5676R via DA_SYNC, DA_SCLK, and DA_SDI. The eight output channels on the right side of the diagram correspond to those that can be configured individually.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="PXIe-D3201 Digital Input Board · Page 2. View high-resolution images in a new window." class="figure-link" href="../../assets/fpga-schematics/pxie-din.png" rel="noopener" target="_blank">
+<img alt="PXIe-D3201 Digital Input Board · Page 2" decoding="async" height="526" loading="lazy" src="../../assets/fpga-schematics/pxie-din.webp" width="900"/>
+<span aria-hidden="true">View high-resolution images ↗</span>
+</a>
+<figcaption>PXIe-D3201 Digital Input Board · Page 2. The two inputs in the diagram pass through current-limiting resistors and CT817C optocouplers, before being converted to 3.3V logic levels. The FPGA aggregates the states of 32 inputs for processing by the host device.</figcaption>
+</figure>
+</div>
+<div class="prose"><p>The PXIe-C2342 hybrid communication board supports eight PWM channels, each of which can have its frequency, duty cycle, and phase individually adjusted. Three half-duplex RS485 interfaces each manage their own receive/send FIFO buffers and direction switching capabilities. In the figure below, the isolation circuits for the first four PWM channels and the receive/send circuitry for the first RS485 interface are shown respectively.</p></div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="PXIe-C2342 · Page 3. PWM digital isolation. View high-resolution images in a new window." class="figure-link" href="../../assets/fpga-schematics/pxie-pwm.png" rel="noopener" target="_blank">
+<img alt="PXIe-C2342 · Page 3, PWM Digital Isolation" decoding="async" height="800" loading="lazy" src="../../assets/fpga-schematics/pxie-pwm.webp" width="899"/>
+<span aria-hidden="true">View high-resolution images ↗</span>
+</a>
+<figcaption>PXIe-C2342 · Page 3: PWM digital isolation. Each ISO7720 module can handle two PWM signals. The left side of the module connects to the 3.3V signals of the FPGA, while the right side connects to the output stage.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="PXIe-C2342 · Page 5, first serial port. View high-resolution images in a new window." class="figure-link" href="../../assets/fpga-schematics/pxie-rs485.png" rel="noopener" target="_blank">
+<img alt="PXIe-C2342 · Page 5, first serial port" decoding="async" height="230" loading="lazy" src="../../assets/fpga-schematics/pxie-rs485.webp" width="900"/>
+<span aria-hidden="true">View high-resolution images ↗</span>
+</a>
+<figcaption>PXIe-C2342 · Page 5, first serial port. The schematic indicates the use of RS485 and RS422 interfaces. In this project, half-duplex RS485 is utilized, and the transmission state machine controls both sending and receiving operations.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="heading-flow" class="detail-section" id="flow">
+<div class="prose">
+<h2 id="heading-flow">Acquisition, protection and communication</h2>
+<p>Analog signal acquisition separates the channel sampling clock from the system clock using an asynchronous FIFO. The output board updates the DAC based on each channel individually. The digital output board independently processes any fault reports received from each channel. After a fault is detected, the corresponding channel is disabled until the fault is resolved and a clear request is received. Both channel readiness signals use a 100 MHz counter; they are set at 10 seconds and 12 seconds after the timing starts, respectively.</p>
+<p>The frequency update of PWM will re-establish the common phase reference. The RS485 transmission and reception processes are decoupled from the PCIe access domain through an asynchronous FIFO. The transmission state machine is responsible for handling the half-duplex direction switching.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Detailed flowcharts for PXIe host transactions, analog and digital signal processing, as well as serial communication functions. View full sizes in a new window." class="figure-link" href="../assets/pxie-instrumentation-flow-public.svg?v=3" rel="noopener" target="_blank">
+<img alt="Detailed flowcharts for PXIe host transactions, analog and digital signal processing, as well as serial communication functions." decoding="async" height="2568" loading="lazy" src="../assets/pxie-instrumentation-flow-public.svg?v=3" width="3360"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Detailed flowcharts for PXIe host transactions, analog and digital signal processing, as well as serial communication functions.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-validation" class="detail-section" id="validation">
+<div class="prose">
+<h2 id="heading-validation">Bench Tests and Results</h2>
+<p>I first captured the clock signal and other data through the peripheral interfaces. Then, I compared the values in the registers with those in the system clock domain. The waveforms below were obtained from the original ILA files using Vivado 2019.2 for offline playback. Each diagram represents results from different debugging sessions. The annotations indicate the specific locations in the module diagrams and board design files where the data was captured.</p>
+</div>
+<dl class="fact-grid">
+<div><dt>ADC frame review</dt><dd>10/10, unanimous</dd></div>
+<div><dt>Number of clocks per frame</dt><dd>32</dd></div>
+<div><dt>Complete DAC frame</dt><dd>4 frames</dd></div>
+<div><dt>Digital input width</dt><dd>32 bits</dd></div>
+</dl>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">01 Analog Inputs · Converting Serial Data into a Frame of Data</h3>
+<p>The ADS127L18 has separate clocks for its configuration ports and sampling outputs. During debugging, I place the chip select signal, start signal, local clock DCLK, data lines, and receive registers in the same window. In the diagram, both the chip select and start signals remain at high levels, while DCLK continues to flip. The receive logic sets the data_ready signal whenever 32 bits are received.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/pxie-validation/pxFrame-panel.png" rel="noopener" target="_blank">
+<img alt="ADS127L18 module integration testing completed. The yellow cursor is located at point 1,853. The serial input probe p_1_in corresponds to DOUT[6], which is used in the received data processing logic. The latched data value is 0x87000066." height="410" loading="lazy" src="../../assets/pxie-validation/pxFrame-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>ADS127L18 module integration testing completed. The yellow cursor is located at point 1,853. The serial input probe p_1_in corresponds to DOUT[6], which is used in the received data processing logic. The latched data value is 0x87000066.</figcaption>
+</figure>
+<div class="prose">
+<p><strong>Perform bit-by-bit verification of the received results.</strong> Among the 8,192 ILA sampling points, the signal at “data_ready” reached a high level 11 times, resulting in 10 consecutive intervals. Within each interval, I read the data bits based on the rising edges of the DCLK signal. The bits received first were placed in the higher position, and then compared with the 32-bit word stored in the FPGA at the end of that frame. All 10 frames contained 32 such rising edges, and the reassembly results were consistent across all frames.</p>
+</div>
+<table class="spec-table" style="margin-bottom:1.25rem">
+<thead><tr><th scope="col">Ready along index</th><th scope="col">Comparing the data obtained from the serial line reconstruction with the values in the registers</th></tr></thead>
+<tbody>
+<tr><th scope="row">290 → 1,072</th><td>0x87000065, consistent with the latch value.</td></tr>
+<tr><th scope="row">1,072 → 1,853</th><td>0x87000066, which matches the value read by the yellow cursor in the image.</td></tr>
+<tr><th scope="row">1,853 → 2,634</th><td>0x87000068, consistent with the latch value.</td></tr>
+</tbody>
+</table>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">02 Analog Inputs · Multi-channel data across different clock domains</h3>
+<p>After the serial reception is completed successfully, the next step is to ensure that the host side can read the complete data words. In this design, asynchronous FIFO’s are configured for each channel. In the local clock domain, “data_ready” is used as the write enable signal. The system side retrieves the data from the 100 MHz clock domain. The following figure shows the registers numbered 1 to 7 being captured.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/pxie-validation/px139-panel.png" rel="noopener" target="_blank">
+<img alt="Joint debugging of multi-channel ADC modules: At indices 1,437 and 2,219, all seven 32-bit data words in the diagram exhibit changes in the same sampling index." height="445" loading="lazy" src="../../assets/pxie-validation/px139-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Joint debugging of multi-channel ADC modules: At indices 1,437 and 2,219, all seven 32-bit data words in the diagram exhibit changes in the same sampling index.</figcaption>
+</figure>
+<div class="prose">
+<p>Taking the first line, sys_ad_data1, as an example, we can see that at index 1,436, the value is 0x09F8DDF2. The next value is updated to 0x09F8DDE4, and at index 2,219, it becomes 0x09F8DDEC. A horizontal comparison reveals that the data remains stable between these two updates. Vertical comparison also confirms that all updates occur at the same position in the data structure. What is shown here is the original data word, including any status bits that may be present.</p>
+</div>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">03 Analog Output · Decoding and DAC Writing Timing</h3>
+<p>The AD5676R has an eight-channel output interface that utilizes the SPI bus for communication. I use a low-level signal from the SYNC pin to mark the beginning of each frame, and then read the MOSI pins at the falling edge of the SCLK signal. Each frame consists of 24 bits, which are arranged in the order: 4 bits for commands, 4 bits for addresses, and 16 bits for data.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/pxie-validation/px137-panel.png" rel="noopener" target="_blank">
+<img alt="In the AD5676R module integration process, it can be seen from index 524 to 1,004 that all data is written successfully during one operation. The first three lines represent the chip selection signal, clock signal, and serial data respectively. At the bottom, there is an internal sine wave source." height="332" loading="lazy" src="../../assets/pxie-validation/px137-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>In the AD5676R module integration process, it can be seen from index 524 to 1,004 that all data is written successfully during one operation. The first three lines represent the chip selection signal, clock signal, and serial data respectively. At the bottom, there is an internal sine wave source.</figcaption>
+</figure>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../assets/pxie-validation/spi-frame.svg" rel="noopener" target="_blank">
+<img alt="In the same ILA offline decoding example, the selected SPI frame is displayed bit by bit in the above image. The following image shows a segment of the sine wave data, with the code values ranging from 98 to 134. The entire 2,048-point record is displayed here." height="464" loading="lazy" src="../assets/pxie-validation/spi-frame.svg" style="height:auto" width="1080"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>In the same ILA offline decoding example, the selected SPI frame is displayed bit by bit in the above image. The following image shows a segment of the sine wave data, with the code values ranging from 98 to 134. The entire 2,048-point record is displayed here.</figcaption>
+</figure>
+<table class="spec-table" style="margin-bottom:1.25rem">
+<thead><tr><th scope="col">Frame start point</th><th scope="col">Commands, channels, and data extracted from MOSI signals</th></tr></thead>
+<tbody>
+<tr><th scope="row">24</th><td>0x370000: Command 0x3, channel 7, data 0x0000.</td></tr>
+<tr><th scope="row">524</th><td>0x303FFF: Command 0x3, channel 0, data 0x3FFF.</td></tr>
+<tr><th scope="row">1,024</th><td>0x313FFF: Command 0x3, channel 1, data 0x3FFF.</td></tr>
+<tr><th scope="row">1,524</th><td>0x325FFF: Command 0x3, channel 2, data 0x5FFF.</td></tr>
+</tbody>
+</table>
+<div class="prose">
+<p>The starting points of the four frames are spaced apart by 500 ILA samples. The addresses range from 7 to 0, and then sequentially to 1 and 2. The data written to channels 0 and 1 is the same, with just a single bit difference in the address. This arrangement is suitable for verifying the boundary between addresses and data in the shift registers. The internal sine wave source and the values written via SPI are monitored separately; the latter depends on the output mode selected by each channel.</p>
+</div>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">04 Digital Inputs · From Pin Positioning to Reading Back</h3>
+<p>The 32-bit input is packed into a single word, with the least significant bit being numbered 0. During the verification of channel mapping, I first determine which bit has changed on the pin level, and then reconstruct the entire input word using the appropriate bit weights.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/pxie-validation/px142-panel.png" rel="noopener" target="_blank">
+<img alt="Digital input module integration testing: Index 1,024 has been adjusted, with the 31st bit changing from 1 to 0. The three adjacent bits and the dry contact signal remain at a high level." height="375" loading="lazy" src="../../assets/pxie-validation/px142-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Digital input module integration testing: Index 1,024 has been adjusted, with the 31st bit changing from 1 to 0. The three adjacent bits and the dry contact signal remain at a high level.</figcaption>
+</figure>
+<div class="prose">
+<p>Checked each of the 32 bits line by line. The value of the word changed from 0xFFFFFFFF to 0x7FFFFFFF. XORing the two values gives 0x80000000. Only the most significant bit changed.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/pxie-validation/px138-panel.png" rel="noopener" target="_blank">
+<img alt="Digital input PCIe design · In a separate capture, rd_data_reflection1 held 0xFFFFFFFB, with bit 2 low." height="225" loading="lazy" src="../../assets/pxie-validation/px138-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>Digital input PCIe design · In a separate capture, rd_data_reflection1 held 0xFFFFFFFB, with bit 2 low.</figcaption>
+</figure>
+<div class="prose">
+<p>On the top layer of the chip, the signal_in signal is directly connected to this read-back data bit. The lower four bits of 0xFFFFFFFB, from bit 3 to bit 0, are 1011 respectively. Bit 2 is set to 0. This example demonstrates how to reverse-engineer the corresponding input signal from a hexadecimal number.</p>
+</div>
+<div class="prose">
+<h3 style="margin:1.8rem 0 .8rem">05 Mixed Communication Board · PWM Pins and Serial Port Receiving Status</h3>
+<p>The mixed communication board can simultaneously drive eight PWM channels, as well as manage three half-duplex RS485 interfaces. Below, we provide the debugging records from the module integration process. These records help us verify the order of output bits and the conditions under which data is read from the receive FIFO.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/pxie-validation/px134-panel.png" rel="noopener" target="_blank">
+<img alt="PWM module integration testing: The eight bits from top to bottom correspond to positions 0 to 7. Positions 3 and 7 are set to low, while the rest are set to high. Together, these bits form the value 0x77." height="485" loading="lazy" src="../../assets/pxie-validation/px134-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>PWM module integration testing: The eight bits from top to bottom correspond to positions 0 to 7. Positions 3 and 7 are set to low, while the rest are set to high. Together, these bits form the value 0x77.</figcaption>
+</figure>
+<div class="prose">
+<p>This 2,048-point record stores various amplitude combinations. When referring to the output pins, it’s necessary to confirm the corresponding relationships based on the bit numbers. To measure frequencies and duty cycles, it’s important to see the entire cycle within the same window.</p>
+</div>
+<figure class="figure figure-image" style="margin-bottom:1.25rem">
+<a class="figure-link" href="../../assets/pxie-validation/px140-panel.png" rel="noopener" target="_blank">
+<img alt="RS485 receive FIFO module integration testing. The data value is 0xAB, read enable flag rx_rd is set to 0, and the empty flag rx_empty is set to 1." height="300" loading="lazy" src="../../assets/pxie-validation/px140-panel.png" style="height:auto" width="2010"/>
+<span aria-hidden="true">View full size ↗</span>
+</a>
+<figcaption>RS485 receive FIFO module integration testing. The data value is 0xAB, read enable flag rx_rd is set to 0, and the empty flag rx_empty is set to 1.</figcaption>
+</figure>
+<div class="prose">
+<p><strong>How can we determine whether a word file can be read properly?</strong> When there are values on the data line, it’s also necessary to check whether the FIFO is empty. In the diagram, 0xAB represents the value held by the data port; currently, there are no readable bytes available. In the CSV file exported from the ILA, the data port value is 0x12, and the empty flag is also set to 1. The read capability is 0. The host should first check the empty flag of the corresponding serial port before attempting to read data.</p>
+<p>The early UART command parsing module still retained a snapshot of 1,024 ILA points. The command register is set to 0x33, and the state machine is in the WAIT1 state. According to the state transition logic of this module, the command register will only be updated and the system will enter the sending preparation state when valid commands are received.</p>
+</div>
+</section>
+<section aria-labelledby="heading-pdf" class="detail-section" id="schematic-pdf">
+<div class="prose"><h2 id="heading-pdf">Full Schematic PDF</h2></div>
+<div class="hero-actions">
+<a class="button button-dark" href="../../assets/fpga-schematics/pxie-analog-output.pdf" rel="noopener" target="_blank">View PDF document about Analog Output Board (11 pages). <span aria-hidden="true">↗</span></a>
+<a class="button button-dark" href="../../assets/fpga-schematics/pxie-digital-input.pdf" rel="noopener" target="_blank">View PDF document about Digital Input Board (9 pages). <span aria-hidden="true">↗</span></a>
+<a class="button button-dark" href="../../assets/fpga-schematics/pxie-communication.pdf" rel="noopener" target="_blank">View PDF document on hybrid communication boards (12 pages). <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>Please indicate the features, interfaces, or application scenarios that you are interested in. <span class="contact-note">When leaving comments in the GitHub discussion area, please include the name of your project.</span></p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

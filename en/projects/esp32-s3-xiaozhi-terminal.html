@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="A custom carrier integrates the ESP32-S3 module, microphone, TFT and speaker for Xiaozhi conversations and local wake-word detection." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>ESP32-S3 Xiaozhi Voice Terminal · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<style>
+    .mail-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; list-style: none; margin: 0; padding: 1.25rem; background: #f3f7f6; }
+    .mail-flow li { position: relative; border: 1px solid var(--line); border-radius: 9px; padding: 1rem; background: white; color: #324958; font-size: .92rem; }
+    .mail-flow strong { display: block; color: var(--accent); margin-bottom: .4rem; }
+    .mail-flow li + li::before { content: "→"; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); width: 2rem; text-align: center; font-size: 1.2rem; color: var(--accent); }
+    @media (max-width: 900px) {
+      .mail-flow { grid-template-columns: 1fr; }
+      .mail-flow li + li::before { content: "↓"; left: 50%; top: -1rem; transform: translate(-50%, -50%); }
+    }
+  </style>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/esp32-s3-xiaozhi-terminal.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/esp32-s3-xiaozhi-terminal.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#esp32-projects" title="Return to the ESP32 portfolio."><span aria-hidden="true">←</span> <span class="return-name">ESP32</span></a>
+<h1>ESP32-S3 Xiaozhi Voice Terminal</h1>
+<p class="detail-intro">I designed a carrier for an off-the-shelf ESP32-S3 module, microphone, TFT and speaker in one printed enclosure. Hold PTT to speak. The reply plays through the speaker and appears on the TFT.</p>
+<dl class="fact-grid">
+<div><dt>Core board</dt><dd>ESP32-S3 N16R8</dd></div>
+<div><dt>Interaction</dt><dd>PTT · Local Wakeup</dd></div>
+<div><dt>screen</dt><dd>ST7735S · 128 × 160</dd></div>
+<div><dt>Dialogue connection</dt><dd>Wi-Fi · WebSocket</dd></div>
+</dl>
+<div class="hero-actions">
+<a class="button button-dark" href="https://github.com/yancheng-wen/esp32-s3-xiaozhi-terminal">View GitHub repository <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div>
+<article class="wrap article board-article">
+<nav aria-label="Chapter on this page" class="article-nav">
+<a href="#architecture">Voice Communication and Response Process</a>
+<a href="#mail">MCP Email Service</a>
+<a href="#deployment">Peripheral Expansion and LAN Control</a>
+<a href="#board-design">Schematic and PCB</a>
+<a href="#enclosure-design">3D-Printed Enclosure</a>
+<a href="#gallery">Hardware Photos</a>
+</nav>
+<section aria-labelledby="architecture-title" class="detail-section" id="architecture">
+<div class="prose">
+<h2 id="architecture-title">From push-to-talk to audio playback</h2>
+<p>The carrier board uses MCP23017 chips to expand the number of buttons and indicator lights. When the PTT button is pressed, the INMP441 captures the sound using I²S technology. The firmware converts the audio into Opus format, then sends it to the transmission queue. From there, the audio is sent via encrypted WebSocket to the Xiaoice official service.</p>
+<p>The response voice is decoded at the board’s end, and then driven by the MAX98357A amplifier to the speaker. Text messages are displayed on the TFT screen and can be navigated through by paging. WakeNet enables local wake-up on the device, and the firmware also handles situations where calls are interrupted during continuous communication or when PTT commands are activated.</p>
+</div>
+<figure class="figure">
+<a aria-label="View the high-quality flow diagram in a new window." class="figure-link" href="../assets/esp32/s3-architecture.svg?v=3" rel="noopener" target="_blank">
+<img alt="Flowchart showing the process of using the buttons on the ESP32-S3 board, I²S microphone, and distinguishing between device-side conversations and those transmitted via official services." decoding="async" height="1030" src="../assets/esp32/s3-architecture.svg?v=3" width="1640"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>The device handles wake-up, audio coding and display. The Xiaozhi service handles speech recognition and replies.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="mail-title" class="detail-section" id="mail">
+<div class="prose">
+<h2 id="mail-title">MCP Email Service</h2>
+<p>For example, when I say “Send an email to Xiao Wang, informing him that the connection between the devices has been established”, Xiaozhi will first draft the email. I can check the recipient, subject, and body of the email on the terminal’s TFT interface or within the local network. After that, I can simply add a line saying “Sent”.</p>
+<p>I deployed the email service on Windows computers within the same local network. The Python program receives tool calls through the official MCP access point provided by Xiaozhi. It uses the local address book to match names or aliases with the required information. The computer communicates with the terminal using its device ID and pairing key, while the email authorization code is stored on the computer side.</p>
+</div>
+<figure class="figure">
+<ol aria-label="Voice mail processing workflow" class="mail-flow">
+<li><strong>01 Voice Input</strong> ESP32-S3 has been used to capture voice commands. Xiaozhi then recognizes the request to write a letter and triggers the email sending process.</li>
+<li><strong>02 Generate a draft</strong> The computer will match the contact information, and the draft will be saved. When taking photos as required, please attach the JPEG file sent by the terminal to this draft.</li>
+<li><strong>03 Verify and confirm the results.</strong> The terminal displays a draft. When the user confirms in a separate turn, the device checks the confirmation phrase and the draft version.</li>
+<li><strong>04 Send email</strong> The computer sends the confirmed text and attachments via QQ email’s SMTP service. No photos are taken during the sending process.</li>
+</ol>
+<figcaption>After modifying the draft version, retaking the photo, or removing the image, the previous confirmation becomes invalid. It’s necessary to recheck and confirm everything again. If the capture attempt fails, the service will report an error, and no text-only email will be sent automatically.</figcaption>
+</figure>
+<div class="prose">
+<p>The integration of the text email functionality has been completed. The photo attachment is already implemented in the source code. However, the current version still needs to be tested again to ensure that emails with photos can be successfully sent.</p>
+<div class="hero-actions">
+<a class="back-link" href="https://github.com/yancheng-wen/esp32-s3-xiaozhi-terminal/tree/main/mcp_mail">Email service source code and deployment instructions ↗</a>
+<a class="back-link" href="https://github.com/yancheng-wen/esp32-s3-xiaozhi-terminal/blob/main/firmware/main/mail_bridge.c">Source code for the terminal email interface ↗</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="deployment-title" class="detail-section" id="deployment">
+<div class="prose">
+<h2 id="deployment-title">Peripheral Expansion and LAN Control</h2>
+<p>I have designed four layers of circuit boards for both the core board and peripheral devices. The printed circuit board is designed to be detachable. The upper cover includes openings for displays, microphones, and buttons. The speaker is mounted on the upper cover, and power supply and camera connections can be made to the side of the cover.</p>
+<ul class="board-flow">
+<li><strong>Keys and indicator lights</strong> The carrier board uses MCP23017 chips to expand its input/output capabilities. It can read the state of the buttons and control the lighting effects.</li>
+<li><strong>Voice-controlled lighting system</strong> Xiaozhi uses an onboard MCP tool to change the RGB LED color, brightness and animation speed.</li>
+<li><strong>Camera</strong> The USB-A port allows for the connection of UVC cameras. It supports real-time previewing and capturing individual frames. Even when the preview function is turned off, the email service can still temporarily activate the camera as requested, and resume the original preview mode once the capture is completed.</li>
+<li><strong>Local area network web pages</strong> After the device is connected to Wi-Fi and successfully bound to Xiaozhi, browsers within the same network segment can monitor the device’s status, control lighting functions, engage in text conversations, and check email drafts.</li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="board-design-title" class="detail-section esp32-design-boards" id="board-design">
+<div class="prose"><h2 id="board-design-title">Schematic and PCB</h2></div>
+<div class="esp32-design-board">
+<div class="prose">
+<h3>ESP32-S3 Voice Terminal Board</h3>
+<p>The carrier connects the core board to the audio, display and button circuits. The two schematic sheets cover power, core board connections and peripherals.</p>
+<a class="button button-dark board-download" href="../../assets/esp32/design/s3-base/schematic.pdf" rel="noopener" target="_blank">Open the PDF file containing the complete schematic. <span aria-hidden="true">↗</span></a>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="ESP32-S3 carrier 2D layout and routing, open full image in a new tab" class="figure-link native-preview" href="../../assets/esp32/design/s3-base/pcb-2d.png" rel="noopener" target="_blank">
+<img alt="2D layout and wiring diagram of the ESP32-S3 voice terminal board" decoding="async" height="915" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/design/s3-base/pcb-2d.768.webp" srcset="../../assets/previews/esp32/design/s3-base/pcb-2d.768.webp 768w, ../../assets/previews/esp32/design/s3-base/pcb-2d.1024.webp 1024w" width="1109"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform’s native 2D drawing interface.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="ESP32-S3 voice terminal board in 3D view. Click to view the original image in a new window." class="figure-link native-preview" href="../../assets/esp32/design/s3-base/pcb-3d.png" rel="noopener" target="_blank">
+<img alt="3D view of the ESP32-S3 voice terminal board" decoding="async" height="1782" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/design/s3-base/pcb-3d.768.webp" srcset="../../assets/previews/esp32/design/s3-base/pcb-3d.768.webp 768w, ../../assets/previews/esp32/design/s3-base/pcb-3d.1024.webp 1024w" width="2160"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>EasyEDA platform’s native 3D visualization interface.</figcaption>
+</figure>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="ESP32-S3 Voice Terminal Board's Page 1 · Power Supply and Core Board. View original image in a new window." class="figure-link" href="../../assets/esp32/design/s3-base/schematic-1.png" rel="noopener" target="_blank">
+<img alt="ESP32-S3 Voice Terminal Board - Page 1 · Power Supply and Core Board Components" decoding="async" height="1701" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/design/s3-base/schematic-1.768.webp" srcset="../../assets/previews/esp32/design/s3-base/schematic-1.768.webp 768w, ../../assets/previews/esp32/design/s3-base/schematic-1.1024.webp 1024w" width="2400"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Page 1 · Power Supply and Core Board.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="ESP32-S3 Voice Terminal Board, Page 2: TFT display, audio components, cameras, and buttons. View the original page in a new window." class="figure-link" href="../../assets/esp32/design/s3-base/schematic-2.png" rel="noopener" target="_blank">
+<img alt="Page 2 of the ESP32-S3 voice terminal board specifications: TFT display, audio components, camera, and buttons." decoding="async" height="1701" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/design/s3-base/schematic-2.768.webp" srcset="../../assets/previews/esp32/design/s3-base/schematic-2.768.webp 768w, ../../assets/previews/esp32/design/s3-base/schematic-2.1024.webp 1024w" width="2400"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Page 2 · TFT, audio, cameras, and buttons.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section aria-labelledby="enclosure-design-title" class="detail-section esp32-panel-enclosure" id="enclosure-design">
+<div class="prose">
+<h2 id="enclosure-design-title">3D-Printed Enclosure</h2>
+<p>The v9 upper cover retains openings for the screen, microphone, speakers, buttons, and indicator lights. A disassembly view reveals the locations where the circuit board, peripherals, and fasteners are mounted.</p>
+</div>
+<div class="board-figures">
+<figure class="figure">
+<a aria-label="View the assembly diagram of the Xiaozhi voice terminal housing. Click to open the original image in a new window." class="figure-link" href="../../assets/esp32/design/s3-case/assembled.png" rel="noopener" target="_blank">
+<img alt="Assembly view of the Xiaozhi voice terminal housing" decoding="async" height="1170" loading="lazy" src="../../assets/esp32/design/s3-case/assembled.png" width="1400"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Export the rendered v9 assembly diagram in the original Fusion STL format.</figcaption>
+</figure>
+<figure class="figure">
+<a aria-label="This is an exploded view of the Xiaozhi voice terminal's casing. To view the original image, please open a new window." class="figure-link" href="../../assets/esp32/design/s3-case/exploded.png" rel="noopener" target="_blank">
+<img alt="Detailed view of the shell of the Xiaozhi voice terminal" decoding="async" height="1170" loading="lazy" src="../../assets/esp32/design/s3-case/exploded.png" width="1400"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>The exploded view of the upper and lower shells of v9. The colored components serve as reference for assembly purposes.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="gallery-title" class="detail-section" id="gallery">
+<div class="prose"><h2 id="gallery-title">Hardware Photos</h2></div>
+<div class="esp32-gallery">
+<figure class="figure">
+<a class="figure-link studio-photo" href="../../assets/esp32/s3-case.webp?v=3" rel="noopener" target="_blank">
+<img alt="The ESP32-S3 terminal is equipped with a black printing cover, allowing us to see the speaker, screen window, circular microphone, and button openings." decoding="async" height="1448" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/s3-case.768.webp" srcset="../../assets/previews/esp32/s3-case.768.webp 768w, ../../assets/previews/esp32/s3-case.1024.webp 1024w" width="1086"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>The upper cover is in place; the speakers are firmly attached to the housing.</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-link studio-photo" href="../../assets/esp32/s3-carrier.webp?v=3" rel="noopener" target="_blank">
+<img alt="After removing the upper cover, we can see the green carrier board, the ESP32-S3 core board, the TFT screen, the microphone, and the amplifier module." decoding="async" height="1445" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/s3-carrier.768.webp" srcset="../../assets/previews/esp32/s3-carrier.768.webp 768w, ../../assets/previews/esp32/s3-carrier.1024.webp 1024w" width="1088"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>Details regarding the assembly of the carrier board. The core board, microphone, TFT, and amplifier are all mounted on the same carrier plate.</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-link studio-photo" href="../../assets/esp32/s3-wifi.webp?v=3" rel="noopener" target="_blank">
+<img alt="After powering on, the TFT screen will display that Wi-Fi is connected, and the device is currently checking the status of Xiaozhi." decoding="async" height="1445" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/s3-wifi.768.webp" srcset="../../assets/previews/esp32/s3-wifi.768.webp 768w, ../../assets/previews/esp32/s3-wifi.1024.webp 1024w" width="1088"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>After connecting to the network, the TFT indicates that Wi-Fi has been connected, and it also checks the status of the devices.</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-link studio-photo" href="../../assets/esp32/s3-connected.webp?v=3" rel="noopener" target="_blank">
+<img alt="The terminal's color screen displays an indication that Xiaozhi has successfully connected, along with instructions for using the PTT function." decoding="async" height="1445" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1180px) calc(50vw - 36px), 580px" src="../../assets/previews/esp32/s3-connected.768.webp" srcset="../../assets/previews/esp32/s3-connected.768.webp 768w, ../../assets/previews/esp32/s3-connected.1024.webp 1024w" width="1088"/>
+<span>View full size ↗</span>
+</a>
+<figcaption>Once connected to Xiaozhi, the TFT shows how to hold to talk, release and interrupt playback.</figcaption>
+</figure>
+</div>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>We welcome discussions regarding the hardware design, assembly, and firmware implementation of this device.</p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="I built this Windows utility to control a RIGOL DG4062 during board and oscilloscope tests. One window manages the waveform parameters and output states of CH1 and CH2." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>DG4062 Signal Generator Control · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/rigol-dg4062-control.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/rigol-dg4062-control.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a aria-current="true" href="../index.html#debug-tools">Lab Tools</a>
+<a href="../index.html#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#debug-tools" title="Return to the auxiliary debugging tool."><span aria-hidden="true">←</span> <span class="return-name">Lab Tools</span></a>
+<h1>DG4062 Signal Generator Control</h1>
+<p class="detail-intro">I built this Windows utility to control a RIGOL DG4062 during board and oscilloscope tests. One window manages the waveform parameters and output states of CH1 and CH2.</p>
+<dl class="fact-grid">
+<div><dt>Actual system integration and debugging</dt><dd>RIGOL DG4062</dd></div>
+<div><dt>Control interface</dt><dd>USB DEVICE · SCPI</dd></div>
+<div><dt>Connection dependencies</dt><dd>NI-VISA supports 64-bit operations.</dd></div>
+<div><dt>Desktop platforms</dt><dd>Windows x64</dd></div>
+</dl>
+<div class="hero-actions">
+<a class="button button-dark" href="https://github.com/yancheng-wen/rigol-dg4062-control/releases/latest/download/DG4062Control-Windows-x64.zip">Download the Windows 64-bit version. <span aria-hidden="true">↓</span></a>
+<a class="back-link" href="https://github.com/yancheng-wen/rigol-dg4062-control">Check the GitHub open-source repository. <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div>
+<article class="wrap article board-article">
+<nav aria-label="Chapter on this page" class="article-nav">
+<a href="#connection">Connect the instruments</a>
+<a href="#workflow">Software flow</a>
+<a href="#interface">User interface</a>
+<a href="#automation">Script integration</a>
+</nav>
+<section aria-labelledby="heading-connection" class="detail-section" id="connection">
+<div class="prose">
+<h2 id="heading-connection">Connecting the instrument</h2>
+<p>Download and unzip the complete portable package. Then, double-click on it. <strong>DG4062Control.exe</strong>。</p>
+<ol>
+<li>Use the USB cable to connect the computer to the back of the DG4062. <strong>USB DEVICE</strong> Mouth.</li>
+<li>Select on the instrument. <strong>Utility → I/O Config → USB Dev → PC</strong>。</li>
+<li>Compatible with Windows operating systems. <strong>64-bit NI-VISA</strong> With support for USB devices, and also capable of being activated via tools. <strong>Search for USB devices</strong> When a compatible device is found, the tool will automatically connect to it and retrieve the status information from both devices.</li>
+</ol>
+<p>If multiple DG4062 devices are connected, select the appropriate VISA resources and then click “Connect”. <a href="https://www.ni.com/en/support/downloads/drivers/download.ni-visa.html">Download NI-VISA</a> · <a href="https://www.rigol.com/dam/global/downloads/brochures/en/user-manual/waveform-generators/DG4000_UserGuide_EN.pdf#page=184">RIGOL User Guide</a></p>
+</div>
+</section>
+<section aria-labelledby="heading-workflow" class="detail-section" id="workflow">
+<div class="prose">
+<h2 id="heading-workflow">Software flow</h2>
+<p>The background thread uses NI-VISA to enumerate the USB device. After establishing a session, it verifies the identity of the DG4062 and retrieves the parameters for both channels. The interface supports various waveforms, including sine waves, square waves, ramp waves, pulses, noise, and DC signals. Parameter writing and output operations are performed separately, and the results are read back after each operation.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="DG4062 is a dual-channel control flow diagram, covering functions such as USB VISA-based resource discovery, identity verification, parameter writing, and output reading. View the original diagram in a new window." class="figure-link" href="../assets/tools/rigol-dg4062-control/flow.svg?v=3" rel="noopener" target="_blank">
+<img alt="DG4062 is a dual-channel control flow diagram, which includes functions such as USB VISA-based resource discovery, identity verification, parameter writing, and output reading." decoding="async" height="820" loading="lazy" src="../assets/tools/rigol-dg4062-control/flow.svg?v=3" width="1320"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Read back the status of both channels during connection. Parameters and output operations will be confirmed separately for each selected channel.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-interface" class="detail-section" id="interface">
+<div class="prose">
+<h2 id="heading-interface">User interface</h2>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Complete DG4062 native control interface, including the USB connection area, as well as buttons for accessing parameters and outputs of CH1 and CH2. View the original interface in a new window." class="figure-link" href="../../assets/tools/rigol-dg4062-control/interface.png" rel="noopener" target="_blank">
+<img alt="Complete DG4062 native control interface, including USB connection area, and buttons for accessing parameters and outputs of CH1 and CH2." decoding="async" height="520" loading="lazy" src="../../assets/previews/tools/rigol-dg4062-control/interface.1050.webp" width="1050"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Offline demonstration of the native interface. Both panels use simulated instrument states for demonstration purposes.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-automation" class="detail-section" id="automation">
+<div class="prose">
+<h2 id="heading-automation">Script integration</h2>
+<p>The Python interfaces and JSON files in the warehouse allow for querying the status of both channels. Additionally, waveforms can be configured using scripting tools. The selected outputs can be connected to the oscilloscope inputs using BNC cables. <a href="siglent-scope-workbench.html">SIGLENT Oscilloscope Workbench</a> Read the collection results.</p>
+</div>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

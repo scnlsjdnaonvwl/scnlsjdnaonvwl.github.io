@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="I built a Windows workbench for the lab’s SIGLENT oscilloscope. An Ethernet connection lets me view live traces and readings, adjust channels and timebase, and configure triggering from the PC." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>SIGLENT Oscilloscope Workbench · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/siglent-scope-workbench.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/siglent-scope-workbench.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a aria-current="true" href="../index.html#debug-tools">Lab Tools</a>
+<a href="../index.html#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#debug-tools" title="Return to the auxiliary debugging tool."><span aria-hidden="true">←</span> <span class="return-name">Lab Tools</span></a>
+<h1>SIGLENT Oscilloscope Workbench</h1>
+<p class="detail-intro">I built a Windows workbench for the lab’s SIGLENT oscilloscope. An Ethernet connection lets me view live traces and readings, adjust channels and timebase, and configure triggering from the PC.</p>
+<dl class="fact-grid">
+<div><dt>Adaptive Series</dt><dd>SIGLENT SDS1000X HD</dd></div>
+<div><dt>Actual system integration and debugging</dt><dd>SDS1204X HD</dd></div>
+<div><dt>Connection method</dt><dd>Wired LAN · TCP 5025</dd></div>
+<div><dt>Desktop platforms</dt><dd>Windows x64</dd></div>
+</dl>
+<div class="hero-actions">
+<a class="button button-dark" href="https://github.com/yancheng-wen/siglent-scope-workbench/releases/latest/download/ScopeWorkbench-Windows-x64.zip">Download the Windows 64-bit version. <span aria-hidden="true">↓</span></a>
+<a class="back-link" href="https://github.com/yancheng-wen/siglent-scope-workbench">Check the GitHub open-source repository. <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div>
+<article class="wrap article board-article">
+<nav aria-label="Chapter on this page" class="article-nav">
+<a href="#connection">Connect the instruments</a>
+<a href="#workflow">Software flow</a>
+<a href="#interface">User interface</a>
+<a href="#automation">Script integration</a>
+</nav>
+<section aria-labelledby="heading-connection" class="detail-section" id="connection">
+<div class="prose">
+<h2 id="heading-connection">Connecting the instrument</h2>
+<p>Download and unzip the complete portable package. Then, double-click on it. <strong>ScopeWorkbench.exe</strong>。</p>
+<ol>
+<li>Connect the computer's wired network port to the port on the back of the oscilloscope using network cables. <strong>LAN</strong> Additionally, it’s possible to connect both devices to the same switch.</li>
+<li>Ensure that the IPv4 addresses of both the computer and the oscilloscope belong to the same subnet. You can find the IPv4 address of the oscilloscope by accessing its LAN settings page.</li>
+<li>Enter the address on the workspace, then click on the button. <strong>Connection</strong> It can be tried on smaller wired networks as well. <strong>Automatic discovery</strong>。</li>
+</ol>
+<p>For direct connections within the same network segment, use SCPI TCP 5025. If you need to establish connections across different network segments, you need to install Npcap or WinPcap on your computer, so that it can be accessed from other devices. <a href="https://siglentna.com/resources/documents/digital-oscilloscopes/">SIGLENT Manual and Programming Guidelines</a></p>
+</div>
+</section>
+<section aria-labelledby="heading-workflow" class="detail-section" id="workflow">
+<div class="prose">
+<h2 id="heading-workflow">Software flow</h2>
+<p>After checking the model, a worker thread reads frames from the selected channels. The waveform descriptor supplies the scale, offset and sample interval for converting binary samples and updating the plot. The UI reads back the actual settings after each change.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Flowchart showing how to connect the SDS1000X HD oscilloscope to the workbench via wired LAN. The process includes waveform reading, sampling conversion, and parameter retrieval. Click to view the original image. A new window will open." class="figure-link" href="../assets/tools/siglent-scope-workbench/flow.svg?v=3" rel="noopener" target="_blank">
+<img alt="The flowchart shows how to connect the SDS1000X HD oscilloscope to the workbench via wired LAN. The process includes waveform reading, sampling conversion, and parameter retrieval." decoding="async" height="820" loading="lazy" src="../assets/tools/siglent-scope-workbench/flow.svg?v=3" width="1320"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Reading and writing operations utilize the same SCPI session. Both waveform display and configuration validation rely on data transmitted back by the instrument.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-interface" class="detail-section" id="interface">
+<div class="prose">
+<h2 id="heading-interface">User interface</h2>
+</div>
+<figure class="figure figure-image">
+<a aria-label="The complete native interface of the oscilloscope workstation, displaying real-time waveforms, measurement results, channel settings, and trigger parameters. You can also view the original image in a new window." class="figure-link" href="../../assets/tools/siglent-scope-workbench/interface.png" rel="noopener" target="_blank">
+<img alt="Complete interface for using the oscilloscope at its native level, displaying real-time waveforms, measurement results, channel settings, and trigger parameters." decoding="async" height="780" loading="lazy" src="../../assets/previews/tools/siglent-scope-workbench/interface.1300.webp" width="1300"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Offline demonstration of the native interface. The waveform and readings are represented using synthetic samples.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-automation" class="detail-section" id="automation">
+<div class="prose">
+<h2 id="heading-automation">Script integration</h2>
+<p>The warehouse provides Python-driven interfaces and JSON command lines, allowing users to query channel status, adjust settings, and export waveform data. It works well in conjunction with other tools. <a href="rigol-dg4062-control.html">DG4062 Signal Generator Control</a> The signal source can be configured using scripts. After the oscilloscope acquires a new frame, the results can be read out.</p>
+</div>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

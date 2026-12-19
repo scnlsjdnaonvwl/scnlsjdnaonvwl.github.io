@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="The Windows Qt interface is designed for use with FPGA acquisition boards. It supports multi-board peak shaving functions, selective data supplementation, archiving of raw data, and segmented waveform playback." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>Qt UDP Acquisition Software · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/qt-udp-daq-host.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/qt-udp-daq-host.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#software-projects" title="Return to the collection of software applications for the host PC."><span aria-hidden="true">←</span> <span class="return-name">Desktop Software</span></a>
+<h1>Qt UDP Acquisition Software</h1>
+<p class="detail-intro">I started this application with my graduate advisor during my undergraduate thesis and later added reliable readout and windowed playback of large files. A single Qt interface brings together board self-tests, triggering, storage and waveform analysis.</p>
+<dl class="fact-grid">
+<div><dt>Desktop platforms</dt><dd>Windows · Qt Widgets</dd></div>
+<div><dt>Network connection methods</dt><dd>QUdpSocket</dd></div>
+<div><dt>Data organization</dt><dd>Multiple cards · Each card has four interfaces</dd></div>
+<div><dt>Local records</dt><dd>RAW / JSON</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article board-article">
+<nav aria-label="Chapter on this page" class="article-nav">
+<a href="#architecture">System structure</a>
+<a href="#recovery">Reliable data collection process</a>
+<a href="#playback">Segmented playback and export capabilities</a>
+<a href="#interface">Interface demonstration</a>
+</nav>
+<section aria-labelledby="heading-architecture" class="detail-section" id="architecture">
+<div class="prose">
+<h2 id="heading-architecture">User interface and independent receiver process</h2>
+<p>The main window allows users to select the appropriate card, set the collection duration and triggering method, as well as check the progress. The standard “Start” button initiates a separate reception process via QProcess. This reception process handles UDP communications and file writing, and reports the status of each stage back to the interface.</p>
+<p>Before the collection process begins, the software checks the connection status, board parameters, and total disk space. Once all boards are confirmed to be ready, the software can be initiated in batches, or the process can be triggered by external factors. After each board has completed its DDR recording, the host PC will issue permission for network transmission.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="Diagram showing the relationship between the Qt main window, the receiving process, the board-side DDR resources, and the original files. View the original diagram in a new window." class="figure-link" href="../assets/software/qt-udp-daq/software-architecture.svg" rel="noopener" target="_blank">
+<img alt="Diagram showing the relationship between the Qt main window, the receiving process, the board-side DDR resources, and the original files." decoding="async" height="1020" loading="lazy" src="../assets/software/qt-udp-daq/software-architecture.svg" width="1880"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>The collection commands and progress are transmitted between the window and the receiving process. The original records are used for subsequent segmented playback purposes.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-recovery" class="detail-section" id="recovery">
+<div class="prose">
+<h2 id="heading-recovery">Staggered readout and selective retransmission</h2>
+<p>In the first round, each board takes turns to be assigned a sending window. Only one window is granted for each board at a time. The window is only switched after the sending status is confirmed. The host PC verifies the messages based on session information, permission range, packet numbers, and CRC32 checksums. Additionally, the host PC writes the offsets of each packet into the corresponding files.</p>
+<p>After the first round is completed, the software will continue to send requests for missing data in each round. Only after all files and collection records have been submitted will the DDR resources on the board be released. If the board still retains records from the same session during interruptions, the missing data can be supplemented based on the saved list of missing entries.</p>
+</div>
+<figure class="figure figure-image">
+<a aria-label="From the flowcharts of link pre-checking, full-card triggering, peak-time data retrieval, missing data compensation, and file submission processes, you can view the original diagrams. New window appears." class="figure-link" href="../assets/software/qt-udp-daq/reliable-flow.svg" rel="noopener" target="_blank">
+<img alt="Flowchart of processes involved in link pre-checking, full-card triggering, peak-time data retrieval, gap filling, and file submission." decoding="async" height="1250" loading="lazy" src="../assets/software/qt-udp-daq/reliable-flow.svg" width="1880"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>When all data is collected, the file is submitted and the DDR resources on the board are released. When the maximum number of retries is reached, the program retains the records that can be used for further checking and data collection.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="heading-playback" class="detail-section" id="playback">
+<div class="prose">
+<h2 id="heading-playback">Windowed playback, calibration and export</h2>
+<p>Each board contributes four interleaved channels to the RAW file. Select a board and starting sample to load only the requested window, up to 200,000 samples per channel. The time axis remains relative to the start of capture.</p>
+<p>When displayed, linear calibration coefficients can be used to convert the original ADC values into visible forms. QCustomPlot can be utilized for zooming in on waveforms and viewing multiple signals simultaneously. Historical DAT/INI files can be exported as separate CSV files.</p>
+</div>
+</section>
+<section aria-labelledby="heading-interface" class="detail-section" id="interface">
+<div class="prose">
+<h2 id="heading-interface">Desktop interface</h2>
+<p>On the left side, you can configure triggering and collection parameters, as well as view running logs. On the right side, you can select channels and display waveform waveforms. The interface demonstrates how the software reads synthesized samples using its own recording interface.</p>
+</div>
+<figure class="figure figure-image host-figure">
+<a aria-label="The complete main interface of the Qt host PC, including the toolbar, input settings, log monitoring, channel control functions, and capabilities to view raw data images. New window." class="figure-link" href="../../assets/software/qt-udp-daq/host-ui.png" rel="noopener" target="_blank">
+<img alt="The complete main interface of the Qt host PC, including the toolbar, input settings, log monitoring, channel control, and capabilities for displaying four waveforms at once." decoding="async" height="1030" loading="lazy" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" src="../../assets/previews/software/qt-udp-daq/host-ui.768.webp" srcset="../../assets/previews/software/qt-udp-daq/host-ui.768.webp 768w, ../../assets/previews/software/qt-udp-daq/host-ui.1440.webp 1440w" width="1680"/>
+<span aria-hidden="true">View the original image ↗</span>
+</a>
+<figcaption>Offline demonstration of the Qt native interface. The waveforms from four channels come from synthesized recordings.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>You are welcome to discuss various data collection software options, related boards, or specific data retrieval requirements with us in the GitHub discussion forum.</p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

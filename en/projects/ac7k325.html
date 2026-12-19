@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Based on the schematic and PCB layout, we can understand the components of the Kintex-7 core board: FPGA elements, DDR3 memory components, clock circuits, power supply systems, and inter-board interfaces." name="description"/>
+<meta content="#112638" name="theme-color"/>
+<title>Kintex-7 Core Board · Yancheng_Wen</title>
+<script src="../theme.js"></script>
+<link href="../../styles.css?v=9" rel="stylesheet"/>
+<link href="../../home.css?v=8" rel="stylesheet"/>
+<script defer="" src="../../motion.js"></script>
+<script defer="" src="chapters.js"></script>
+<link href="../english.css" rel="stylesheet"/><script defer="" src="../lang.js"></script><link href="https://yancheng-wen.github.io/projects/ac7k325.html" hreflang="zh-CN" rel="alternate"/><link href="https://yancheng-wen.github.io/en/projects/ac7k325.html" hreflang="en" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark"></span><span>Yancheng_Wen</span></a>
+<nav aria-label="Site navigation" class="site-nav">
+<a href="../index.html#projects">FPGA</a>
+<a href="../index.html#pcb-projects">PCB Design</a>
+<a href="../index.html#software-projects">PC Software</a>
+<a href="../index.html#esp32-projects">ESP32</a>
+<a href="../index.html#debug-tools">Lab Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="detail-header">
+<div class="wrap detail-head-inner">
+<a class="back-link" href="../index.html#projects" title="Return to the FPGA portfolio page."><span aria-hidden="true">←</span> <span class="return-name">FPGA</span></a>
+<p class="project-type">Shared hardware for FPGA and DAQ projects</p>
+<h1>Kintex-7 Core Board</h1>
+<p class="detail-intro">My acquisition, trigger and PXIe projects use different carriers for their peripheral interfaces. The core board provides the FPGA and high-speed memory. In the oscilloscope, for example, the carrier digitizes the input, the FPGA locates the trigger and DDR3 stores the waveform on either side of that point.</p>
+<dl class="fact-grid">
+<div><dt>FPGA</dt><dd>XC7K325T</dd></div>
+<div><dt>DDR3 bus</dt><dd>64 bits</dd></div>
+<div><dt>Board outline</dt><dd>90 × 65 mm</dd></div>
+<div><dt>Copper layers</dt><dd>14 layers</dd></div>
+</dl>
+</div>
+</div>
+<article class="wrap article board-article">
+<nav aria-label="Chapter on this page" class="article-nav"><a href="#overview">Architecture</a><a href="#layout">Hardware and PCB</a><a href="#copper">Routing</a><a href="#boot">Configuration</a><a href="#clock">Clocks and I/O</a><a href="#ddr">DDR3 buffer</a><a href="#power">Power sequencing</a><a href="#pdf">Full PDF</a></nav>
+<section class="detail-section" id="overview">
+<div class="prose"><h2>Connecting the carrier and memory</h2><p>Start at the board-to-board connectors at the lower left. Standard I/O carries parallel samples and trigger pulses. GTX transceivers handle high-speed serial data. During acquisition, the FPGA writes samples to DDR3 on the right for later readout. The trigger design primarily uses clocks, counters and output pins.</p></div>
+<figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/architecture.svg?v=3" rel="noopener" target="_blank"><img alt="Solid lines show signal paths and dashed lines show power connections. Each project uses a subset of these resources." loading="lazy" src="../assets/ac7k325/architecture.svg?v=3"/><span>View full size ↗</span></a><figcaption>Solid lines show signal paths and dashed lines show power connections. Each project uses a subset of these resources.</figcaption></figure>
+</section>
+<section class="detail-section" id="layout">
+<div class="prose"><h2>Component placement</h2><p>The FPGA sits in the center, with four DDR3 devices on the right and the power circuitry on the left. Four board-to-board connectors run along the reverse side, with small components concentrated behind the FPGA ball grid.</p></div>
+<div class="board-figures">
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/front.png" rel="noopener" target="_blank"><img alt="Front · FPGA, DDR3 and power supplies" loading="lazy" src="../../assets/ac7k325/front.png"/><span>View full size ↗</span></a><figcaption>Front · FPGA, DDR3 and power supplies</figcaption></figure>
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/back.png" rel="noopener" target="_blank"><img alt="Back · Four board-to-board connectors. The input is +5 V. Do not use this retouched photo as a wiring guide." loading="lazy" src="../../assets/ac7k325/back.png"/><span>View full size ↗</span></a><figcaption>Back · Four board-to-board connectors. The input is +5 V. Do not use this retouched photo as a wiring guide.</figcaption></figure>
+</div>
+<p>Temporary wires were removed from the photos. Some silkscreen and pads were retouched. Refer to the schematic for designators and pin assignments.</p>
+</section>
+<section class="detail-section" id="copper">
+<div class="prose"><h2>Comparing the outer layers</h2><p>Both layers are viewed from above. The center pad array is for the FPGA and the four arrays on the right are for DDR3. The long pads along the bottom layer connect to the carrier. These views show outer traces, pads, vias and selected silkscreen. Traces may continue on inner layers through vias.</p></div>
+<div class="board-figures">
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/top.webp" rel="noopener" target="_blank"><img alt="Top · Gold pads, cyan traces and blue vias" loading="lazy" src="../../assets/ac7k325/top.webp"/><span>View full size ↗</span></a><figcaption>Top · Gold pads, cyan traces and blue vias</figcaption></figure>
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/bottom.webp" rel="noopener" target="_blank"><img alt="Bottom · Viewed from above to align the vias" loading="lazy" src="../../assets/ac7k325/bottom.webp"/><span>View full size ↗</span></a><figcaption>Bottom · Viewed from above to align the vias</figcaption></figure>
+</div>
+</section>
+<section class="detail-section" id="boot">
+<div class="prose"><h2>Startup configuration and in-system debugging</h2><p>Page 1 shows the six-pin JTAG header J3. Program the FPGA via TCK, TMS, TDI and TDO, then check the DONE LED. On page 3, U23 is an N25Q128 flash device. Chip select, the configuration clock and four data lines form its QSPI interface. Storing the bitstream here lets the board load it at power-up.</p></div>
+<div class="board-figures">
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p1.webp" rel="noopener" target="_blank"><img alt="Schematic p. 1 · JTAG and configuration status" loading="lazy" src="../../assets/ac7k325/p1.webp"/><span>View full size ↗</span></a><figcaption>Schematic p. 1 · JTAG and configuration status</figcaption></figure>
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p3.webp" rel="noopener" target="_blank"><img alt="Schematic p. 3 · Single-ended 100 MHz clock, QSPI flash and user LEDs" loading="lazy" src="../../assets/ac7k325/p3.webp"/><span>View full size ↗</span></a><figcaption>Schematic p. 3 · Single-ended 100 MHz clock, QSPI flash and user LEDs</figcaption></figure>
+</div>
+</section>
+<section class="detail-section" id="clock">
+<div class="prose"><h2>System clock source</h2>
+<p>Most of my Kintex-7 projects use the onboard <strong>100 MHz single-ended clock</strong> as the system clock. On <a href="../../assets/ac7k325/p3.webp" rel="noopener" target="_blank">schematic page 3</a>, pin 3 of Y1 drives FPGA Bank 14 through the 33 Ω series resistor R337. The package pin is T26 (IO_L12P_T1_MRCC_14).</p>
+<p>The same clock uses different port names. The trigger, phase and dual-channel Gigabit designs use <code>sys_clk</code>, the oscilloscope uses <code>sys_100m</code> and the PXIe designs use <code>clk_100M</code>. Search the constraints for T26 to identify the top-level port. The 100 MHz input has a 10 ns period. Clock management blocks derive other frequencies as needed.</p>
+<h3>Two differential clock sources</h3>
+<p>On schematic page 14, G1 supplies a 200 MHz differential clock. Follow SYS_CLK_P/N to page 6. This net is separate from the single-ended input on T26. G2 provides a 125 MHz reference to GTX Bank 115. The carrier ADC sampling rate depends on its sampling clock and configuration.</p>
+<p>Page 8 lists the GTX transmission and reception channels for banks 115 to 118. On page 15, connectors can be identified based on their names in the TX, RX, and CLK categories. Page 16 also provides information on standard I/O functions and 5V power supply requirements. Taking the dual-channel Gigabit card as an example, the JESD204B link between the ADC and FPGA uses GTX technology. The Gigabit port on the host side is used for transmitting the processed data back.</p></div>
+<div class="board-figures">
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p14.webp" rel="noopener" target="_blank"><img alt="Page 14 of the schematic · Two sets of differential clocks" loading="lazy" src="../../assets/ac7k325/p14.webp"/><span>View full size ↗</span></a><figcaption>Page 14 of the schematic · Two sets of differential clocks</figcaption></figure>
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p15.webp" rel="noopener" target="_blank"><img alt="Page 15 of the schematic · GTX and inter-board connectors" loading="lazy" src="../../assets/ac7k325/p15.webp"/><span>View full size ↗</span></a><figcaption>Page 15 of the schematic · GTX and inter-board connectors</figcaption></figure>
+</div>
+</section>
+<section class="detail-section" id="ddr">
+<div class="prose"><h2>How four devices form a 64-bit bus</h2><p>Pages 6 and 7 of the schematic show the DDR3 signals on the FPGA side. On page 12, U2 and U3 are connected to D0–D15 and D16–D31 respectively. On page 13, U4 and U5 are connected to D63. The four MT41J256M16HA-125 chips share the same address and control signals. Each chip can handle 16 bits of data, totaling 64 bits per chip. Calculated based on the specifications of 256M × 16 bits per chip, the total capacity is 2 GiB.</p><p>In oscilloscope engineering, the FPGA continuously writes sample data into the circular buffer. When a trigger occurs, the current position is recorded, and then a segment of data is saved. When reading back the data, the waveforms before and after the trigger point can be combined together. Here, “64 bits” refers to the width of the data lines on the board. The user interface of the storage controller in this system can use different bit widths.</p></div>
+<div class="board-figures">
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p6.webp" rel="noopener" target="_blank"><img alt="Page 6 of the schematic · FPGA-side data lines and gate lines" loading="lazy" src="../../assets/ac7k325/p6.webp"/><span>View full size ↗</span></a><figcaption>Page 6 of the schematic · FPGA-side data lines and gate lines</figcaption></figure>
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p12.webp" rel="noopener" target="_blank"><img alt="Page 12 of the schematic: Low 32-bit data and shared address lines" loading="lazy" src="../../assets/ac7k325/p12.webp"/><span>View full size ↗</span></a><figcaption>Page 12 of the schematic: Low 32-bit data and shared address lines</figcaption></figure>
+</div>
+</section>
+<section class="detail-section" id="power">
+<div class="prose">
+<h2>Power rails and startup sequence</h2>
+<p>The core board receives power from the carrier board at 5 V. During the design process, the FPGA core is first brought to a working voltage level, then the auxiliary power supply is activated, and finally, components such as memory units, transceivers, and peripherals are connected to the system. Each voltage regulator draws power from 5 V, and the activation of the next stage is determined by control signals from the previous stage.</p>
+</div>
+<figure class="figure figure-image">
+<a class="figure-link" href="../assets/ac7k325/enable.svg?v=3" rel="noopener" target="_blank"><img alt="1.0 V enables 1.8 V, then combines with 1.2 V, 1.5 V, 3.3 V, and VCCIO_HR" loading="lazy" src="../assets/ac7k325/enable.svg?v=3"/><span>View full size ↗</span></a>
+<figcaption>Assembled based on the engineer’s power supply layout diagram and schematic, pages 17 to 20. The arrows indicate the order of enabling components; however, the diagram is not drawn to show time-based progression.</figcaption>
+</figure>
+<div class="prose">
+<h3>Why should the kernel be started first, before the interfaces are activated?</h3>
+<p>According to <a href="https://docs.amd.com/api/khub/documents/BhulK6GRrzUpQYw0lzrnMA/content#page=7">AMD Kintex-7 Data Handbook, Page 7: DS182</a> It is recommended to power on the components in the following order: kernel, block RAM, auxiliary power supply, and I/O power supply. This helps to reduce the startup current, and ensures that I/O devices remain in a high-impedance state during the power-up process. In this way, the ADC or other peripherals on the board won’t have to drive a signal line at the same time as the FPGA is still trying to start up.</p>
+<p>Both VCCINT and VCCBRAM on this board use a voltage of 1.0 V, and can rise together. The analog power supply for GTX, MGTAVCC, is also obtained through this same path. The final power supply, MGTAVTT, is activated at a later stage, in order to reduce the additional current consumption when the transceiver starts operating.</p>
+<h3>How does the two-stage control circuit work?</h3>
+<p><strong>First level: 1.0 V → 1.8 V.</strong> On page 17 of the schematic, U15 generates a voltage of 1.0 V. After the voltage rises, Q1 becomes conductive, and Q2 becomes cut-off. The output is pulled high, resulting in a value of 1V0_PG. This value is then sent to the EN terminal of U16, activating the 1.8 V auxiliary power supply.</p>
+<p><strong>Second level: 1.8 V → Four-channel enablement.</strong> On page 18 of the schematic, Q3 and Q4 are configured to detect 1.8 V, generating a signal called 1V8_PG. This signal is also connected to the enable pins of U17, U19, U21, and U22. The resistors and capacitors in the two-stage circuit can affect the rise time of the control signal. The actual delay depends on various factors, including the device's threshold values and the load conditions.</p>
+<p>The four paths have different times before reaching the rated voltage. In actual measurements, a 5V rise time can be used as a reference. It’s recommended to compare the results with 1.0V, 1.8V, and 1V8_PG. Then, observe the four outputs separately to determine the moment when the functionality becomes active, as well as the moment when the voltage reaches stable levels.</p>
+<h3>How does DDR3 obtains power from the motherboard interface?</h3>
+<p>On page 18 of the schematic, U17 produces an output of 1.5 V, which is used for DDR3 memory and related FPGA components. U18, on the other hand, operates on 3.3 V power supply, generating a terminal voltage and reference voltage that are roughly half of those of the DDR3 power supply. On page 19, two power supply branches of 3.3 V and 1.2 V are listed. Page 20 provides information on the power supply configuration for the HR Bank. It is necessary to check the actual values of the zero-ohm resistors installed during soldering to ensure proper matching of the power supply levels.</p>
+</div>
+<div class="board-figures">
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p17.webp" rel="noopener" target="_blank"><img alt="Page 17 of the schematic: Core and auxiliary power supplies" loading="lazy" src="../../assets/ac7k325/p17.webp"/><span>View full size ↗</span></a><figcaption>Page 17 of the schematic: Core and auxiliary power supplies</figcaption></figure>
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p18.webp" rel="noopener" target="_blank"><img alt="Page 18 of the schematic: DDR3 power supply, termination conditions, and reference voltages." loading="lazy" src="../../assets/ac7k325/p18.webp"/><span>View full size ↗</span></a><figcaption>Page 18 of the schematic: DDR3 power supply, termination conditions, and reference voltages.</figcaption></figure>
+</div>
+<div class="board-figures">
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p19.webp" rel="noopener" target="_blank"><img alt="3.3 V for peripheral power supply, 1.2 V for transceiver terminal power supply" loading="lazy" src="../../assets/ac7k325/p19.webp"/><span>View full size ↗</span></a><figcaption>Page 19 of the schematic: 3.3 V for peripheral components, and 1.2 V for transceiver terminals.</figcaption></figure>
+<figure class="figure figure-image"><a class="figure-link" href="../../assets/ac7k325/p20.webp" rel="noopener" target="_blank"><img alt="HR Bank requires proper power supply and the selection of zero-ohm resistors." loading="lazy" src="../../assets/ac7k325/p20.webp"/><span>View full size ↗</span></a><figcaption>Page 20 of the schematic: Power supply for HR Bank and selection of zero-ohm resistors.</figcaption></figure>
+</div>
+</section>
+<section class="detail-section" id="pdf">
+<div class="prose"><h2>Complete core board schematic</h2>
+<p>The core board is designed by hardware engineers. Here, I will describe its connections in relation to the projects I have worked on using this board. The wiring diagram was created based on the data from the Allegro board layout.</p>
+<a class="button button-dark board-download" href="../../assets/ac7k325/schematic.pdf" rel="noopener" target="_blank">View the full PDF file containing the schematic (20 pages) ↗</a>
+</div>
+</section>
+<section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
+<div>
+<h2 id="contact-title">Discuss this project</h2>
+<p>Please indicate the features, interfaces, or application scenarios that you are interested in. <span class="contact-note">When leaving comments in the GitHub discussion area, please include the name of your project.</span></p>
+</div>
+<a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<span>Yancheng_Wen</span>
+<a href="https://github.com/yancheng-wen/yancheng-wen.github.io">Website repository <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</body>
+</html>

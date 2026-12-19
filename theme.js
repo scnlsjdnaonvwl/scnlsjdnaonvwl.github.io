@@ -27,3 +27,9 @@
     }
   });
 })();
+/* Language entry */
+(() => {
+  const script = document.createElement('script');
+  script.src = new URL('en/lang.js', document.currentScript.src).href;
+  document.head.append(script);
+})();

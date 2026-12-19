@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1700" viewBox="0 0 2400 1700">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker><filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".10"/></filter></defs>
+<rect width="100%" height="100%" fill="#f5f8fc"/>
+<text x="70" y="70" fill="#112e49" font-family="Microsoft YaHei" font-size="40" font-weight="700" textLength="932.18" lengthAdjust="spacingAndGlyphs">High-speed data DAQ card · Engineering code flowchart</text>
+<text x="70" y="108" fill="#354e68" font-family="Microsoft YaHei" font-size="21" textLength="579.62" lengthAdjust="spacingAndGlyphs">From power-on initialization to completion of one UDP collection transaction</text>
+<rect x="55" y="150" width="535" height="1460" rx="24" fill="#e9f1fa" stroke="#a14f08" stroke-width="2" opacity=".95"/>
+<text x="77" y="184" fill="#a14f08" font-family="Microsoft YaHei" font-size="22" font-weight="700" textLength="317.07" lengthAdjust="spacingAndGlyphs">① Power on and initialization of links</text>
+<rect x="620" y="150" width="540" height="1460" rx="24" fill="#e9f1fa" stroke="#007460" stroke-width="2" opacity=".95"/>
+<text x="642" y="184" fill="#007460" font-family="Microsoft YaHei" font-size="22" font-weight="700" textLength="214.77" lengthAdjust="spacingAndGlyphs">② Commands and triggers</text>
+<rect x="1205" y="150" width="540" height="1460" rx="24" fill="#e9f1fa" stroke="#076b89" stroke-width="2" opacity=".95"/>
+<text x="1227" y="184" fill="#076b89" font-family="Microsoft YaHei" font-size="22" font-weight="700" textLength="235.49" lengthAdjust="spacingAndGlyphs">③ Collection and DDR</text>
+<rect x="1790" y="150" width="555" height="1460" rx="24" fill="#e9f1fa" stroke="#6743a5" stroke-width="2" opacity=".95"/>
+<text x="1812" y="184" fill="#6743a5" font-family="Microsoft YaHei" font-size="22" font-weight="700">④ Network readout</text>
+<path d="M322,325 L322,370" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M322,485 L322,530" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M322,655 L322,700" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M322,815 L322,860" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M322,985 L322,1035" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M322,1145 L322,1190" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M890,335 L890,385" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M890,500 L890,545" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M890,960 L890,1030" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M890,1155 L890,1210" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M1475,340 L1475,390" stroke="#076b89" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M1475,515 L1475,565" stroke="#076b89" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M1475,690 L1475,740" stroke="#076b89" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M1475,885 L1475,935" stroke="#076b89" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M1475,1050 L1475,1100" stroke="#076b89" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M1475,1225 L1475,1275" stroke="#076b89" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M2068,350 L2068,400" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M2068,525 L2068,575" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M2068,690 L2068,740" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M2068,855 L2068,905" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M2068,1040 L2068,1090" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M2068,1215 L2068,1265" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M2068,1385 L2068,1435" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<path d="M890,635 L752,690" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="821.0" y="652.5" text-anchor="middle" fill="#007460" font-family="Microsoft YaHei" font-size="17" font-weight="700">Query</text>
+<path d="M890,635 L1027,690" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="958.5" y="652.5" text-anchor="middle" fill="#007460" font-family="Microsoft YaHei" font-size="17" font-weight="700">Now</text>
+<path d="M890,635 L890,850" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="788" y="831" text-anchor="middle" fill="#007460" font-family="Microsoft YaHei" font-size="17" font-weight="700" textLength="108.5" lengthAdjust="spacingAndGlyphs">Wait for trigger</text>
+<path d="M540,1245 H595 V280 H675" stroke="#007460" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="651" y="1185" text-anchor="middle" fill="#007460" font-family="Microsoft YaHei" font-size="17" font-weight="700" textLength="106.95" lengthAdjust="spacingAndGlyphs">Link is ready.</text>
+<path d="M1027,795 V810 H1070 V1030" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+
+<path d="M1105,1267 H1180 V277 H1260" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="934" y="1000" text-anchor="middle" fill="#a14f08" font-family="Microsoft YaHei" font-size="17" font-weight="700">HW trigger</text>
+<path d="M1690,1160 H1768 V285 H1845" stroke="#6743a5" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="1766" y="217" text-anchor="middle" fill="#6743a5" font-family="Microsoft YaHei" font-size="17" font-weight="700" textLength="105.4" lengthAdjust="spacingAndGlyphs">Readback data</text>
+<path d="M1845,1325 H1690" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="1770" y="1353" text-anchor="middle" fill="#a14f08" font-family="Microsoft YaHei" font-size="17" font-weight="700">Yes: flag</text>
+<path d="M2290,1325 H2325 V965 H2290" stroke="#a14f08" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="2280" y="1253" text-anchor="middle" fill="#a14f08" font-family="Microsoft YaHei" font-size="17" font-weight="700" textLength="106.95" lengthAdjust="spacingAndGlyphs">No: It's a loop.</text>
+
+
+<g filter="url(#shadow)"><rect x="105" y="225" width="435" height="100" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="322.5" y="261" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="142.6" lengthAdjust="spacingAndGlyphs">Reset release</text>
+<text x="322.5" y="293" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">sys_pll locked｜10/100/200 MHz</text>
+<g filter="url(#shadow)"><rect x="105" y="370" width="435" height="115" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="322.5" y="406" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="272.7" lengthAdjust="spacingAndGlyphs">LMK04828 Configuration</text>
+<text x="322.5" y="438" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17" textLength="358.2" lengthAdjust="spacingAndGlyphs">After approximately 50 ms, the SPI register table will be initialized.</text>
+<g filter="url(#shadow)"><rect x="105" y="530" width="435" height="125" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="322.5" y="566" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">LMK SYNC sequence</text>
+<text x="322.5" y="598" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">1.5 s → 5 μs → 100 ms</text>
+<g filter="url(#shadow)"><rect x="105" y="700" width="435" height="115" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="322.5" y="736" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="271.15" lengthAdjust="spacingAndGlyphs">Dual AD9680 configuration</text>
+<text x="322.5" y="768" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Soft Reset → Delay → Register Write</text>
+<g filter="url(#shadow)"><rect x="105" y="860" width="435" height="125" rx="18" fill="#ffffff" stroke="#076b89" stroke-width="3"/></g>
+<text x="322.5" y="896" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="305.33" lengthAdjust="spacingAndGlyphs">Dual JESD204B link construction</text>
+<text x="322.5" y="928" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">2×(4 Lane × 5 Gbps)｜SYSREF/SYNC</text>
+<g filter="url(#shadow)"><rect x="105" y="1035" width="435" height="110" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="322.5" y="1071" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Link reset window</text>
+<text x="322.5" y="1103" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Startup ~8.0–8.5 s</text>
+<g filter="url(#shadow)"><rect x="105" y="1190" width="435" height="115" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="322.5" y="1226" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="361.42" lengthAdjust="spacingAndGlyphs">Waiting to execute/monitor SYNC.</text>
+<text x="322.5" y="1258" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Continued drift → Reinitialization</text>
+<g filter="url(#shadow)"><rect x="675" y="225" width="430" height="110" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="890.0" y="261" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="392.0" lengthAdjust="spacingAndGlyphs">UDP RX verification and input to RAM</text>
+<text x="890.0" y="293" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">MAC → IPv4 → UDP</text>
+<g filter="url(#shadow)"><rect x="675" y="385" width="430" height="115" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="890.0" y="421" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">eth_cmd reads the Payload.</text>
+<text x="890.0" y="453" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Header + 4 Byte sample_time</text>
+<g filter="url(#shadow)"><rect x="675" y="545" width="430" height="90" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="890.0" y="581" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="258.37" lengthAdjust="spacingAndGlyphs">Press the Header branch</text>
+<text x="890.0" y="613" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17" textLength="293.95" lengthAdjust="spacingAndGlyphs">Query / Collect Now / External Trigger</text>
+<g filter="url(#shadow)"><rect x="650" y="690" width="205" height="105" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="752.5" y="726" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="142.6" lengthAdjust="spacingAndGlyphs">Query command</text>
+<text x="752.5" y="758" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Build status reply</text>
+<text x="752.5" y="783" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17" textLength="106.95" lengthAdjust="spacingAndGlyphs">Device information</text>
+<g filter="url(#shadow)"><rect x="925" y="690" width="205" height="105" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="1027.5" y="726" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Capture now</text>
+<text x="1027.5" y="758" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Collect now</text>
+<text x="1027.5" y="783" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17" textLength="106.95" lengthAdjust="spacingAndGlyphs">Software-triggered</text>
+<g filter="url(#shadow)"><rect x="740" y="850" width="300" height="110" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="890.0" y="886" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="215.45" lengthAdjust="spacingAndGlyphs">External trigger commands</text>
+<text x="890.0" y="918" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Wait · sync · delay</text>
+<g filter="url(#shadow)"><rect x="675" y="1030" width="430" height="125" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="890.0" y="1066" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Merge triggers</text>
+<text x="890.0" y="1098" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">SW: start · HW: sync + delay</text>
+<g filter="url(#shadow)"><rect x="675" y="1210" width="430" height="115" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="890.0" y="1246" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Sample count</text>
+<text x="890.0" y="1278" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">sample_len = sample_time × 500</text>
+<g filter="url(#shadow)"><rect x="1260" y="225" width="430" height="115" rx="18" fill="#ffffff" stroke="#076b89" stroke-width="3"/></g>
+<text x="1475.0" y="261" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Open sample_en.</text>
+<text x="1475.0" y="293" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17" textLength="286.6" lengthAdjust="spacingAndGlyphs">Both JESD signals are gated simultaneously</text>
+<g filter="url(#shadow)"><rect x="1260" y="390" width="430" height="125" rx="18" fill="#ffffff" stroke="#076b89" stroke-width="3"/></g>
+<text x="1475.0" y="426" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Repack</text>
+<text x="1475.0" y="458" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17" textLength="365.37" lengthAdjust="spacingAndGlyphs">Each path contains 128 bits per sample, or 16 bits per sample container.</text>
+<g filter="url(#shadow)"><rect x="1260" y="565" width="430" height="125" rx="18" fill="#ffffff" stroke="#076b89" stroke-width="3"/></g>
+<text x="1475.0" y="601" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="198.77" lengthAdjust="spacingAndGlyphs">Asynchronous write to FIFO</text>
+<text x="1475.0" y="633" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">rx_core_clk｜128→256｜ui_clk</text>
+<g filter="url(#shadow)"><rect x="1260" y="740" width="430" height="145" rx="18" fill="#ffffff" stroke="#6743a5" stroke-width="3"/></g>
+<text x="1475.0" y="776" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="249.67" lengthAdjust="spacingAndGlyphs">Double AXI writes to DDR</text>
+<text x="1475.0" y="808" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">16 Beat × 32 Byte = 512 Byte</text>
+<text x="1475.0" y="833" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Separate regions</text>
+<g filter="url(#shadow)"><rect x="1260" y="935" width="430" height="115" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="1475.0" y="971" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Count + margin</text>
+<text x="1475.0" y="1003" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Stop writing | Set to read_begin</text>
+<g filter="url(#shadow)"><rect x="1260" y="1100" width="430" height="125" rx="18" fill="#ffffff" stroke="#6743a5" stroke-width="3"/></g>
+<text x="1475.0" y="1136" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Dual AXI reads</text>
+<text x="1475.0" y="1168" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">RD_ADDR → RD_DATA｜256 bit</text>
+<g filter="url(#shadow)"><rect x="1260" y="1275" width="430" height="115" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="1475.0" y="1311" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="232.31" lengthAdjust="spacingAndGlyphs">End/Reset Handshake</text>
+<text x="1475.0" y="1343" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Flag → FIFO/Transaction Reset</text>
+<g filter="url(#shadow)"><rect x="1845" y="225" width="445" height="125" rx="18" fill="#ffffff" stroke="#6743a5" stroke-width="3"/></g>
+<text x="2067.5" y="261" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="142.6" lengthAdjust="spacingAndGlyphs">Width conversion</text>
+<text x="2067.5" y="293" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17" textLength="335.62" lengthAdjust="spacingAndGlyphs">256→32→16 bits｜Two-way parallel processing</text>
+<g filter="url(#shadow)"><rect x="1845" y="400" width="445" height="125" rx="18" fill="#ffffff" stroke="#076b89" stroke-width="3"/></g>
+<text x="2067.5" y="436" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="342.37" lengthAdjust="spacingAndGlyphs">Data Cross Polling Interleaving</text>
+<text x="2067.5" y="468" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17" textLength="316.79" lengthAdjust="spacingAndGlyphs">Stream 0/Stream 1 alternately write to the network’s FIFO.</text>
+<g filter="url(#shadow)"><rect x="1845" y="575" width="445" height="115" rx="18" fill="#ffffff" stroke="#076b89" stroke-width="3"/></g>
+<text x="2067.5" y="611" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="273.87" lengthAdjust="spacingAndGlyphs">Cross to GMII TX domain</text>
+<text x="2067.5" y="643" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">2048×16 Independent-Clock FIFO</text>
+<g filter="url(#shadow)"><rect x="1845" y="740" width="445" height="115" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="2067.5" y="776" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Check ARP and FIFO status.</text>
+<text x="2067.5" y="808" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">ARP if no MAC · &gt; 499 words</text>
+<g filter="url(#shadow)"><rect x="1845" y="905" width="445" height="135" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="2067.5" y="941" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Generate UDP packets</text>
+<text x="2067.5" y="973" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">1005 bytes = 5 bytes of header + 1000 bytes of data</text>
+<g filter="url(#shadow)"><rect x="1845" y="1090" width="445" height="125" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="2067.5" y="1126" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">MAC/IP/UDP → GMII/RGMII</text>
+<text x="2067.5" y="1158" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">Identify_code increments | PHY sends</text>
+<g filter="url(#shadow)"><rect x="1845" y="1265" width="445" height="120" rx="18" fill="#ffffff" stroke="#a14f08" stroke-width="3"/></g>
+<text x="2067.5" y="1301" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700" textLength="433" lengthAdjust="spacingAndGlyphs">Is the size equal to sample_len × 2 bytes?</text>
+<text x="2067.5" y="1333" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">No · wait ~1 ms, resume</text>
+<g filter="url(#shadow)"><rect x="1845" y="1435" width="445" height="105" rx="18" fill="#ffffff" stroke="#007460" stroke-width="3"/></g>
+<text x="2067.5" y="1471" text-anchor="middle" fill="#112e49" font-family="Microsoft YaHei" font-size="23" font-weight="700">Done</text>
+<text x="2067.5" y="1503" text-anchor="middle" fill="#354e68" font-family="Microsoft YaHei" font-size="17">send_cnt cleared | returning to CMD_WAIT state</text>
+</svg>
