@@ -75,17 +75,17 @@
       <text x="163" y="254" text-anchor="middle" class="h2">4 路模拟输入</text>
       <text x="163" y="282" text-anchor="middle" class="small">CH0 / CH1 / CH2 / CH3</text>
       <g>
-        <circle cx="115" cy="368" r="22" fill="#ffffff" stroke="#076b89" stroke-width="3"/>
-        <path d="M93 368 C101 342,109 394,117 368 S133 342,141 368" fill="none" stroke="#076b89" stroke-width="3"/>
+        <circle cx="115" cy="368" r="26" fill="#ffffff" stroke="#076b89" stroke-width="3"/>
+        <path d="M97 368 c6 -14 12 -14 18 0 s12 14 18 0" fill="none" stroke="#076b89" stroke-width="3"/>
         <text x="164" y="375" class="h2">CH0</text>
-        <circle cx="115" cy="518" r="22" fill="#ffffff" stroke="#076b89" stroke-width="3"/>
-        <path d="M93 518 C101 492,109 544,117 518 S133 492,141 518" fill="none" stroke="#076b89" stroke-width="3"/>
+        <circle cx="115" cy="518" r="26" fill="#ffffff" stroke="#076b89" stroke-width="3"/>
+        <path d="M97 518 c6 -14 12 -14 18 0 s12 14 18 0" fill="none" stroke="#076b89" stroke-width="3"/>
         <text x="164" y="525" class="h2">CH1</text>
-        <circle cx="115" cy="668" r="22" fill="#ffffff" stroke="#076b89" stroke-width="3"/>
-        <path d="M93 668 C101 642,109 694,117 668 S133 642,141 668" fill="none" stroke="#076b89" stroke-width="3"/>
+        <circle cx="115" cy="668" r="26" fill="#ffffff" stroke="#076b89" stroke-width="3"/>
+        <path d="M97 668 c6 -14 12 -14 18 0 s12 14 18 0" fill="none" stroke="#076b89" stroke-width="3"/>
         <text x="164" y="675" class="h2">CH2</text>
-        <circle cx="115" cy="818" r="22" fill="#ffffff" stroke="#076b89" stroke-width="3"/>
-        <path d="M93 818 C101 792,109 844,117 818 S133 792,141 818" fill="none" stroke="#076b89" stroke-width="3"/>
+        <circle cx="115" cy="818" r="26" fill="#ffffff" stroke="#076b89" stroke-width="3"/>
+        <path d="M97 818 c6 -14 12 -14 18 0 s12 14 18 0" fill="none" stroke="#076b89" stroke-width="3"/>
         <text x="164" y="825" class="h2">CH3</text>
       </g>
       <text x="163" y="922" text-anchor="middle" class="small">片外 SMA / MMCX</text>
