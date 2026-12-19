@@ -52,8 +52,8 @@
 <p>The receiver uses an ADC to scan 32 different IDELAY settings, thereby identifying the stable reception range and selecting the appropriate middle position. Two separate ADCs are used for training purposes, each adapted to accommodate the respective clock signals and board layout characteristics.</p>
 </div>
 <figure class="figure figure-image">
-<a aria-label="Four-way analog front end, dual ADS4249s, Kintex-7 processor, and DDR3 ring buffer. View the detailed diagram in a new window." class="figure-link" href="../assets/oscilloscope-architecture.svg?v=6" rel="noopener" target="_blank">
-<img alt="Engineering structure for the four-channel analog front end, dual ADS4249s, Kintex-7 processor, and DDR3 ring buffer." decoding="async" height="1400" loading="lazy" src="../assets/oscilloscope-architecture.svg?v=6" width="2200"/>
+<a aria-label="Four-way analog front end, dual ADS4249s, Kintex-7 processor, and DDR3 ring buffer. View the detailed diagram in a new window." class="figure-link" href="../assets/oscilloscope-architecture.svg?v=8" rel="noopener" target="_blank">
+<img alt="Engineering structure for the four-channel analog front end, dual ADS4249s, Kintex-7 processor, and DDR3 ring buffer." decoding="async" height="1400" loading="lazy" src="../assets/oscilloscope-architecture.svg?v=8" width="2200"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>Engineering structure for the four-channel analog front end, dual ADS4249s, Kintex-7 processor, and DDR3 ring buffer.</figcaption>
@@ -85,8 +85,8 @@
 <p>When performing direct access at a rate of 250 MSPS, with 16-bit storage per sample, the calculated sample rate reaches 2.0 GB/s. The actual throughput during DDR write operations depends on factors such as arbitration mechanisms, transmission methods, and host-side reading techniques.</p>
 </div>
 <figure class="figure figure-image">
-<a aria-label="Detailed flowcharts for oscilloscope initialization, interface training, trigger positioning, DDR3 writing operations, and PCIe read-back functions. View full sizes by opening new windows." class="figure-link" href="../assets/oscilloscope-flow-public.svg?v=3" rel="noopener" target="_blank">
-<img alt="Detailed flowcharts for oscilloscope initialization, interface training, trigger positioning, DDR3 writing, and PCIe read operations." decoding="async" height="1880" loading="lazy" src="../assets/oscilloscope-flow-public.svg?v=3" width="2200"/>
+<a aria-label="Detailed flowcharts for oscilloscope initialization, interface training, trigger positioning, DDR3 writing operations, and PCIe read-back functions. View full sizes by opening new windows." class="figure-link" href="../assets/oscilloscope-flow-public.svg?v=8" rel="noopener" target="_blank">
+<img alt="Detailed flowcharts for oscilloscope initialization, interface training, trigger positioning, DDR3 writing, and PCIe read operations." decoding="async" height="1880" loading="lazy" src="../assets/oscilloscope-flow-public.svg?v=8" width="2200"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>Detailed flowcharts for oscilloscope initialization, interface training, trigger positioning, DDR3 writing, and PCIe read operations.</figcaption>
@@ -140,8 +140,8 @@
 <p>I also extracted two copies of the ILA export records from the reception registers of the two ADCs. Each copy contains 2,048 points of data. These records show periodic changes, and each copy corresponds to a different acquisition window.</p>
 </div>
 <figure class="figure figure-image" style="margin-bottom:1.25rem">
-<a class="figure-link" href="../assets/scope-validation/dual-chip.svg" rel="noopener" target="_blank">
-<img alt="Two copies of the ILA CSV file – each containing the B route storage values for the first 513 points. Both captures were performed at separate times. The horizontal axis represents the position of each point, with 0 marking the starting point." height="464" loading="lazy" src="../assets/scope-validation/dual-chip.svg" style="height:auto" width="1080"/>
+<a class="figure-link" href="../assets/scope-validation/dual-chip.svg?v=8" rel="noopener" target="_blank">
+<img alt="Two copies of the ILA CSV file – each containing the B route storage values for the first 513 points. Both captures were performed at separate times. The horizontal axis represents the position of each point, with 0 marking the starting point." height="464" loading="lazy" src="../assets/scope-validation/dual-chip.svg?v=8" style="height:auto" width="1080"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>Two copies of the ILA CSV file – each containing the B route storage values for the first 513 points. Both captures were performed at separate times. The horizontal axis represents the position of each point, with 0 marking the starting point.</figcaption>

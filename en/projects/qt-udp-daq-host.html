@@ -45,14 +45,14 @@
 <article class="wrap article board-article">
 <nav aria-label="Chapter on this page" class="article-nav">
 <a href="#architecture">System structure</a>
-<a href="#recovery">Reliable data collection process</a>
+<a href="#recovery">Reliable data acquisition</a>
 <a href="#playback">Segmented playback and export capabilities</a>
 <a href="#interface">Interface demonstration</a>
 </nav>
 <section aria-labelledby="heading-architecture" class="detail-section" id="architecture">
 <div class="prose">
 <h2 id="heading-architecture">User interface and independent receiver process</h2>
-<p>The main window allows users to select the appropriate card, set the collection duration and triggering method, as well as check the progress. The standard “Start” button initiates a separate reception process via QProcess. This reception process handles UDP communications and file writing, and reports the status of each stage back to the interface.</p>
+<p>The main window allows users to select the appropriate card, set the capture duration and triggering method, as well as check the progress. The standard “Start” button initiates a separate reception process via QProcess. This reception process handles UDP communications and file writing, and reports the status of each stage back to the interface.</p>
 <p>Before the collection process begins, the software checks the connection status, board parameters, and total disk space. Once all boards are confirmed to be ready, the software can be initiated in batches, or the process can be triggered by external factors. After each board has completed its DDR recording, the host PC will issue permission for network transmission.</p>
 </div>
 <figure class="figure figure-image">
@@ -60,7 +60,7 @@
 <img alt="Diagram showing the relationship between the Qt main window, the receiving process, the board-side DDR resources, and the original files." decoding="async" height="1020" loading="lazy" src="../assets/software/qt-udp-daq/software-architecture.svg?v=5" width="1880"/>
 <span aria-hidden="true">View the original image ↗</span>
 </a>
-<figcaption>The collection commands and progress are transmitted between the window and the receiving process. The original records are used for subsequent segmented playback purposes.</figcaption>
+<figcaption>Acquisition commands and progress are transmitted between the window and the receiving process. The original records are used for subsequent segmented playback purposes.</figcaption>
 </figure>
 </section>
 <section aria-labelledby="heading-recovery" class="detail-section" id="recovery">
@@ -70,8 +70,8 @@
 <p>After the first round is completed, the software will continue to send requests for missing data in each round. Only after all files and collection records have been submitted will the DDR resources on the board be released. If the board still retains records from the same session during interruptions, the missing data can be supplemented based on the saved list of missing entries.</p>
 </div>
 <figure class="figure figure-image">
-<a aria-label="From the flowcharts of link pre-checking, full-card triggering, peak-time data retrieval, missing data compensation, and file submission processes, you can view the original diagrams. New window appears." class="figure-link" href="../assets/software/qt-udp-daq/reliable-flow.svg" rel="noopener" target="_blank">
-<img alt="Flowchart of processes involved in link pre-checking, full-card triggering, peak-time data retrieval, gap filling, and file submission." decoding="async" height="1250" loading="lazy" src="../assets/software/qt-udp-daq/reliable-flow.svg" width="1880"/>
+<a aria-label="From the flowcharts of link pre-checking, full-card triggering, peak-time data retrieval, missing data compensation, and file submission processes, you can view the original diagrams. New window appears." class="figure-link" href="../assets/software/qt-udp-daq/reliable-flow.svg?v=8" rel="noopener" target="_blank">
+<img alt="Flowchart of processes involved in link pre-checking, full-card triggering, peak-time data retrieval, gap filling, and file submission." decoding="async" height="1250" loading="lazy" src="../assets/software/qt-udp-daq/reliable-flow.svg?v=8" width="1880"/>
 <span aria-hidden="true">View the original image ↗</span>
 </a>
 <figcaption>When all data is collected, the file is submitted and the DDR resources on the board are released. When the maximum number of retries is reached, the program retains the records that can be used for further checking and data collection.</figcaption>
@@ -87,7 +87,7 @@
 <section aria-labelledby="heading-interface" class="detail-section" id="interface">
 <div class="prose">
 <h2 id="heading-interface">Desktop interface</h2>
-<p>On the left side, you can configure triggering and collection parameters, as well as view running logs. On the right side, you can select channels and display waveform waveforms. The interface demonstrates how the software reads synthesized samples using its own recording interface.</p>
+<p>On the left side, you can configure triggering and acquisition parameters, as well as view running logs. On the right side, you can select channels and display waveform waveforms. The interface demonstrates how the software reads synthesized samples using its own recording interface.</p>
 </div>
 <figure class="figure figure-image host-figure">
 <a aria-label="The complete main interface of the Qt host PC, including the toolbar, input settings, log monitoring, channel control functions, and capabilities to view raw data images. New window." class="figure-link" href="../../assets/software/qt-udp-daq/host-ui.png" rel="noopener" target="_blank">
@@ -100,7 +100,7 @@
 <section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
 <div>
 <h2 id="contact-title">Discuss this project</h2>
-<p>You are welcome to discuss various data collection software options, related boards, or specific data retrieval requirements with us in the GitHub discussion forum.</p>
+<p>You are welcome to discuss various data acquisition software options, related boards, or specific data retrieval requirements with us in the GitHub discussion forum.</p>
 </div>
 <a class="button button-dark" href="https://github.com/yancheng-wen/yancheng-wen.github.io/discussions">Open GitHub Discussions <span aria-hidden="true">↗</span></a>
 </section>

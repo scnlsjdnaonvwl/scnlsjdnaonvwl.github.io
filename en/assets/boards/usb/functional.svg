@@ -10,43 +10,43 @@
   <rect width="1860" height="178" fill="url(#header)"/>
   <rect width="1860" height="7" fill="#68d6be"/>
   <g font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#102937">
-    <text x="58" y="88" font-size="51" font-weight="780" fill="#f5fdfc" textLength="660.81" lengthAdjust="spacingAndGlyphs">USB dual-channel capture card</text>
-    <text x="58" y="137" font-size="24" fill="#bbdcd9" textLength="956.79" lengthAdjust="spacingAndGlyphs">Two analog inputs are processed by the FPGA buffer, and then read back via USB to generate dual-track waveforms.</text>
-    <text x="60" y="221" font-size="21" font-weight="700" fill="#275769" textLength="229.4" lengthAdjust="spacingAndGlyphs">Sample points and waveform data</text>
+    <text x="58" y="88" font-size="51" font-weight="780" fill="#f5fdfc">Dual-channel USB DAQ</text>
+    <text x="58" y="137" font-size="24" fill="#bbdcd9">Two analog inputs → FPGA buffer → USB readout → two waveform traces</text>
+    <text x="60" y="221" font-size="21" font-weight="700" fill="#275769">Sample data</text>
     <path d="M379 365 H405" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/><path d="M732 365 H758" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/><path d="M1085 365 H1111" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/><path d="M1438 365 H1464" stroke="#33667a" stroke-width="3.5" marker-end="url(#data)"/>
     <rect x="58" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
   <rect x="59" y="257" width="7" height="224" rx="3.5" fill="#178579"/>
-  <text x="83" y="292" font-size="20" font-weight="700" fill="#178579">Analog PCB</text>
+  <text x="83" y="292" font-size="20" font-weight="700" fill="#178579">Custom PCB · Input</text>
   <text x="83" y="355" font-size="35" font-weight="760">RF1 / RF2</text>
-  <text x="83" y="411" font-size="22" fill="#345162">AC, load and bias</text>
-  <text x="83" y="448" font-size="22" fill="#345162">Dual ADC inputs</text>
+  <text x="83" y="411" font-size="22" fill="#345162">AC coupling, load and bias</text>
+  <text x="83" y="448" font-size="22" fill="#345162">Two inputs to ADC</text>
 <rect x="411" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
   <rect x="412" y="257" width="7" height="224" rx="3.5" fill="#2169A8"/>
-  <text x="436" y="292" font-size="20" font-weight="700" fill="#2169A8" textLength="187.09" lengthAdjust="spacingAndGlyphs">Self-drawn boards · Sampling</text>
-  <text x="436" y="355" font-size="35" font-weight="760" textLength="281" lengthAdjust="spacingAndGlyphs">Dual-channel ADC</text>
-  <text x="436" y="411" font-size="22" fill="#345162">Drawing U4 · AD9269</text>
-  <text x="436" y="448" font-size="22" fill="#345162" textLength="254.85" lengthAdjust="spacingAndGlyphs">Parallel sampling delivery to FMC</text>
+  <text x="436" y="292" font-size="20" font-weight="700" fill="#2169A8">Custom PCB · ADC</text>
+  <text x="436" y="355" font-size="35" font-weight="760">Dual ADC</text>
+  <text x="436" y="411" font-size="22" fill="#345162">U4 · AD9269</text>
+  <text x="436" y="448" font-size="22" fill="#345162">Parallel data to FMC</text>
 <rect x="764" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
   <rect x="765" y="257" width="7" height="224" rx="3.5" fill="#58529A"/>
-  <text x="789" y="292" font-size="20" font-weight="700" fill="#58529A" textLength="158.1" lengthAdjust="spacingAndGlyphs">External core board</text>
+  <text x="789" y="292" font-size="20" font-weight="700" fill="#58529A">Core board</text>
   <text x="789" y="355" font-size="35" font-weight="760">Kintex-7 / DDR</text>
-  <text x="789" y="411" font-size="22" fill="#345162">Timed A/B capture</text>
-  <text x="789" y="448" font-size="22" fill="#345162">DDR write · block read</text>
+  <text x="789" y="411" font-size="22" fill="#345162">Timed dual capture</text>
+  <text x="789" y="448" font-size="22" fill="#345162">Block reads from DDR</text>
 <rect x="1117" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
   <rect x="1118" y="257" width="7" height="224" rx="3.5" fill="#A46126"/>
-  <text x="1142" y="292" font-size="20" font-weight="700" fill="#A46126">Custom readout PCB</text>
+  <text x="1142" y="292" font-size="20" font-weight="700" fill="#A46126">Custom PCB · USB</text>
   <text x="1142" y="355" font-size="35" font-weight="760">FT601 / USB</text>
-  <text x="1142" y="411" font-size="22" fill="#345162">32-bit parallel FIFO</text>
-  <text x="1142" y="448" font-size="22" fill="#345162" textLength="237.34" lengthAdjust="spacingAndGlyphs">Connect via USB-A to the PC.</text>
+  <text x="1142" y="411" font-size="22" fill="#345162">32-bit FIFO</text>
+  <text x="1142" y="448" font-size="22" fill="#345162">USB-A to PC</text>
 <rect x="1470" y="244" width="318" height="250" rx="18" fill="white" stroke="#c8d9dd" stroke-width="2"/>
   <rect x="1471" y="257" width="7" height="224" rx="3.5" fill="#2C687C"/>
-  <text x="1495" y="292" font-size="20" font-weight="700" fill="#2C687C">Windows Host PC</text>
-  <text x="1495" y="355" font-size="35" font-weight="760" textLength="271.25" lengthAdjust="spacingAndGlyphs">Setting and Displaying</text>
-  <text x="1495" y="411" font-size="22" fill="#345162" textLength="281" lengthAdjust="spacingAndGlyphs">D3XX reads dual-channel records.</text>
-  <text x="1495" y="448" font-size="22" fill="#345162">Plot &amp; save raw</text>
+  <text x="1495" y="292" font-size="20" font-weight="700" fill="#2C687C">Windows host</text>
+  <text x="1495" y="355" font-size="35" font-weight="760">Setup and plot</text>
+  <text x="1495" y="411" font-size="22" fill="#345162">D3XX reads both paths.</text>
+  <text x="1495" y="448" font-size="22" fill="#345162">Plot and save raw data.</text>
     <path d="M1629 506 V571 H923 V510" fill="none" stroke="#59719c" stroke-width="3.3" stroke-dasharray="10 8" marker-end="url(#control)"/>
-    <text x="946" y="612" fill="#405d87" font-size="22">Host → FT601 → FPGA: capture duration</text>
+    <text x="946" y="612" fill="#405d87" font-size="22">The host sends capture duration to the FPGA through the FT601.</text>
     <rect x="58" y="661" width="1733" height="70" rx="13" fill="#dfebe8"/>
-    <text x="84" y="704" fill="#2d4e58" font-size="22" textLength="1526.68" lengthAdjust="spacingAndGlyphs">The drawing U4 indicates the use of AD9269. For integrated debugging purposes, AD9251 is used for bit line mapping, and an external Kintex-7 core board is connected via FMC.</text>
+    <text x="84" y="704" fill="#2d4e58" font-size="22">The schematic specifies AD9269 at U4. Testing used AD9251 bit mapping and an external Kintex-7 core board via FMC.</text>
   </g>
 </svg>

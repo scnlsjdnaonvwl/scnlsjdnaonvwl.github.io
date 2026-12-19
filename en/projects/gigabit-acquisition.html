@@ -52,8 +52,8 @@
 <p>After the links are aligned, the sample points are reorganized according to the JESD byte order. The collected data is organized into 16-bit samples, with 128-bit data packets being transmitted per clock cycle.</p>
 </div>
 <figure class="figure figure-image">
-<a aria-label="Detailed diagrams of the dual-channel AD9680 device, including the JESD204B interface, DDR3 memory cache, and Gigabit Ethernet port. Click to view the full size images in a new window." class="figure-link" href="../assets/gigabit-acquisition-architecture-public.svg?v=3" rel="noopener" target="_blank">
-<img alt="Detailed schematics of the dual-channel AD9680, JesD204B, DDR3 cache, and Gigabit network interface." decoding="async" height="1450" loading="lazy" src="../assets/gigabit-acquisition-architecture-public.svg?v=3" width="2400"/>
+<a aria-label="Detailed diagrams of the dual-channel AD9680 device, including the JESD204B interface, DDR3 memory cache, and Gigabit Ethernet port. Click to view the full size images in a new window." class="figure-link" href="../assets/gigabit-acquisition-architecture-public.svg?v=8" rel="noopener" target="_blank">
+<img alt="Detailed schematics of the dual-channel AD9680, JesD204B, DDR3 cache, and Gigabit network interface." decoding="async" height="1450" loading="lazy" src="../assets/gigabit-acquisition-architecture-public.svg?v=8" width="2400"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>Detailed schematics of the dual-channel AD9680, JesD204B, DDR3 cache, and Gigabit network interface.</figcaption>
@@ -63,11 +63,11 @@
 <div class="prose">
 <h2 id="heading-capture">Triggering, clock domains and DDR storage</h2>
 <p>The host can be immediately monitored using UDP commands, or it can be set up to wait for triggers from the front-end or backplane. After the gatekeeping mechanism is activated, two streams of 128-bit data are sent to the asynchronous FIFO. In the DDR user clock domain, these data are expanded to 256 bits in size.</p>
-<p>The two AXI4 Master devices share the same DDR3 controller, allowing them to write data to their respective address regions. Each write operation involves 512 bytes of data. Once the configured collection rate is reached, the state machine stops writing data and enters the read phase.</p>
+<p>Two AXI4 masters share one DDR3 controller and write to separate address ranges in 512-byte bursts. Once the requested amount of data is stored, the state machine switches to readback.</p>
 </div>
 <figure class="figure figure-image">
-<a aria-label="A detailed flowchart illustrating the process of Gigabit capture cards from power-on, command activation, to subsequent UDP read operations. View the full image in a new window." class="figure-link" href="../assets/gigabit-acquisition-flow-public.svg?v=3" rel="noopener" target="_blank">
-<img alt="A detailed flowchart showing the process of Gigabit capture cards from power-on, command activation, to UDP read-back after data acquisition." decoding="async" height="1700" loading="lazy" src="../assets/gigabit-acquisition-flow-public.svg?v=3" width="2400"/>
+<a aria-label="A detailed flowchart illustrating the process of Gigabit capture cards from power-on, command activation, to subsequent UDP read operations. View the full image in a new window." class="figure-link" href="../assets/gigabit-acquisition-flow-public.svg?v=8" rel="noopener" target="_blank">
+<img alt="A detailed flowchart showing the process of Gigabit capture cards from power-on, command activation, to UDP read-back after data acquisition." decoding="async" height="1700" loading="lazy" src="../assets/gigabit-acquisition-flow-public.svg?v=8" width="2400"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>A detailed flowchart showing the process of Gigabit capture cards from power-on, command activation, to UDP read-back after data acquisition.</figcaption>
@@ -119,8 +119,8 @@
 <p>Each time, one field from each of the two groups is selected, and these fields are concatenated in order from 1 to 4. Then, the result is combined with the next set of data. In this way, 16,384 samples per channel are generated, totaling 131,072 sample points. The two sets of data remain independent of each other.</p>
 </div>
 <figure class="figure figure-image" style="margin-bottom:1.25rem">
-<a class="figure-link" href="../assets/gigabit-validation/unpack.svg" rel="noopener" target="_blank">
-<img alt="The same original ILA data was recombined offline. Starting from index 8,192, 2,049 sample points were selected for use in the reconstruction. Both curves share the same vertical axis, with their respective starting code values being 1,940 and −2,000." height="464" loading="lazy" src="../assets/gigabit-validation/unpack.svg" style="height:auto" width="1080"/>
+<a class="figure-link" href="../assets/gigabit-validation/unpack.svg?v=8" rel="noopener" target="_blank">
+<img alt="The same original ILA data was recombined offline. Starting from index 8,192, 2,049 sample points were selected for use in the reconstruction. Both curves share the same vertical axis, with their respective starting code values being 1,940 and −2,000." height="464" loading="lazy" src="../assets/gigabit-validation/unpack.svg?v=8" style="height:auto" width="1080"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>The same original ILA data was recombined offline. Starting from index 8,192, 2,049 sample points were selected for use in the reconstruction. Both curves share the same vertical axis, with their respective starting code values being 1,940 and −2,000.</figcaption>

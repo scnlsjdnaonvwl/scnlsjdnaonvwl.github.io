@@ -56,7 +56,7 @@
 <img alt="After synchronous reading from the four channels, the data is divided into two processes: real-time phase calculation and trigger-based storage. The sampled values and their corresponding phases are then written to the DDR3 memory. These data can be read back by the host via PCIe." decoding="async" height="1100" loading="lazy" src="../assets/phase-measurement-architecture.svg?v=5" style="height:auto" width="1680"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
-<figcaption>In the engineering structure diagram, the DAC output and the host snapshot utilize the same continuous phase. Triggering mechanism only affects batch storage operations, while real-time phase calculation continues to run as usual.</figcaption>
+<figcaption>The DAC and host snapshots share the same unwrapped phase. Triggering controls batch storage while phase processing continues.</figcaption>
 </figure>
 </section>
 <section aria-labelledby="heading-schematics" class="detail-section" id="schematics">
@@ -83,18 +83,18 @@
 <div class="prose">
 <h2 id="heading-phase">From wrapped to continuous phase</h2>
 <p>Amplitudes from A and B and signs from C and D form the inputs for a four-quadrant arctangent. CORDIC returns a wrapped phase. Counting crossings at ±π yields a continuous phase trace. Unwrapping requires the true change between consecutive valid samples to stay below π.</p>
-<p>The continuous phase data is mapped into 14-bit DAC values. The host can maintain a 10 kHz rate of tracking, thereby obtaining 32-bit precise phase snapshots.</p>
+<p>The FPGA maps the unwrapped phase to a 14-bit DAC code. A 10 kHz track-and-hold circuit provides stable 32-bit phase snapshots for the host.</p>
 </div>
 </section>
 <section aria-labelledby="heading-capture" class="detail-section" id="capture">
 <div class="prose">
 <h2 id="heading-capture">Triggering, framing and PCIe readout</h2>
-<p>The batch collection session is triggered by software or external hardware actions. The four signals and their phases need to be processed together, taking into account any pipeline delays that may occur. Then, the data is framed into groups. Each group contains four channels of data and their phases. Each channel consists of 128 16-bit values, totaling 1,280 bytes of data.</p>
+<p>A software or external hardware trigger starts a batch capture. After pipeline alignment, the FPGA packs channels A–D and one phase stream into each group. Five streams × 128 samples × 16 bits give 1,280 bytes per group.</p>
 <p>The sample data is transferred to the DDR3 write state machine via the asynchronous FIFO. The host device reads the data back in batches using XDMA. The same PCIe link is also used for triggering operations and querying status through the register interface.</p>
 </div>
 <figure class="figure figure-image">
-<a aria-label="Detailed flowchart for four-channel synchronous sampling, phase calculation, real-time output, and batch storage of data. View the full image in a new window." class="figure-link" href="../assets/phase-measurement-flow-public.svg?v=3" rel="noopener" target="_blank">
-<img alt="Detailed flowchart for four-channel synchronous sampling, phase calculation, real-time output, and batch storage of data." decoding="async" height="1923" loading="lazy" src="../assets/phase-measurement-flow-public.svg?v=3" width="2600"/>
+<a aria-label="Detailed flowchart for four-channel synchronous sampling, phase calculation, real-time output, and batch storage of data. View the full image in a new window." class="figure-link" href="../assets/phase-measurement-flow-public.svg?v=8" rel="noopener" target="_blank">
+<img alt="Detailed flowchart for four-channel synchronous sampling, phase calculation, real-time output, and batch storage of data." decoding="async" height="1923" loading="lazy" src="../assets/phase-measurement-flow-public.svg?v=8" width="2600"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>Detailed flowchart for four-channel synchronous sampling, phase calculation, real-time output, and batch storage of data.</figcaption>
@@ -116,8 +116,8 @@
 <p>The two values exported by ILA are interpreted as 14-bit signed numbers. The same scale is used for the vertical axis. In the recorded data, channel A shows a clear periodic waveform. Channel B ranges from -5,608 to 6,051, while channel B ranges from 350 to 358.</p>
 </div>
 <figure class="figure figure-image" style="margin-bottom:1.25rem">
-<a class="figure-link" href="../assets/phase-validation/adc500.svg" rel="noopener" target="_blank">
-<img alt="500 kHz – Reading the first 129 sample points from the ILA CSV file saved during the engineering process. Both channels use the same code scale; the horizontal axis represents the sample sequence numbers." height="464" loading="lazy" src="../assets/phase-validation/adc500.svg" style="height:auto" width="1080"/>
+<a class="figure-link" href="../assets/phase-validation/adc500.svg?v=8" rel="noopener" target="_blank">
+<img alt="500 kHz – Reading the first 129 sample points from the ILA CSV file saved during the engineering process. Both channels use the same code scale; the horizontal axis represents the sample sequence numbers." height="464" loading="lazy" src="../assets/phase-validation/adc500.svg?v=8" style="height:auto" width="1080"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>500 kHz – Reading the first 129 sample points from the ILA CSV file saved during the engineering process. Both channels use the same code scale; the horizontal axis represents the sample sequence numbers.</figcaption>
@@ -134,15 +134,15 @@
 <figcaption>The Vivado 2019.2 playback indicates that the original ILA values are set to 700 kHz. The first two lines represent the inputs for channel A, while the next two lines represent those for channel B. The vertical axes of each line are scaled independently.</figcaption>
 </figure>
 <div class="prose">
-<p>This time, the value of route A fluctuated between -5,299 and 5,789. Route B, on the other hand, remained stable, with values ranging from 349 to 358. Although there were also significant fluctuations in the values of route B, the actual peak values were only 9 units.</p>
+<p>This time, the value of channel A fluctuated between -5,299 and 5,789. Channel B, on the other hand, remained stable, with values ranging from 349 to 358. Although there were also significant fluctuations in the values of channel B, the actual peak values were only 9 units.</p>
 <p>I have converted both the hexadecimal numbers output by the buffer and the signed digital signals into 14-bit formats, then performed point-by-point comparisons. The original ILA contains 1,024 sample points; by staggering the comparisons, each channel can compare 1,023 pairs of values. Additionally, two independent CSV files were generated for further verification. The results are as follows:</p>
 </div>
 <table class="spec-table" style="margin-bottom:1.25rem">
 <thead><tr><th scope="col">Data source</th><th scope="col">Match the sample points in a staggered manner after one iteration</th></tr></thead>
 <tbody>
-<tr><th scope="row">700 kHz · ILA</th><td>Route A: 1,023 / 1,023; Route B: 1,023 / 1,023.</td></tr>
-<tr><th scope="row">500 kHz · CSV</th><td>Route A: 1,023 / 1,023; Route B: 1,023 / 1,023.</td></tr>
-<tr><th scope="row">700 kHz · CSV</th><td>Route A: 1,023 / 1,023; Route B: 1,023 / 1,023.</td></tr>
+<tr><th scope="row">700 kHz · ILA</th><td>Channel A: 1,023 / 1,023; Channel B: 1,023 / 1,023.</td></tr>
+<tr><th scope="row">500 kHz · CSV</th><td>Channel A: 1,023 / 1,023; Channel B: 1,023 / 1,023.</td></tr>
+<tr><th scope="row">700 kHz · CSV</th><td>Channel A: 1,023 / 1,023; Channel B: 1,023 / 1,023.</td></tr>
 </tbody>
 </table>
 <div class="prose">

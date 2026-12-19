@@ -2,98 +2,98 @@
 <rect x="0" y="0" width="1440" height="960" fill="#edf3f8" rx="0" stroke="none"/>
 <rect x="0" y="0" width="1440" height="128" fill="#10253a" rx="0" stroke="none"/>
 <rect x="0" y="0" width="1440" height="6" fill="#42bda9" rx="0" stroke="none"/>
-<text x="42" y="43" font-size="19" fill="#85e2d5" font-weight="600">Synchronous triggering system / Kintex-7 · Vivado 2019.2</text>
-<text x="40" y="99" font-size="39" fill="white" font-weight="700">Host commands to 17 outputs</text>
+<text x="42" y="43" font-size="19" fill="#85e2d5" font-weight="600">Synchronous trigger system  /  Kintex-7 · Vivado 2019.2</text>
+<text x="40" y="99" font-size="39" fill="white" font-weight="700">Host commands to 17 trigger outputs</text>
 <path d="M1010 85h50V48h84v37h60V48h84v37h104" fill="none" stroke="#4bc9b7" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="28" y="148" width="1384" height="240" fill="#f8fbfd" rx="18" stroke="#d2e1e9"/>
-<text x="51" y="187" font-size="24" fill="#3b536a" font-weight="700" textLength="317.36" lengthAdjust="spacingAndGlyphs">01 Communication and Command Parsing</text>
-<text x="882" y="186" font-size="18" fill="#50677c" font-weight="400">Windows → Triggers the signal board → FPGA</text>
+<text x="51" y="187" font-size="24" fill="#3b536a" font-weight="700">01   Command interfaces</text>
+<text x="882" y="186" font-size="18" fill="#50677c" font-weight="400">Windows → trigger board → FPGA</text>
 <rect x="48" y="207" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="48" y="208" width="6" height="158" fill="#00776e" rx="3" stroke="none"/>
-<text x="67" y="244" font-size="23" fill="#00776e" font-weight="700">Windows Host PC</text>
-<text x="67" y="278" font-size="19" fill="#10253a" font-weight="400" textLength="219.95" lengthAdjust="spacingAndGlyphs">Choose between serial port or UDP.</text>
-<text x="67" y="309" font-size="19" fill="#10253a" font-weight="400" textLength="281" lengthAdjust="spacingAndGlyphs">Set channel offset and auxiliary reference values.</text>
-<text x="67" y="340" font-size="19" fill="#10253a" font-weight="400">Select outputs</text>
+<text x="67" y="244" font-size="23" fill="#00776e" font-weight="700">Windows host</text>
+<text x="67" y="278" font-size="19" fill="#10253a" font-weight="400">Select serial or UDP.</text>
+<text x="67" y="309" font-size="19" fill="#10253a" font-weight="400">Set delays and AUX reference.</text>
+<text x="67" y="340" font-size="19" fill="#10253a" font-weight="400">Select active outputs.</text>
 <path d="M360 287h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="392" y="207" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="392" y="208" width="6" height="158" fill="#2451ac" rx="3" stroke="none"/>
 <text x="411" y="244" font-size="23" fill="#2451ac" font-weight="700">Two interfaces</text>
 <text x="411" y="278" font-size="19" fill="#10253a" font-weight="400">USB-C → CH342K</text>
 <text x="411" y="309" font-size="19" fill="#10253a" font-weight="400">Ethernet → CH9121T</text>
-<text x="411" y="340" font-size="19" fill="#10253a" font-weight="400" textLength="273.04" lengthAdjust="spacingAndGlyphs">Both UART ports receive signals independently.</text>
+<text x="411" y="340" font-size="19" fill="#10253a" font-weight="400">Two independent UARTs</text>
 <path d="M704 287h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="736" y="207" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="736" y="208" width="6" height="158" fill="#694398" rx="3" stroke="none"/>
-<text x="755" y="244" font-size="23" fill="#694398" font-weight="700" textLength="213.9" lengthAdjust="spacingAndGlyphs">Dual-path command parsing</text>
-<text x="755" y="278" font-size="19" fill="#10253a" font-weight="400" textLength="238.7" lengthAdjust="spacingAndGlyphs">Each keeps its own parsing state intact.</text>
-<text x="755" y="309" font-size="19" fill="#10253a" font-weight="400" textLength="282" lengthAdjust="spacingAndGlyphs">Identify steps, references, and OUT values.</text>
-<text x="755" y="340" font-size="19" fill="#10253a" font-weight="400">Reply to source</text>
+<text x="755" y="244" font-size="23" fill="#694398" font-weight="700">Command parsers</text>
+<text x="755" y="278" font-size="19" fill="#10253a" font-weight="400">Keep separate parser states.</text>
+<text x="755" y="309" font-size="19" fill="#10253a" font-weight="400">Parse step, ref and OUT.</text>
+<text x="755" y="340" font-size="19" fill="#10253a" font-weight="400">Echo on the source port.</text>
 <path d="M1048 287h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="1080" y="207" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="1080" y="208" width="6" height="158" fill="#a55310" rx="3" stroke="none"/>
-<text x="1099" y="244" font-size="23" fill="#a55310" font-weight="700" textLength="178.25" lengthAdjust="spacingAndGlyphs">Configuration registers</text>
-<text x="1099" y="278" font-size="19" fill="#10253a" font-weight="400">CH1A is set to zero.</text>
-<text x="1099" y="309" font-size="19" fill="#10253a" font-weight="400">Add signed offsets</text>
-<text x="1099" y="340" font-size="19" fill="#10253a" font-weight="400" textLength="282" lengthAdjust="spacingAndGlyphs">Save the EX_TRIG reference index.</text>
+<text x="1099" y="244" font-size="23" fill="#a55310" font-weight="700">Settings</text>
+<text x="1099" y="278" font-size="19" fill="#10253a" font-weight="400">CH1A sets time zero.</text>
+<text x="1099" y="309" font-size="19" fill="#10253a" font-weight="400">Accumulate signed offsets.</text>
+<text x="1099" y="340" font-size="19" fill="#10253a" font-weight="400">Save EX_TRIG reference.</text>
 <rect x="28" y="406" width="1384" height="240" fill="#f8fbfd" rx="18" stroke="#d2e1e9"/>
-<text x="51" y="445" font-size="24" fill="#3b536a" font-weight="700" textLength="391.76" lengthAdjust="spacingAndGlyphs">02    Preparation of parameters for this trigger</text>
-<text x="882" y="444" font-size="18" fill="#50677c" font-weight="400" textLength="453.11" lengthAdjust="spacingAndGlyphs">System clock domain → 500 MHz output clock domain</text>
+<text x="51" y="445" font-size="24" fill="#3b536a" font-weight="700">02   Prepare each trigger</text>
+<text x="882" y="444" font-size="18" fill="#50677c" font-weight="400">System clock → 500 MHz output clock</text>
 <rect x="48" y="465" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="48" y="466" width="6" height="158" fill="#00776e" rx="3" stroke="none"/>
-<text x="67" y="502" font-size="23" fill="#00776e" font-weight="700" textLength="213.9" lengthAdjust="spacingAndGlyphs">Select the latch output mode</text>
-<text x="67" y="536" font-size="19" fill="#10253a" font-weight="400">OUT selects channels</text>
-<text x="67" y="567" font-size="19" fill="#10253a" font-weight="400">17-bit mask per channel</text>
-<text x="67" y="598" font-size="19" fill="#10253a" font-weight="400">UART priority</text>
+<text x="67" y="502" font-size="23" fill="#00776e" font-weight="700">Latch selection</text>
+<text x="67" y="536" font-size="19" fill="#10253a" font-weight="400">OUT selects channels.</text>
+<text x="67" y="567" font-size="19" fill="#10253a" font-weight="400">Apply a 17-bit mask.</text>
+<text x="67" y="598" font-size="19" fill="#10253a" font-weight="400">Serial wins on a tie.</text>
 <path d="M360 545h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="392" y="465" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="392" y="466" width="6" height="158" fill="#2451ac" rx="3" stroke="none"/>
-<text x="411" y="502" font-size="23" fill="#2451ac" font-weight="700" textLength="213.9" lengthAdjust="spacingAndGlyphs">Calculating relative times</text>
-<text x="411" y="536" font-size="19" fill="#10253a" font-weight="400">Per-channel delays</text>
-<text x="411" y="567" font-size="19" fill="#10253a" font-weight="400">Aux follows any main</text>
-<text x="411" y="598" font-size="19" fill="#10253a" font-weight="400" textLength="206.15" lengthAdjust="spacingAndGlyphs">Then, add the own offset to it.</text>
+<text x="411" y="502" font-size="23" fill="#2451ac" font-weight="700">Relative timing</text>
+<text x="411" y="536" font-size="19" fill="#10253a" font-weight="400">Use each main delay.</text>
+<text x="411" y="567" font-size="19" fill="#10253a" font-weight="400">AUX references a main output.</text>
+<text x="411" y="598" font-size="19" fill="#10253a" font-weight="400">Add the AUX offset.</text>
 <path d="M704 545h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="736" y="465" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="736" y="466" width="6" height="158" fill="#694398" rx="3" stroke="none"/>
-<text x="755" y="502" font-size="23" fill="#694398" font-weight="700" textLength="213.9" lengthAdjust="spacingAndGlyphs">Unified waiting criteria</text>
-<text x="755" y="536" font-size="19" fill="#10253a" font-weight="400" textLength="209.25" lengthAdjust="spacingAndGlyphs">Add to the total waiting amount</text>
-<text x="755" y="567" font-size="19" fill="#10253a" font-weight="400" textLength="282" lengthAdjust="spacingAndGlyphs">Allowing for an earlier output compared to CH1A.</text>
-<text x="755" y="598" font-size="19" fill="#10253a" font-weight="400">Cycles + half-cycle bit</text>
+<text x="755" y="502" font-size="23" fill="#694398" font-weight="700">Common delay</text>
+<text x="755" y="536" font-size="19" fill="#10253a" font-weight="400">Add a shared wait.</text>
+<text x="755" y="567" font-size="19" fill="#10253a" font-weight="400">Allow edges before CH1A.</text>
+<text x="755" y="598" font-size="19" fill="#10253a" font-weight="400">Split cycles and half cycles.</text>
 <path d="M1048 545h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="1080" y="465" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="1080" y="466" width="6" height="158" fill="#a55310" rx="3" stroke="none"/>
-<text x="1099" y="502" font-size="23" fill="#a55310" font-weight="700">CDC</text>
-<text x="1099" y="536" font-size="19" fill="#10253a" font-weight="400">Latch count + mask</text>
-<text x="1099" y="567" font-size="19" fill="#10253a" font-weight="400" textLength="282" lengthAdjust="spacingAndGlyphs">The flip flag is synchronized to the output domain.</text>
-<text x="1099" y="598" font-size="19" fill="#10253a" font-weight="400" textLength="282" lengthAdjust="spacingAndGlyphs">Changes will be loaded collectively once detected.</text>
+<text x="1099" y="502" font-size="23" fill="#a55310" font-weight="700">Clock crossing</text>
+<text x="1099" y="536" font-size="19" fill="#10253a" font-weight="400">Latch counts and mask.</text>
+<text x="1099" y="567" font-size="19" fill="#10253a" font-weight="400">Synchronize a toggle flag.</text>
+<text x="1099" y="598" font-size="19" fill="#10253a" font-weight="400">Load all on toggle.</text>
 <rect x="28" y="664" width="1384" height="240" fill="#f8fbfd" rx="18" stroke="#d2e1e9"/>
-<text x="51" y="703" font-size="24" fill="#3b536a" font-weight="700" textLength="280.16" lengthAdjust="spacingAndGlyphs">03 Parallel scheduling per path</text>
+<text x="51" y="703" font-size="24" fill="#3b536a" font-weight="700">03   Parallel pulse scheduling</text>
 <text x="882" y="702" font-size="18" fill="#50677c" font-weight="400">CH1A – CH8A   /   CH1B – CH8B   /   EX_TRIG</text>
 <rect x="48" y="723" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="48" y="724" width="6" height="158" fill="#00776e" rx="3" stroke="none"/>
 <text x="67" y="760" font-size="23" fill="#00776e" font-weight="700">Countdown</text>
-<text x="67" y="794" font-size="19" fill="#10253a" font-weight="400">Shared start event</text>
-<text x="67" y="825" font-size="19" fill="#10253a" font-weight="400" textLength="243.5" lengthAdjust="spacingAndGlyphs">Each full cycle lasts for 2 nanoseconds.</text>
-<text x="67" y="856" font-size="19" fill="#10253a" font-weight="400">Wait per output</text>
+<text x="67" y="794" font-size="19" fill="#10253a" font-weight="400">Start all selected timers.</text>
+<text x="67" y="825" font-size="19" fill="#10253a" font-weight="400">One cycle = 2 ns.</text>
+<text x="67" y="856" font-size="19" fill="#10253a" font-weight="400">Wait independently.</text>
 <path d="M360 803h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="392" y="723" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="392" y="724" width="6" height="158" fill="#2451ac" rx="3" stroke="none"/>
-<text x="411" y="760" font-size="23" fill="#2451ac" font-weight="700" textLength="178.25" lengthAdjust="spacingAndGlyphs">Half-cycle selection</text>
-<text x="411" y="794" font-size="19" fill="#10253a" font-weight="400">Even ns · rising</text>
-<text x="411" y="825" font-size="19" fill="#10253a" font-weight="400">Odd ns · falling</text>
-<text x="411" y="856" font-size="19" fill="#10253a" font-weight="400">Same edge phase</text>
+<text x="411" y="760" font-size="23" fill="#2451ac" font-weight="700">Edge select</text>
+<text x="411" y="794" font-size="19" fill="#10253a" font-weight="400">Even ns → rising edge</text>
+<text x="411" y="825" font-size="19" fill="#10253a" font-weight="400">Odd ns → falling edge</text>
+<text x="411" y="856" font-size="19" fill="#10253a" font-weight="400">Match start and end phases.</text>
 <path d="M704 803h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="736" y="723" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="736" y="724" width="6" height="158" fill="#694398" rx="3" stroke="none"/>
-<text x="755" y="760" font-size="23" fill="#694398" font-weight="700" textLength="263.74" lengthAdjust="spacingAndGlyphs">ODDR dual-edge output</text>
-<text x="755" y="794" font-size="19" fill="#10253a" font-weight="400" textLength="281" lengthAdjust="spacingAndGlyphs">D1 and D2 respectively control each half-cycle.</text>
-<text x="755" y="825" font-size="19" fill="#10253a" font-weight="400">500 MHz clock frequency</text>
-<text x="755" y="856" font-size="19" fill="#10253a" font-weight="400" textLength="186.15" lengthAdjust="spacingAndGlyphs">Nominal step size: 1 ns</text>
+<text x="755" y="760" font-size="23" fill="#694398" font-weight="700">ODDR output</text>
+<text x="755" y="794" font-size="19" fill="#10253a" font-weight="400">D1/D2 drive half cycles.</text>
+<text x="755" y="825" font-size="19" fill="#10253a" font-weight="400">500 MHz clock</text>
+<text x="755" y="856" font-size="19" fill="#10253a" font-weight="400">Nominal step: 1 ns</text>
 <path d="M1048 803h28m-8 -6l8 6 -8 6" fill="none" stroke="#698695" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="1080" y="723" width="312" height="160" fill="white" rx="12" stroke="#cedee6"/>
 <rect x="1080" y="724" width="6" height="158" fill="#a55310" rx="3" stroke="none"/>
-<text x="1099" y="760" font-size="23" fill="#a55310" font-weight="700" textLength="213.9" lengthAdjust="spacingAndGlyphs">Fixed-width trigger pulses</text>
-<text x="1099" y="794" font-size="19" fill="#10253a" font-weight="400">16 main + 1 aux</text>
+<text x="1099" y="760" font-size="23" fill="#a55310" font-weight="700">Fixed pulse width</text>
+<text x="1099" y="794" font-size="19" fill="#10253a" font-weight="400">16 main outputs + AUX</text>
 <text x="1099" y="825" font-size="19" fill="#10253a" font-weight="400">High for 500,000 cycles</text>
-<text x="1099" y="856" font-size="19" fill="#10253a" font-weight="400" textLength="195.59" lengthAdjust="spacingAndGlyphs">Nominal pulse width: 1 ms</text>
-<text x="42" y="943" font-size="18" fill="#52677b" font-weight="400" textLength="1041.36" lengthAdjust="spacingAndGlyphs">The timing reference is based on the output edge of CH1A during the same trigger event. The host communication time and the relative delay between channels are calculated separately.</text>
+<text x="1099" y="856" font-size="19" fill="#10253a" font-weight="400">Nominal width: 1 ms</text>
+<text x="42" y="943" font-size="18" fill="#52677b" font-weight="400">Offsets refer to the CH1A edge in the same trigger event. Host latency is separate from interchannel delay.</text>
 </svg>

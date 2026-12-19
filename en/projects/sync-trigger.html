@@ -99,8 +99,8 @@
 <p>The computer sends control commands via serial ports or UDP. The FPGA stores the status of command parsing for both channels. After receiving the “OUT” signal, the channel selection and delay parameters are locked into memory. The selected channel starts timing from the same event, ensuring that the output order is not affected by the communication delays associated with sending commands one by one.</p>
 </div>
 <figure class="figure">
-<a class="figure-link" href="../assets/sync-trigger/architecture.svg" rel="noopener" target="_blank">
-<img alt="System diagram" decoding="async" height="960" loading="lazy" src="../assets/sync-trigger/architecture.svg" width="1440"/>
+<a class="figure-link" href="../assets/sync-trigger/architecture.svg?v=8" rel="noopener" target="_blank">
+<img alt="System diagram" decoding="async" height="960" loading="lazy" src="../assets/sync-trigger/architecture.svg?v=8" width="1440"/>
 <span>View full size ↗</span>
 </a>
 <figcaption>System diagram. The host PC sets the trigger parameters, while the FPGA is responsible for command parsing, transferring data across different clock domains, and scheduling the output of 17 channels simultaneously.</figcaption>
@@ -133,8 +133,8 @@
 <p>A whole-cycle countdown selects the output cycle. The least significant bit selects the rising or falling ODDR edge. Using the same edge phase at the end keeps the pulse high for 500,000 cycles.</p>
 </div>
 <figure class="figure">
-<a class="figure-link" href="../assets/sync-trigger/timing.svg" rel="noopener" target="_blank">
-<img alt="Schematic diagram of timing relationships" decoding="async" height="710" loading="lazy" src="../assets/sync-trigger/timing.svg" width="1440"/>
+<a class="figure-link" href="../assets/sync-trigger/timing.svg?v=8" rel="noopener" target="_blank">
+<img alt="Schematic diagram of timing relationships" decoding="async" height="710" loading="lazy" src="../assets/sync-trigger/timing.svg?v=8" width="1440"/>
 <span>View full size ↗</span>
 </a>
 <figcaption>Schematic diagram showing the timing relationship. By adjusting the offset of the same path from 0 to +1 ns and +2 ns, it can be seen that the pulse origins fall at adjacent clock edges, one after another.</figcaption>
@@ -210,8 +210,8 @@
 <p>Set CH3B to +4 ns, and CH4B to -4 ns. First, let EX_TRIG track CH3B; adjust the fine-tuning from +1 ns to -1 ns. Then, maintain the value at -1 ns and switch to CH4B. This way, we can verify both the direction of fine-tuning and the selection of the reference channel.</p>
 </div>
 <figure class="figure figure-image">
-<a class="figure-link" href="../assets/trigger-validation/follow.svg" rel="noopener" target="_blank">
-<img alt="Three independent ILA CSV calculation results. Each row represents one configuration, with the scheduling time indicated by dots. The values for EX_TRIG relative to CH1A are +5, +3, and −5 ns, respectively." height="464" loading="lazy" src="../assets/trigger-validation/follow.svg" style="height:auto" width="1080"/>
+<a class="figure-link" href="../assets/trigger-validation/follow.svg?v=8" rel="noopener" target="_blank">
+<img alt="Three independent ILA CSV calculation results. Each row represents one configuration, with the scheduling time indicated by dots. The values for EX_TRIG relative to CH1A are +5, +3, and −5 ns, respectively." height="464" loading="lazy" src="../assets/trigger-validation/follow.svg?v=8" style="height:auto" width="1080"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>Three independent ILA CSV calculation results. Each row represents one configuration, with the scheduling time indicated by dots. The values for EX_TRIG relative to CH1A are +5, +3, and −5 ns, respectively.</figcaption>

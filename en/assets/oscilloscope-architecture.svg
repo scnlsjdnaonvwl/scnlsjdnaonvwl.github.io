@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1400" viewBox="0 0 2200 1400" role="img" aria-labelledby="title desc">
-  <title id="title">Four-channel 250 MSPS oscilloscope DAQ card: FPGA schematic</title>
-  <desc id="desc">This diagram illustrates the structural and functional relationships between the analog front end, ADS4249 chip, Kintex-7 FPGA-based acquisition and triggering logic, AXI data transfer mechanisms, DDR3 memory components, PCIe XDMA technology, and the Windows operating system. It also shows how these components interact with each other.</desc>
+  <title id="title">Four-channel 250 MSPS oscilloscope · FPGA architecture</title>
+  <desc id="desc">Kintex-7 XC7K325T-2 · 2× ADS4249 · 2 GiB DDR3 · PCIe Gen2 ×4 · Vivado 2019.2</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f5f8fc"/>
@@ -58,16 +58,16 @@
   <circle cx="260" cy="1290" r="330" fill="#4a2b9c" opacity="0.07"/>
 
   <g class="sans">
-    <text x="70" y="72" class="title">Four-channel 250 MSPS oscilloscope DAQ card · FPGA schematic</text>
+    <text x="70" y="72" class="title">Four-channel 250 MSPS oscilloscope · FPGA architecture</text>
     <text x="72" y="111" class="subtitle">Kintex-7 XC7K325T-2 · 2× ADS4249 · 2 GiB DDR3 · PCIe Gen2 ×4 · Vivado 2019.2</text>
     <rect x="1860" y="45" width="270" height="56" rx="28" fill="#e9f1fa" stroke="#2a7db4"/>
-    <text x="1995" y="80" text-anchor="middle" class="h2" fill="#076b89" textLength="236.62" lengthAdjust="spacingAndGlyphs">FPGA data acquisition unit</text>
+    <text x="1995" y="80" text-anchor="middle" class="h2" fill="#076b89">FPGA acquisition</text>
 
     <!-- Zone headers -->
-    <text x="72" y="174" class="zone" fill="#1760ac" textLength="240.9" lengthAdjust="spacingAndGlyphs">Analog inputs and AFEs</text>
-    <text x="515" y="174" class="zone" fill="#007460" textLength="151.56" lengthAdjust="spacingAndGlyphs">High-speed ADCs</text>
+    <text x="72" y="174" class="zone" fill="#1760ac">Analog inputs</text>
+    <text x="515" y="174" class="zone" fill="#007460">High-speed ADCs</text>
     <text x="800" y="174" class="zone" fill="#1760ac">XC7K325T FPGA</text>
-    <text x="1712" y="174" class="zone" fill="#a14f08" textLength="227.85" lengthAdjust="spacingAndGlyphs">Storage and host interface</text>
+    <text x="1712" y="174" class="zone" fill="#a14f08">Memory and host</text>
 
     <!-- Analog inputs -->
     <g filter="url(#shadow)">
@@ -88,31 +88,31 @@
         <path d="M97 818 c6 -14 12 -14 18 0 s12 14 18 0" fill="none" stroke="#076b89" stroke-width="3"/>
         <text x="164" y="825" class="h2">CH3</text>
       </g>
-      <text x="163" y="922" text-anchor="middle" class="small" textLength="177.69" lengthAdjust="spacingAndGlyphs">External SMA/MMCX connectors</text>
+      <text x="163" y="922" text-anchor="middle" class="small">SMA / MMCX</text>
       <text x="163" y="946" text-anchor="middle" class="tiny">Analog</text>
     </g>
 
     <!-- AFE -->
     <g filter="url(#shadow)">
       <rect x="300" y="210" width="180" height="760" rx="24" fill="#ffffff" stroke="#2a6072" stroke-width="2"/>
-      <text x="390" y="252" text-anchor="middle" class="h2" textLength="152.75" lengthAdjust="spacingAndGlyphs">Four-channel AFE</text>
+      <text x="390" y="252" text-anchor="middle" class="h2">4-channel AFE</text>
       <text x="390" y="282" text-anchor="middle" class="small">LMH6401 ×4</text>
       <g>
         <rect x="330" y="326" width="120" height="85" rx="14" class="card"/>
         <text x="390" y="358" text-anchor="middle" class="h2">CH0</text>
-        <text x="390" y="385" text-anchor="middle" class="small">Gain / Mode</text>
+        <text x="390" y="385" text-anchor="middle" class="small">Gain / mode</text>
         <rect x="330" y="476" width="120" height="85" rx="14" class="card"/>
         <text x="390" y="508" text-anchor="middle" class="h2">CH1</text>
-        <text x="390" y="535" text-anchor="middle" class="small">Gain / Mode</text>
+        <text x="390" y="535" text-anchor="middle" class="small">Gain / mode</text>
         <rect x="330" y="626" width="120" height="85" rx="14" class="card"/>
         <text x="390" y="658" text-anchor="middle" class="h2">CH2</text>
-        <text x="390" y="685" text-anchor="middle" class="small">Gain / Mode</text>
+        <text x="390" y="685" text-anchor="middle" class="small">Gain / mode</text>
         <rect x="330" y="776" width="120" height="85" rx="14" class="card"/>
         <text x="390" y="808" text-anchor="middle" class="h2">CH3</text>
-        <text x="390" y="835" text-anchor="middle" class="small">Gain / Mode</text>
+        <text x="390" y="835" text-anchor="middle" class="small">Gain / mode</text>
       </g>
-      <text x="390" y="904" text-anchor="middle" class="small">AC/DC coupling switch</text>
-      <text x="390" y="930" text-anchor="middle" class="small" textLength="159.16" lengthAdjust="spacingAndGlyphs">SPI programmable gain</text>
+      <text x="390" y="904" text-anchor="middle" class="small">AC/DC coupling</text>
+      <text x="390" y="930" text-anchor="middle" class="small">SPI gain control</text>
     </g>
 
     <!-- ADCs -->
@@ -121,110 +121,110 @@
       <text x="635" y="310" text-anchor="middle" class="h1">ADS4249 #1</text>
       <text x="635" y="344" text-anchor="middle" class="body">CH0 + CH1</text>
       <line x1="555" y1="366" x2="715" y2="366" stroke="#2d7269"/>
-      <text x="635" y="405" text-anchor="middle" class="body" textLength="179.53" lengthAdjust="spacingAndGlyphs">Dual-channel · 14-bit resolution</text>
+      <text x="635" y="405" text-anchor="middle" class="body">Dual · 14-bit</text>
       <text x="635" y="437" text-anchor="middle" class="body">Up to 250 MSPS</text>
-      <text x="635" y="469" text-anchor="middle" class="body">7 pairs of LVDS/channels</text>
-      <text x="635" y="501" text-anchor="middle" class="small" textLength="173.75" lengthAdjust="spacingAndGlyphs">DDR source synchronous output</text>
+      <text x="635" y="469" text-anchor="middle" class="body">7 LVDS pairs/ch</text>
+      <text x="635" y="501" text-anchor="middle" class="small">Source-sync DDR</text>
 
       <rect x="520" y="625" width="230" height="295" rx="24" fill="#e3f5fa" stroke="#27a989" stroke-width="2.5"/>
       <text x="635" y="675" text-anchor="middle" class="h1">ADS4249 #2</text>
       <text x="635" y="709" text-anchor="middle" class="body">CH2 + CH3</text>
       <line x1="555" y1="731" x2="715" y2="731" stroke="#2d7269"/>
-      <text x="635" y="770" text-anchor="middle" class="body" textLength="179.53" lengthAdjust="spacingAndGlyphs">Dual-channel · 14-bit resolution</text>
+      <text x="635" y="770" text-anchor="middle" class="body">Dual · 14-bit</text>
       <text x="635" y="802" text-anchor="middle" class="body">Up to 250 MSPS</text>
-      <text x="635" y="834" text-anchor="middle" class="body">7 pairs of LVDS/channels</text>
-      <text x="635" y="866" text-anchor="middle" class="small" textLength="173.75" lengthAdjust="spacingAndGlyphs">DDR source synchronous output</text>
+      <text x="635" y="834" text-anchor="middle" class="body">7 LVDS pairs/ch</text>
+      <text x="635" y="866" text-anchor="middle" class="small">Source-sync DDR</text>
     </g>
 
     <!-- FPGA boundary -->
     <g filter="url(#shadow)">
       <rect x="790" y="200" width="870" height="900" rx="34" fill="url(#fpga)" stroke="#487bb1" stroke-width="3"/>
       <rect x="815" y="220" width="285" height="42" rx="21" fill="#e9f1fa"/>
-      <text x="957" y="248" text-anchor="middle" class="h2">TOP.v · RTL Top Layer</text>
+      <text x="957" y="248" text-anchor="middle" class="h2">TOP.v · RTL top level</text>
 
       <!-- clock/config -->
       <rect x="825" y="292" width="280" height="310" rx="22" class="card"/>
       <rect x="825" y="292" width="280" height="54" rx="22" fill="#99b4ce"/>
-      <text x="965" y="327" text-anchor="middle" class="h2" textLength="235.6" lengthAdjust="spacingAndGlyphs">Clock and device initialization</text>
+      <text x="965" y="327" text-anchor="middle" class="h2">Clock and device setup</text>
       <text x="855" y="382" class="body">Clock_Ctrl</text>
-      <text x="855" y="410" class="small">100 MHz → 10 / 50 / 100 / 200 MHz</text>
+      <text x="855" y="410" class="small">100 → 10/50/100/200 MHz</text>
       <text x="855" y="452" class="body">LMK04828 SPI</text>
-      <text x="855" y="480" class="small">Low-jitter ADC/FPGA clock trees</text>
+      <text x="855" y="480" class="small">Low-jitter ADC / FPGA clocks</text>
       <text x="855" y="522" class="body">ADS4249_CONFIG ×2</text>
-      <text x="855" y="550" class="small" textLength="239" lengthAdjust="spacingAndGlyphs">Register configuration + test code training</text>
+      <text x="855" y="550" class="small">SPI setup and test training</text>
       <text x="855" y="582" class="small">DAC8560 · LMH6401 SPI</text>
 
       <!-- source synchronous receiver -->
       <rect x="1135" y="292" width="490" height="310" rx="22" class="card"/>
       <rect x="1135" y="292" width="490" height="54" rx="22" fill="#e3f5fa"/>
-      <text x="1380" y="327" text-anchor="middle" class="h2" textLength="460.29" lengthAdjust="spacingAndGlyphs">ADS4249_DATA ×2 · Source synchronization reception</text>
+      <text x="1380" y="327" text-anchor="middle" class="h2">ADS4249_DATA ×2 · LVDS capture</text>
       <text x="1167" y="382" class="body">IBUFDS → IDELAYE2 → IDDR</text>
-      <text x="1167" y="414" class="small">Scan eye · select midpoint</text>
-      <text x="1167" y="458" class="body">Upper 12 bits [13:2] shifted left by 4</text>
-      <text x="1167" y="490" class="small" textLength="382.85" lengthAdjust="spacingAndGlyphs">Board-level differential polarity mapping + two's complement direction correction</text>
-      <text x="1167" y="534" class="body" textLength="337.56" lengthAdjust="spacingAndGlyphs">Optionally choose 2^N points for average calculation/extracting.</text>
-      <text x="1167" y="566" class="small" textLength="341.1" lengthAdjust="spacingAndGlyphs">N = 0…8; 8 sampling points are packaged into 128 bits.</text>
+      <text x="1167" y="414" class="small">Scan taps and center the data eye.</text>
+      <text x="1167" y="458" class="body">Store bits [13:2] shifted left by 4.</text>
+      <text x="1167" y="490" class="small">Fix pair polarity and two’s complement sign.</text>
+      <text x="1167" y="534" class="body">Optional 2^N averaging and decimation</text>
+      <text x="1167" y="566" class="small">N = 0…8 · 8 samples → 128 bits</text>
 
       <!-- control plane -->
       <rect x="825" y="632" width="370" height="420" rx="22" class="card"/>
       <rect x="825" y="632" width="370" height="54" rx="22" fill="#eeeaff"/>
-      <text x="1010" y="667" text-anchor="middle" class="h2">Control Plane · mainControl ×2</text>
-      <text x="855" y="723" class="body">AXI-Lite → BRAM-style registers</text>
-      <text x="855" y="753" class="small" textLength="329" lengthAdjust="spacingAndGlyphs">Sampling length / Mode / Threshold / AFE / Status</text>
-      <text x="855" y="801" class="body" textLength="142.99" lengthAdjust="spacingAndGlyphs">Hard-triggered FSMs</text>
+      <text x="1010" y="667" text-anchor="middle" class="h2">Control · main_control ×2</text>
+      <text x="855" y="723" class="body">AXI-Lite → BRAM registers</text>
+      <text x="855" y="753" class="small">Length / mode / threshold / AFE / status</text>
+      <text x="855" y="801" class="body">HW trigger FSM</text>
       <text x="855" y="831" class="mono">IDLE → ARMED → TRIGGERED → DONE</text>
       <text x="855" y="879" class="body">trigger_detect</text>
-      <text x="855" y="909" class="small" textLength="328" lengthAdjust="spacingAndGlyphs">Four-channel signed threshold values, with ±20 hysteresis</text>
-      <text x="855" y="937" class="small" textLength="329" lengthAdjust="spacingAndGlyphs">Confirmed 5 consecutive times: Rising/Declining/Bilateral Changes</text>
-      <text x="855" y="985" class="body" textLength="82.15" lengthAdjust="spacingAndGlyphs">Trigger source</text>
-      <text x="855" y="1015" class="small" textLength="329" lengthAdjust="spacingAndGlyphs">ADC · SMA · VIO · PXI Inter-board Synchronization</text>
+      <text x="855" y="909" class="small">4 signed thresholds · ±20 hysteresis</text>
+      <text x="855" y="937" class="small">5 samples · rising, falling or both</text>
+      <text x="855" y="985" class="body">Trigger sources</text>
+      <text x="855" y="1015" class="small">ADC · SMA · VIO · PXI sync</text>
 
       <!-- data plane -->
       <rect x="1225" y="632" width="400" height="420" rx="22" class="card"/>
       <rect x="1225" y="632" width="400" height="54" rx="22" fill="#e3f5fa"/>
-      <text x="1425" y="667" text-anchor="middle" class="h2">Data Plane · data_trans ×4</text>
+      <text x="1425" y="667" text-anchor="middle" class="h2">Data · data_trans ×4</text>
       <text x="1257" y="723" class="body">Async FIFO / CDC</text>
       <text x="1257" y="753" class="mono">128 bit ×1024 → 512 bit ×256</text>
-      <text x="1257" y="801" class="body">AXI4 Master write burst</text>
-      <text x="1257" y="831" class="mono">64 beat × 512 bit = 4 KiB</text>
+      <text x="1257" y="801" class="body">AXI4 write bursts</text>
+      <text x="1257" y="831" class="mono">64 beats × 512 bits = 4 KiB</text>
       <text x="1257" y="879" class="body">6→1 AXI Interconnect</text>
-      <text x="1257" y="909" class="small" textLength="357" lengthAdjust="spacingAndGlyphs">4-way writing + XDMA reading + JTAG debugging</text>
-      <text x="1257" y="957" class="body" textLength="184.45" lengthAdjust="spacingAndGlyphs">The operating status is observable.</text>
-      <text x="1257" y="987" class="small" textLength="269.05" lengthAdjust="spacingAndGlyphs">FIFO fullness/queue entry/queue exit count</text>
-      <text x="1257" y="1015" class="small" textLength="253.46" lengthAdjust="spacingAndGlyphs">Locks the DDR write pointer upon triggering</text>
+      <text x="1257" y="909" class="small">4 writers + XDMA read + JTAG debug</text>
+      <text x="1257" y="957" class="body">Status monitoring</text>
+      <text x="1257" y="987" class="small">FIFO full / push / pop counters</text>
+      <text x="1257" y="1015" class="small">Latch DDR write pointer on trigger.</text>
     </g>
 
     <!-- DDR -->
     <g filter="url(#shadow)">
       <rect x="1710" y="220" width="410" height="520" rx="28" fill="#fff3db" stroke="#bd8740" stroke-width="2.5"/>
-      <text x="1915" y="268" text-anchor="middle" class="h1">DDR3 Ring Cache · 2 GiB</text>
+      <text x="1915" y="268" text-anchor="middle" class="h1">DDR3 ring buffer · 2 GiB</text>
       <text x="1915" y="302" text-anchor="middle" class="small">MIG · 64-bit · DDR3-1200 · AXI 512-bit</text>
       <rect x="1750" y="342" width="330" height="72" rx="14" fill="#e3f5fa" stroke="#076b89"/>
       <text x="1774" y="374" class="h2">CH0</text><text x="2054" y="374" text-anchor="end" class="mono">0x0000_0000</text>
-  <text x="1915" y="400" text-anchor="middle" class="small">512 MiB · 268.4 million 16-bit sample points</text>
+  <text x="1915" y="400" text-anchor="middle" class="small">512 MiB · 268.4M × 16 bits</text>
       <rect x="1750" y="430" width="330" height="72" rx="14" fill="#e3f5fa" stroke="#076b89"/>
       <text x="1774" y="462" class="h2">CH1</text><text x="2054" y="462" text-anchor="end" class="mono">0x2000_0000</text>
-      <text x="1915" y="488" text-anchor="middle" class="small" textLength="228.43" lengthAdjust="spacingAndGlyphs">512 MiB · Independent write pointers</text>
+      <text x="1915" y="488" text-anchor="middle" class="small">512 MiB · own write pointer</text>
       <rect x="1750" y="518" width="330" height="72" rx="14" fill="#e3f5fa" stroke="#076b89"/>
       <text x="1774" y="550" class="h2">CH2</text><text x="2054" y="550" text-anchor="end" class="mono">0x4000_0000</text>
-      <text x="1915" y="576" text-anchor="middle" class="small" textLength="228.43" lengthAdjust="spacingAndGlyphs">512 MiB · Independent write pointers</text>
+      <text x="1915" y="576" text-anchor="middle" class="small">512 MiB · own write pointer</text>
       <rect x="1750" y="606" width="330" height="72" rx="14" fill="#e3f5fa" stroke="#076b89"/>
       <text x="1774" y="638" class="h2">CH3</text><text x="2054" y="638" text-anchor="end" class="mono">0x6000_0000</text>
-      <text x="1915" y="664" text-anchor="middle" class="small" textLength="274.93" lengthAdjust="spacingAndGlyphs">512 MiB · Automatically rewound at the boundary</text>
-      <text x="1915" y="713" text-anchor="middle" class="small" textLength="396.12" lengthAdjust="spacingAndGlyphs">Physical peak bandwidth: 9.6 GB/s (derived from parameters)</text>
+      <text x="1915" y="664" text-anchor="middle" class="small">512 MiB · auto-wrap</text>
+      <text x="1915" y="713" text-anchor="middle" class="small">Peak bandwidth · 9.6 GB/s (theoretical)</text>
     </g>
 
     <!-- host/PCIe -->
     <g filter="url(#shadow)">
       <rect x="1710" y="790" width="410" height="310" rx="28" fill="url(#host)" stroke="#7e72d4" stroke-width="2.5"/>
-      <text x="1915" y="838" text-anchor="middle" class="h1">PCIe/Windows Host PC</text>
+      <text x="1915" y="838" text-anchor="middle" class="h1">PCIe / Windows host</text>
       <rect x="1750" y="874" width="330" height="72" rx="15" fill="#d4e3f1" stroke="#718be3"/>
       <text x="1915" y="904" text-anchor="middle" class="h2">XDMA · PCIe Gen2 ×4</text>
       <text x="1915" y="932" text-anchor="middle" class="small">M_AXI read · M_AXI_LITE control</text>
       <rect x="1750" y="970" width="330" height="82" rx="15" fill="#eeeaff" stroke="#6743a5"/>
-      <text x="1915" y="1003" text-anchor="middle" class="h2" textLength="297.15" lengthAdjust="spacingAndGlyphs">Windows oscilloscope software</text>
-      <text x="1915" y="1032" text-anchor="middle" class="small">Setup · data · plot · status</text>
-      <text x="1915" y="1081" text-anchor="middle" class="tiny" textLength="387.98" lengthAdjust="spacingAndGlyphs">Note: The host machine-related code is not located in the current FPGA project directory.</text>
+      <text x="1915" y="1003" text-anchor="middle" class="h2">Windows scope app</text>
+      <text x="1915" y="1032" text-anchor="middle" class="small">Setup · read · plot · monitor</text>
+      <text x="1915" y="1081" text-anchor="middle" class="tiny">Host code is outside this FPGA project.</text>
     </g>
 
     <!-- Data arrows analog -->
@@ -242,13 +242,13 @@
     <text x="805" y="626" class="small" fill="#076b89">14-bit DDR LVDS ×2ch</text>
     <path d="M1380 602 V632" class="data"/>
     <path d="M1625 842 H1682 V478 H1710" class="data"/>
-    <text x="1652" y="456" class="small" fill="#076b89">4× AXI4 Write</text>
+    <text x="1633" y="426" class="small" fill="#076b89" style=";font-size:12px">4 AXI writes</text>
     <path d="M1915 740 V790" class="data"/>
-    <text x="1942" y="770" class="small" fill="#076b89" textLength="103.2" lengthAdjust="spacingAndGlyphs">PCIe Readback</text>
+    <text x="1942" y="770" class="small" fill="#076b89">PCIe Readback</text>
 
     <!-- Control arrows -->
     <path d="M1750 910 H1674 V1090 H1050 V1052" class="ctrl"/>
-    <text x="1370" y="1080" class="small" fill="#c3a6ff" textLength="279" lengthAdjust="spacingAndGlyphs">AXI-Lite configuration/status readback · 8 KiB BAR</text>
+    <text x="1450" y="1080" class="small" fill="#c3a6ff">AXI-Lite · 8 KiB BAR</text>
     <path d="M1008 632 V603" class="ctrl"/>
     <path d="M1195 838 H1225" class="ctrl"/>
     <path d="M1008 632 C1008 610,1210 620,1248 600" class="ctrl"/>
@@ -262,25 +262,25 @@
     <path d="M1135 924 H1195" class="trig"/>
     <path d="M1010 1052 V1130 H1425 V1052" class="trig"/>
     <path d="M795 1130 H1010" class="trig"/>
-    <text x="794" y="1160" class="small" fill="#ae3056" textLength="231.63" lengthAdjust="spacingAndGlyphs">External SMA/PXI/VIO interfaces</text>
+    <text x="794" y="1160" class="small" fill="#ae3056">SMA / PXI / VIO</text>
 
     <!-- Footer throughput strip -->
     <rect x="68" y="1185" width="2052" height="132" rx="25" fill="#f5f8fc" stroke="#99b4ce" stroke-width="2"/>
-    <text x="104" y="1228" class="h2" textLength="176.7" lengthAdjust="spacingAndGlyphs">Critical bandwidth links</text>
-    <text x="104" y="1266" class="body">4 × 250 MSPS × 16 bits = 2.0 GB/s storage data rate</text>
-    <text x="670" y="1266" class="body" textLength="691.45" lengthAdjust="spacingAndGlyphs">→ Asynchronous FIFO / AXI interface, 512 bits in size, operating at 125 MHz. Theoretical bandwidth: 8.0 GB/s</text>
-    <text x="1420" y="1266" class="body">→ 64-bit DDR3-1200 (9.6 GB/s theoretical)</text>
-    <text x="104" y="1297" class="small" textLength="1201.18" lengthAdjust="spacingAndGlyphs">Design strategy: All data is collected at full speed, with the DDR3 memory being used first. The PCIe Gen2 ×4 interface is utilized for configuration and segmented read-back operations. For long-term monitoring, a 2^N sampling method can be used to reduce the data rate.</text>
+    <text x="104" y="1228" class="h2">Data rates</text>
+    <text x="104" y="1266" class="body">4 × 250 MSPS × 16 bits = 2.0 GB/s</text>
+    <text x="670" y="1266" class="body">→ Async FIFO / 512-bit AXI at 125 MHz (8.0 GB/s peak)</text>
+    <text x="1420" y="1266" class="body">→ DDR3-1200 · 64 bits (9.6 GB/s peak)</text>
+    <text x="104" y="1297" class="small">Capture at full rate into DDR3. Use PCIe Gen2 ×4 for setup and block reads. For longer traces, average and decimate by 2^N.</text>
 
     <!-- Legend -->
     <line x1="95" y1="1355" x2="150" y2="1355" class="data"/>
-    <text x="168" y="1361" class="small" textLength="94.55" lengthAdjust="spacingAndGlyphs">High-speed data</text>
+    <text x="168" y="1361" class="small">High-speed data</text>
     <line x1="320" y1="1355" x2="375" y2="1355" class="ctrl"/>
-    <text x="393" y="1361" class="small" textLength="118.24" lengthAdjust="spacingAndGlyphs">Configuration / Status</text>
+    <text x="393" y="1361" class="small">Config / status</text>
     <line x1="570" y1="1355" x2="625" y2="1355" class="clock"/>
-    <text x="643" y="1361" class="small" textLength="141.49" lengthAdjust="spacingAndGlyphs">Clock / Initialization</text>
+    <text x="643" y="1361" class="small">Clock / init</text>
     <line x1="835" y1="1355" x2="890" y2="1355" class="trig"/>
-    <text x="908" y="1361" class="small" textLength="164.76" lengthAdjust="spacingAndGlyphs">Trigger / Pointer Snapshot</text>
-    <text x="2120" y="1361" text-anchor="end" class="tiny" textLength="429.86" lengthAdjust="spacingAndGlyphs">Based on the current implementation defined in the .xpr/ RTL/ BD/MIG files, the report is generated.</text>
+    <text x="908" y="1361" class="small">Trigger / snapshot</text>
+    <text x="2120" y="1361" text-anchor="end" class="tiny">Sources · XPR, RTL, BD, MIG and implementation reports</text>
   </g>
 </svg>

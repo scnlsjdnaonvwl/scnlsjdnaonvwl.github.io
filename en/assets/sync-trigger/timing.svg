@@ -2,8 +2,8 @@
 <rect x="0" y="0" width="1440" height="710" fill="#edf3f8" rx="0" stroke="none"/>
 <rect x="0" y="0" width="1440" height="128" fill="#10253a" rx="0" stroke="none"/>
 <rect x="0" y="0" width="1440" height="6" fill="#42bda9" rx="0" stroke="none"/>
-<text x="42" y="43" font-size="19" fill="#85e2d5" font-weight="600" textLength="537.63" lengthAdjust="spacingAndGlyphs">ODDR / Three simultaneous settings for the same channel · Timing diagram</text>
-<text x="40" y="99" font-size="39" fill="white" font-weight="700">Select rising or falling edge</text>
+<text x="42" y="43" font-size="19" fill="#85e2d5" font-weight="600">ODDR / Three settings for one channel</text>
+<text x="40" y="99" font-size="39" fill="white" font-weight="700">Select the leading edge with both clock edges</text>
 <path d="M1010 85h50V48h84v37h60V48h84v37h104" fill="none" stroke="#4bc9b7" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="32" y="157" width="1376" height="494" fill="white" rx="16" stroke="#d1dfe7"/>
 <path d="M342 233V619" fill="none" stroke="#b9cbd8" stroke-width="1.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
@@ -24,17 +24,17 @@
 <text x="1289" y="210" font-size="19" fill="#455d72" font-weight="400">7 ns</text>
 <text x="72" y="279" font-size="24" fill="#10253a" font-weight="700">500 MHz</text>
 <path d="M261 298H342v-52h137v52h137v-52h137v52h137v-52h137v52h137v-52h64" fill="none" stroke="#10253a" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
-<text x="72" y="379" font-size="23" fill="#00776e" font-weight="700">Offset: 0 ns</text>
+<text x="72" y="379" font-size="23" fill="#00776e" font-weight="700">Offset 0 ns</text>
 <path d="M261 397H342v-50H1363" fill="none" stroke="#00776e" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="336" y="341" width="12" height="12" fill="#00776e" rx="6" stroke="none"/>
-<text x="362" y="383" font-size="19" fill="#00776e" font-weight="400" textLength="147.25" lengthAdjust="spacingAndGlyphs">Starts at the rising edge</text>
-<text x="72" y="478" font-size="23" fill="#2451ac" font-weight="700">Offset: +1 ns</text>
+<text x="362" y="383" font-size="19" fill="#00776e" font-weight="400">Rising edge</text>
+<text x="72" y="478" font-size="23" fill="#2451ac" font-weight="700">Offset +1 ns</text>
 <path d="M261 496H479v-50H1363" fill="none" stroke="#2451ac" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="473" y="440" width="12" height="12" fill="#2451ac" rx="6" stroke="none"/>
-<text x="499" y="482" font-size="19" fill="#2451ac" font-weight="400" textLength="147.25" lengthAdjust="spacingAndGlyphs">Start on the falling edge</text>
-<text x="72" y="577" font-size="23" fill="#694398" font-weight="700">Offset: +2 ns</text>
+<text x="499" y="482" font-size="19" fill="#2451ac" font-weight="400">Falling edge</text>
+<text x="72" y="577" font-size="23" fill="#694398" font-weight="700">Offset +2 ns</text>
 <path d="M261 595H616v-50H1363" fill="none" stroke="#694398" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/>
 <rect x="610" y="539" width="12" height="12" fill="#694398" rx="6" stroke="none"/>
 <text x="636" y="581" font-size="19" fill="#694398" font-weight="400">Next rising edge</text>
-<text x="46" y="689" font-size="20" fill="#466077" font-weight="400">Rising edges only. All three settings use CH1A as reference and a nominal 1 ms pulse width.</text>
+<text x="46" y="689" font-size="20" fill="#466077" font-weight="400">Leading edges only. All three settings use CH1A as the reference and a nominal pulse width of 1 ms.</text>
 </svg>

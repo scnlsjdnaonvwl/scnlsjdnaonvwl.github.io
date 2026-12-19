@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1505" viewBox="0 0 1920 1505" role="img" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
-<title>Startup, dual capture and 10GbE readout</title>
-<desc>Virtex-7 XC7VX690T · 2 × AD9625 · Vivado 2019.2 · First write data to DDR memory, then read data in blocks using the PC</desc>
+<title>Dual-channel 2.5 GS/s DAQ · FPGA architecture</title>
+<desc>Virtex-7 XC7VX690T · 2 × AD9625 · Vivado 2019.2 · Capture to DDR, then read back in blocks</desc>
 <rect x="0" y="0" width="1920" height="1505" rx="0" fill="#EDF3F8" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1920" height="164" rx="0" fill="#0C2035" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1920" height="6" rx="0" fill="#43C1AA" stroke="none" stroke-width="1"/>
@@ -10,67 +10,67 @@
 <polyline points="1716.00,28.00 1786.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="1758.00,28.00 1828.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="1800.00,28.00 1870.00,111.00 1920.00,111.00" fill="none" stroke="#1D3B54" stroke-width="1" stroke-linejoin="round"/>
-<text x="52" y="40" fill="#88DCCC" font-size="20" font-weight="700" text-anchor="start" textLength="565.37" lengthAdjust="spacingAndGlyphs">Dual-channel DAQ cards / FPGA engineering structures · Detailed version</text>
+<text x="52" y="40" fill="#88DCCC" font-size="20" font-weight="700" text-anchor="start">Dual-channel 2.5 GS/s DAQ · FPGA architecture</text>
 <text x="50" y="98" fill="#FFFFFF" font-size="48" font-weight="700" text-anchor="start">Startup, dual capture and 10GbE readout</text>
-<text x="53" y="139" fill="#C0D5E5" font-size="22" font-weight="400" text-anchor="start">Virtex-7 XC7VX690T · 2 × AD9625 · Vivado 2019.2 · First write data to DDR memory, then read data in blocks using the PC</text>
+<text x="53" y="139" fill="#C0D5E5" font-size="22" font-weight="400" text-anchor="start">Virtex-7 XC7VX690T · 2 × AD9625 · Vivado 2019.2 · Capture to DDR, then read back in blocks</text>
 <rect x="49" y="185" width="1822" height="228" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1"/>
-<text x="69" y="223" fill="#516C84" font-size="25" font-weight="700" text-anchor="start" textLength="193.75" lengthAdjust="spacingAndGlyphs">Power on and control</text>
-<text x="1851" y="221" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end" textLength="594.96" lengthAdjust="spacingAndGlyphs">Acquisition_top: responsible for managing organizations' clocks, identities, readiness levels, and cross-domain controls.</text>
+<text x="69" y="223" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">Startup and control</text>
+<text x="1851" y="221" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">acquisition_top manages clocks, board ID, readiness and cross-domain control.</text>
 <rect x="68.0" y="244" width="426.5" height="145" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="69.0" y="245" width="6" height="143" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
-<text x="87.0" y="278" fill="#087B73" font-size="25" font-weight="700" text-anchor="start" textLength="193.75" lengthAdjust="spacingAndGlyphs">Clock and reset functions</text>
-<text x="87.0" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="365.51" lengthAdjust="spacingAndGlyphs">lmk_clock_control · Three-wire SPI interface</text>
-<text x="87.0" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">100 MHz reference / 19.53125 MHz SYSREF</text>
-<text x="87.0" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="395.5" lengthAdjust="spacingAndGlyphs">After LMK is locked, the ADC and network connections become enabled.</text>
+<text x="87.0" y="278" fill="#087B73" font-size="25" font-weight="700" text-anchor="start">Clock and reset</text>
+<text x="87.0" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">lmk_clock_control · 3-wire SPI</text>
+<text x="87.0" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">100 MHz ref · 19.53125 MHz SYSREF</text>
+<text x="87.0" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start">LMK lock enables ADC and Ethernet.</text>
 <rect x="520.5" y="244" width="426.5" height="145" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="521.5" y="245" width="6" height="143" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
-<text x="539.5" y="278" fill="#225BB5" font-size="25" font-weight="700" text-anchor="start" textLength="292.76" lengthAdjust="spacingAndGlyphs">ADC configuration and links</text>
-<text x="539.5" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">ad9625_controller · SPI Readback</text>
-<text x="539.5" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="396.5" lengthAdjust="spacingAndGlyphs">Check device identification, PLL settings, and lane mapping.</text>
-<text x="539.5" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="396.5" lengthAdjust="spacingAndGlyphs">The ADC pattern command supports two modes: 0 and 15.</text>
+<text x="539.5" y="278" fill="#225BB5" font-size="25" font-weight="700" text-anchor="start">ADC setup and links</text>
+<text x="539.5" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">ad9625_controller · SPI readback</text>
+<text x="539.5" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Check ID, PLL and lane mapping.</text>
+<text x="539.5" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start">ADC test pattern modes 0 and 15.</text>
 <rect x="973.0" y="244" width="426.5" height="145" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="974.0" y="245" width="6" height="143" rx="3" fill="#694893" stroke="none" stroke-width="1"/>
-<text x="992.0" y="278" fill="#694893" font-size="25" font-weight="700" text-anchor="start" textLength="310" lengthAdjust="spacingAndGlyphs">Offset, identity, and monitoring</text>
-<text x="992.0" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="395.5" lengthAdjust="spacingAndGlyphs">bias_controller · Two-channel I²C/EEPROM interface</text>
+<text x="992.0" y="278" fill="#694893" font-size="25" font-weight="700" text-anchor="start">Bias, ID and debug</text>
+<text x="992.0" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">bias_controller · dual I²C / EEPROM</text>
 <text x="992.0" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Read board ID</text>
-<text x="992.0" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="395.5" lengthAdjust="spacingAndGlyphs">Clock_meter, ILA, and VIO provide observability features.</text>
+<text x="992.0" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Debug via clock_meter, ILA and VIO.</text>
 <rect x="1425.5" y="244" width="426.5" height="145" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="1426.5" y="245" width="6" height="143" rx="3" fill="#516C84" stroke="none" stroke-width="1"/>
 <text x="1444.5" y="278" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">Capture control</text>
-<text x="1444.5" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">STATUS: ADC, DDR, clock, bias</text>
-<text x="1444.5" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">ARM waits for both · START crosses once</text>
-<text x="1444.5" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="392.15" lengthAdjust="spacingAndGlyphs">Synchronizers and flip handovers are used to transfer control states.</text>
+<text x="1444.5" y="306" fill="#173149" font-size="18" font-weight="400" text-anchor="start">STATUS · ADC, DDR, clock, bias</text>
+<text x="1444.5" y="332" fill="#173149" font-size="18" font-weight="400" text-anchor="start">ARM both paths, then issue START.</text>
+<text x="1444.5" y="358" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Synchronize levels and toggle events.</text>
 <rect x="49" y="438" width="1822" height="537" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1"/>
-<text x="69" y="476" fill="#516C84" font-size="25" font-weight="700" text-anchor="start" textLength="342.62" lengthAdjust="spacingAndGlyphs">Parallel data collection in A/B mode</text>
-<text x="1851" y="474" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end" textLength="729.2" lengthAdjust="spacingAndGlyphs">Sample point clock: 156.25 MHz. Two sets of independent MIG UI clocks. Data is written in one direction.</text>
+<text x="69" y="476" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">Parallel capture on A and B</text>
+<text x="1851" y="474" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">156.25 MHz sample bus · Two independent MIG UI clocks · Write-only capture path</text>
 <rect x="69" y="499" width="59.0" height="31" rx="13" fill="#E3F5F1" stroke="none" stroke-width="1"/>
-<text x="98.5" y="520" fill="#087B73" font-size="17" font-weight="700" text-anchor="middle" textLength="46.99" lengthAdjust="spacingAndGlyphs">Route A</text>
+<text x="98.5" y="520" fill="#087B73" font-size="17" font-weight="700" text-anchor="middle">Path A</text>
 <rect x="68.0" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="69.0" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
 <text x="87.0" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">U1 · AD9625</text>
-<text x="87.0" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start" textLength="270.4" lengthAdjust="spacingAndGlyphs">2.5 GSPS, 12-bit complement format</text>
-<text x="87.0" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">DOUT0–4、7</text>
-<text x="87.0" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">6 × 6.25 Gbit/s，8b/10b</text>
+<text x="87.0" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">2.5 GS/s · 12-bit two’s complement</text>
+<text x="87.0" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">DOUT0–4, 7</text>
+<text x="87.0" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">6 × 6.25 Gb/s · 8b/10b</text>
 <rect x="430.8" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="431.8" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
 <text x="449.8" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">GTH and JESD204B</text>
 <text x="449.8" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">ad9625_phy</text>
 <text x="449.8" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">CGS → Lane Alignment → ILAS</text>
-<text x="449.8" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start" textLength="302.8" lengthAdjust="spacingAndGlyphs">Verified LID, restored correct lane order.</text>
+<text x="449.8" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Check LID and reorder lanes.</text>
 <polyline points="400.80,621.00 430.80,621.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="430.80,621.00 421.42,626.75 421.42,615.25" fill="#087B73"/>
 <rect x="793.6" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="794.6" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
-<text x="812.6" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start" textLength="260.4" lengthAdjust="spacingAndGlyphs">Unpacking and window capturing</text>
+<text x="812.6" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">Unpack and capture</text>
 <text x="812.6" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">ad9625_transport_unpack</text>
-<text x="812.6" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">16 o’clock / Shot → 192 bits</text>
-<text x="812.6" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start" textLength="301.8" lengthAdjust="spacingAndGlyphs">finite_capture retains the last valid sample point.</text>
+<text x="812.6" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">16 samples/cycle → 192 bits</text>
+<text x="812.6" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Keep the last valid sample.</text>
 <polyline points="763.60,621.00 793.60,621.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="793.60,621.00 784.22,626.75 784.22,615.25" fill="#087B73"/>
 <rect x="1156.4" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="1157.4" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
-<text x="1175.4" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start" textLength="281.54" lengthAdjust="spacingAndGlyphs">FIFO and sample packaging</text>
-<text x="1175.4" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start" textLength="301.8" lengthAdjust="spacingAndGlyphs">Capture_bank has entered the DDR UI domain.</text>
+<text x="1175.4" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">FIFO and packing</text>
+<text x="1175.4" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">capture_bank crosses to DDR UI.</text>
 <text x="1175.4" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">sample_gearbox → 256 bit</text>
 <text x="1175.4" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Last beat mask → AXI WSTRB</text>
 <polyline points="1126.40,621.00 1156.40,621.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round"/>
@@ -78,39 +78,39 @@
 <rect x="1519.2" y="538" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="1520.2" y="539" width="6" height="164" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
 <text x="1538.2" y="572" fill="#087B73" font-size="24" font-weight="700" text-anchor="start">DDR3 C0</text>
-<text x="1538.2" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">axi_capture_writer · AXI4 burst mode</text>
-<text x="1538.2" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">MIG · 64 bit · 1333 MT/s</text>
-<text x="1538.2" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Mark stored after count check</text>
+<text x="1538.2" y="600" fill="#173149" font-size="17" font-weight="400" text-anchor="start">axi_capture_writer · AXI4 bursts</text>
+<text x="1538.2" y="625" fill="#173149" font-size="17" font-weight="400" text-anchor="start">MIG · 64 bits · 1333 MT/s</text>
+<text x="1538.2" y="650" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Check counts, then mark stored.</text>
 <polyline points="1489.20,621.00 1519.20,621.00" fill="none" stroke="#087B73" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="1519.20,621.00 1509.82,626.75 1509.82,615.25" fill="#087B73"/>
 <rect x="69" y="712" width="57.5" height="31" rx="13" fill="#E9F1FC" stroke="none" stroke-width="1"/>
-<text x="97.75" y="733" fill="#225BB5" font-size="17" font-weight="700" text-anchor="middle" textLength="44.5" lengthAdjust="spacingAndGlyphs">Route B</text>
+<text x="97.75" y="733" fill="#225BB5" font-size="17" font-weight="700" text-anchor="middle">Path B</text>
 <rect x="68.0" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="69.0" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
 <text x="87.0" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">U19 · AD9625</text>
-<text x="87.0" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start" textLength="270.4" lengthAdjust="spacingAndGlyphs">2.5 GSPS, 12-bit complement format</text>
-<text x="87.0" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">DOUT0–4、6</text>
-<text x="87.0" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">6 × 6.25 Gbit/s，8b/10b</text>
+<text x="87.0" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">2.5 GS/s · 12-bit two’s complement</text>
+<text x="87.0" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">DOUT0–4, 6</text>
+<text x="87.0" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">6 × 6.25 Gb/s · 8b/10b</text>
 <rect x="430.8" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="431.8" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
 <text x="449.8" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">GTH and JESD204B</text>
 <text x="449.8" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">ad9625_phy_b</text>
 <text x="449.8" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">CGS → Lane Alignment → ILAS</text>
-<text x="449.8" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start" textLength="302.8" lengthAdjust="spacingAndGlyphs">Verified LID, restored correct lane order.</text>
+<text x="449.8" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Check LID and reorder lanes.</text>
 <polyline points="400.80,834.00 430.80,834.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="430.80,834.00 421.42,839.75 421.42,828.25" fill="#225BB5"/>
 <rect x="793.6" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="794.6" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
-<text x="812.6" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start" textLength="260.4" lengthAdjust="spacingAndGlyphs">Unpacking and window capturing</text>
+<text x="812.6" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">Unpack and capture</text>
 <text x="812.6" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">ad9625_transport_unpack</text>
-<text x="812.6" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">16 o’clock / Shot → 192 bits</text>
-<text x="812.6" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start" textLength="301.8" lengthAdjust="spacingAndGlyphs">finite_capture retains the last valid sample point.</text>
+<text x="812.6" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">16 samples/cycle → 192 bits</text>
+<text x="812.6" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Keep the last valid sample.</text>
 <polyline points="763.60,834.00 793.60,834.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="793.60,834.00 784.22,839.75 784.22,828.25" fill="#225BB5"/>
 <rect x="1156.4" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="1157.4" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
-<text x="1175.4" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start" textLength="281.54" lengthAdjust="spacingAndGlyphs">FIFO and sample packaging</text>
-<text x="1175.4" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start" textLength="301.8" lengthAdjust="spacingAndGlyphs">Capture_bank has entered the DDR UI domain.</text>
+<text x="1175.4" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">FIFO and packing</text>
+<text x="1175.4" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">capture_bank crosses to DDR UI.</text>
 <text x="1175.4" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">sample_gearbox → 256 bit</text>
 <text x="1175.4" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Last beat mask → AXI WSTRB</text>
 <polyline points="1126.40,834.00 1156.40,834.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round"/>
@@ -118,41 +118,41 @@
 <rect x="1519.2" y="751" width="332.8" height="166" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="1520.2" y="752" width="6" height="164" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
 <text x="1538.2" y="785" fill="#225BB5" font-size="24" font-weight="700" text-anchor="start">DDR3 C1</text>
-<text x="1538.2" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">axi_capture_writer · AXI4 burst mode</text>
-<text x="1538.2" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">MIG · 64 bit · 1333 MT/s</text>
-<text x="1538.2" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Mark stored after count check</text>
+<text x="1538.2" y="813" fill="#173149" font-size="17" font-weight="400" text-anchor="start">axi_capture_writer · AXI4 bursts</text>
+<text x="1538.2" y="838" fill="#173149" font-size="17" font-weight="400" text-anchor="start">MIG · 64 bits · 1333 MT/s</text>
+<text x="1538.2" y="863" fill="#173149" font-size="17" font-weight="400" text-anchor="start">Check counts, then mark stored.</text>
 <polyline points="1489.20,834.00 1519.20,834.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="1519.20,834.00 1509.82,839.75 1509.82,828.25" fill="#225BB5"/>
 <polyline points="69.00,934.00 1851.00,934.00" fill="none" stroke="#CAD9E7" stroke-width="1" stroke-linejoin="round"/>
-<text x="72" y="958" fill="#4C6479" font-size="18" font-weight="400" text-anchor="start" textLength="1202.15" lengthAdjust="spacingAndGlyphs">Both paths share the use of SYSREF and SYNC signals for alignment purposes. When the downstream FIFO is full, the connection fails, or there are missing sampling words, this window will enter an error state.</text>
+<text x="72" y="958" fill="#4C6479" font-size="18" font-weight="400" text-anchor="start">Both paths use SYSREF and SYNC for alignment. A full FIFO, link failure or missing sample word invalidates the window.</text>
 <rect x="49" y="1000" width="1822" height="259" rx="23" fill="#F7FAFD" stroke="#CAD9E7" stroke-width="1"/>
 <text x="69" y="1038" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">Readout</text>
-<text x="1851" y="1036" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end" textLength="584.71" lengthAdjust="spacingAndGlyphs">Ethernet core domain: 156.25 MHz. Data is segmented and read back in A/B mode.</text>
+<text x="1851" y="1036" fill="#4C6479" font-size="17" font-weight="400" text-anchor="end">156.25 MHz Ethernet core · Read back A and B in blocks</text>
 <rect x="68.0" y="1062" width="426.5" height="162" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="69.0" y="1063" width="6" height="160" rx="3" fill="#087B73" stroke="none" stroke-width="1"/>
-<text x="87.0" y="1096" fill="#087B73" font-size="25" font-weight="700" text-anchor="start" textLength="293.7" lengthAdjust="spacingAndGlyphs">DDR read back by range</text>
-<text x="87.0" y="1124" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="395.5" lengthAdjust="spacingAndGlyphs">axi_capture_reader reads data based on byte offset and length parameters.</text>
+<text x="87.0" y="1096" fill="#087B73" font-size="25" font-weight="700" text-anchor="start">DDR block reads</text>
+<text x="87.0" y="1124" fill="#173149" font-size="18" font-weight="400" text-anchor="start">axi_capture_reader · byte offset and length</text>
 <text x="87.0" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start">AXI 256 → FIFO → Ethernet</text>
-<text x="87.0" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="385.68" lengthAdjust="spacingAndGlyphs">The same blocks can be read again from the same DDR window.</text>
+<text x="87.0" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Reread blocks from the same window.</text>
 <rect x="520.5" y="1062" width="426.5" height="162" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="521.5" y="1063" width="6" height="160" rx="3" fill="#225BB5" stroke="none" stroke-width="1"/>
-<text x="539.5" y="1096" fill="#225BB5" font-size="25" font-weight="700" text-anchor="start" textLength="292.4" lengthAdjust="spacingAndGlyphs">Application packets and UDP</text>
+<text x="539.5" y="1096" fill="#225BB5" font-size="25" font-weight="700" text-anchor="start">UDP packet format</text>
 <text x="539.5" y="1124" fill="#173149" font-size="18" font-weight="400" text-anchor="start">acquisition_protocol · V7AQ ABI 1</text>
-<text x="539.5" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="395.5" lengthAdjust="spacingAndGlyphs">32 B header, typically 1,024 B payload, CRC32C</text>
-<text x="539.5" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="395.5" lengthAdjust="spacingAndGlyphs">UIUDPStack handles UDP/IP and ARP protocols.</text>
+<text x="539.5" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start">32 B header · 1024 B typical payload · CRC32C</text>
+<text x="539.5" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start">UIUDPStack handles UDP/IP and ARP.</text>
 <polyline points="494.50,1143.00 520.50,1143.00" fill="none" stroke="#225BB5" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="520.50,1143.00 511.12,1148.75 511.12,1137.25" fill="#225BB5"/>
 <rect x="973.0" y="1062" width="426.5" height="162" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="974.0" y="1063" width="6" height="160" rx="3" fill="#985514" stroke="none" stroke-width="1"/>
 <text x="992.0" y="1096" fill="#985514" font-size="25" font-weight="700" text-anchor="start">From GTH to SFP+</text>
 <text x="992.0" y="1124" fill="#173149" font-size="18" font-weight="400" text-anchor="start">AXI-Stream FIFO → 10G MAC/PCS</text>
-<text x="992.0" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start">10GBASE-R · Reference clock: 156.25 MHz</text>
+<text x="992.0" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start">10GBASE-R · 156.25 MHz ref</text>
 <text x="992.0" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Carrier SFP+ · commands and data</text>
 <polyline points="947.00,1143.00 973.00,1143.00" fill="none" stroke="#985514" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="973.00,1143.00 963.62,1148.75 963.62,1137.25" fill="#985514"/>
 <rect x="1425.5" y="1062" width="426.5" height="162" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="1426.5" y="1063" width="6" height="160" rx="3" fill="#694893" stroke="none" stroke-width="1"/>
-<text x="1444.5" y="1096" fill="#694893" font-size="25" font-weight="700" text-anchor="start" textLength="349.72" lengthAdjust="spacingAndGlyphs">Windows receives backend requests.</text>
+<text x="1444.5" y="1096" fill="#694893" font-size="25" font-weight="700" text-anchor="start">Windows receiver</text>
 <text x="1444.5" y="1124" fill="#173149" font-size="18" font-weight="400" text-anchor="start">client.cpp: receive and retry blocks</text>
 <text x="1444.5" y="1150" fill="#173149" font-size="18" font-weight="400" text-anchor="start">acquisition.cpp checks, assembles and saves</text>
 <text x="1444.5" y="1176" fill="#173149" font-size="18" font-weight="400" text-anchor="start">GUI/CLI · same backend and .v7cap</text>
@@ -169,12 +169,12 @@
 <rect x="973.0" y="1285" width="426.5" height="114" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="974.0" y="1286" width="6" height="112" rx="3" fill="#694893" stroke="none" stroke-width="1"/>
 <text x="992.0" y="1319" fill="#694893" font-size="25" font-weight="700" text-anchor="start">10GbE</text>
-<text x="992.0" y="1347" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="301.69" lengthAdjust="spacingAndGlyphs">SFP+ optical port design, with specified link parameters</text>
+<text x="992.0" y="1347" fill="#173149" font-size="18" font-weight="400" text-anchor="start">SFP+ link rate</text>
 <rect x="1425.5" y="1285" width="426.5" height="114" rx="17" fill="#FFFFFF" stroke="#CAD9E7" stroke-width="1"/>
 <rect x="1426.5" y="1286" width="6" height="112" rx="3" fill="#516C84" stroke="none" stroke-width="1"/>
-<text x="1444.5" y="1319" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">4:16 / Shot</text>
-<text x="1444.5" y="1347" fill="#173149" font-size="18" font-weight="400" text-anchor="start" textLength="282.1" lengthAdjust="spacingAndGlyphs">Number of samples recovered per parallel path</text>
+<text x="1444.5" y="1319" fill="#516C84" font-size="25" font-weight="700" text-anchor="start">16 samples/cycle</text>
+<text x="1444.5" y="1347" fill="#173149" font-size="18" font-weight="400" text-anchor="start">Per parallel path</text>
 <polyline points="52.00,1459.00 1868.00,1459.00" fill="none" stroke="#CAD9E7" stroke-width="1" stroke-linejoin="round"/>
-<text x="53" y="1485" fill="#4C6479" font-size="16" font-weight="400" text-anchor="start">Mainly based on acquisition_top, adc_link, capture_bank, ethernet_link, and client.cpp.</text>
+<text x="53" y="1485" fill="#4C6479" font-size="16" font-weight="400" text-anchor="start">Based on acquisition_top, adc_link, capture_bank, ethernet_link and client.cpp.</text>
 <text x="1868" y="1485" fill="#4C6479" font-size="16" font-weight="400" text-anchor="end">Design rates and sizes</text>
 </svg>

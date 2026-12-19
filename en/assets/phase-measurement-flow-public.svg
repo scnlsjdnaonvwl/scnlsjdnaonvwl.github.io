@@ -33,36 +33,36 @@
   </defs>
 
   <rect width="1920" height="1420" fill="#F6F8FC"/>
-  <text x="960" y="48" text-anchor="middle" class="title" textLength="792.22" lengthAdjust="spacingAndGlyphs">Four-channel acquisition system – Code execution flowchart</text>
-  <text x="960" y="76" text-anchor="middle" class="subtitle" textLength="749.43" lengthAdjust="spacingAndGlyphs">Power on initialization → Continuous phase pipeline processing → Real-time output/triggering for batch storage → PCIe read-back operations</text>
+  <text x="960" y="48" text-anchor="middle" class="title">Four-channel phase measurement · FPGA flow</text>
+  <text x="960" y="76" text-anchor="middle" class="subtitle">Startup → continuous phase processing → live output and triggered storage → PCIe readout</text>
   <g transform="translate(1390,48)">
-    <line x1="0" y1="0" x2="45" y2="0" class="edge"/><text x="56" y="4" class="legend" textLength="56.0" lengthAdjust="spacingAndGlyphs">Data path</text>
-    <line x1="145" y1="0" x2="190" y2="0" class="control"/><text x="201" y="4" class="legend" textLength="61.74" lengthAdjust="spacingAndGlyphs">Control/Trigger</text>
-    <line x1="300" y1="0" x2="345" y2="0" class="clock"/><text x="356" y="4" class="legend" textLength="60.62" lengthAdjust="spacingAndGlyphs">Clock/Reset</text>
+    <line x1="0" y1="0" x2="45" y2="0" class="edge"/><text x="56" y="4" class="legend">Data path</text>
+    <line x1="145" y1="0" x2="190" y2="0" class="control"/><text x="201" y="4" class="legend">Control/Trigger</text>
+    <line x1="300" y1="0" x2="345" y2="0" class="clock"/><text x="356" y="4" class="legend">Clock/Reset</text>
   </g>
 
   <!-- A. Initialization -->
   <rect x="50" y="100" width="1820" height="265" rx="20" fill="#F8F5FF" stroke="#D2C5ED" class="section"/>
-  <text x="75" y="130" class="section-title" fill="#5B3F8C" textLength="317.82" lengthAdjust="spacingAndGlyphs">A. Power on, configuration, and trigger control</text>
+  <text x="75" y="130" class="section-title" fill="#5B3F8C">A. Startup, setup and triggering</text>
 
   <ellipse cx="155" cy="188" rx="86" ry="43" fill="#173B57" stroke="#173B57" filter="url(#shadow)"/>
-  <text x="155" y="184" class="node-title" style="fill:#fff" textLength="176.0" lengthAdjust="spacingAndGlyphs">FPGA configuration completed.</text><text x="155" y="205" class="node-sub" style="fill:#D8E6F0" textLength="121.82" lengthAdjust="spacingAndGlyphs">TOP has started running.</text>
+  <text x="155" y="184" class="node-title" style="fill:#fff">FPGA configured</text><text x="155" y="205" class="node-sub" style="fill:#D8E6F0">Start TOP</text>
 
   <rect x="280" y="145" width="280" height="86" rx="14" class="node" stroke="#B7A4E8"/>
   <text x="420" y="174" class="node-title">clock_ctrl / MMCM</text>
-  <text x="420" y="197" class="node-sub">12.5 / 200 / 100 / 20 / 10 MHz</text><text x="420" y="216" class="node-sub">Sync reset release after lock</text>
+  <text x="420" y="197" class="node-sub">12.5 / 200 / 100 / 20 / 10 MHz</text><text x="420" y="216" class="node-sub">Sync reset release on lock</text>
 
   <rect x="650" y="145" width="310" height="86" rx="14" class="node" stroke="#B7A4E8"/>
-  <text x="805" y="174" class="node-title">Device init</text>
-  <text x="805" y="197" class="node-sub">10 MHz × 500,000 ticks ≈ 50 ms</text><text x="805" y="216" class="node-sub" textLength="288.61" lengthAdjust="spacingAndGlyphs">LMK04828 sequence + two ADCs connected via SPI interface</text>
+  <text x="805" y="174" class="node-title">Device setup</text>
+  <text x="805" y="197" class="node-sub">500,000 cycles at 10 MHz ≈ 50 ms</text><text x="805" y="216" class="node-sub">LMK04828 setup + two ADCs via SPI</text>
 
   <rect x="1050" y="145" width="275" height="86" rx="14" class="node" stroke="#87AFCB" fill="#EDF5FC"/>
-  <text x="1187" y="174" class="node-title" textLength="226.45" lengthAdjust="spacingAndGlyphs">Storage/host connections are ready.</text>
+  <text x="1187" y="174" class="node-title">DDR and PCIe ready</text>
   <text x="1187" y="197" class="node-sub">MIG init_calib_complete</text><text x="1187" y="216" class="node-sub">XDMA link up</text>
 
   <rect x="1415" y="145" width="400" height="86" rx="14" class="node" stroke="#D6B05F" fill="#FFF8E8"/>
-  <text x="1615" y="171" class="node-title" textLength="290.58" lengthAdjust="spacingAndGlyphs">The host PC writes values to the AXI-Lite registers.</text>
-  <text x="1615" y="195" class="node-sub" textLength="210.51" lengthAdjust="spacingAndGlyphs">Collection Group Count · Soft Trigger Function · Mode</text><text x="1615" y="215" class="node-sub" textLength="159.93" lengthAdjust="spacingAndGlyphs">A/B channel bias configuration</text>
+  <text x="1615" y="171" class="node-title">Host AXI-Lite writes</text>
+  <text x="1615" y="195" class="node-sub">Group count · SW trigger · mode</text><text x="1615" y="215" class="node-sub">A/B offsets</text>
 
   <path d="M241 188 H280" class="edge"/><path d="M560 188 H650" class="clock"/><path d="M960 188 H1050" class="edge"/><path d="M1325 188 H1415" class="edge"/>
 
@@ -71,85 +71,85 @@
   <rect x="900" y="278" width="185" height="70" rx="13" class="node" stroke="#D9B86C" fill="#FFF9ED"/>
   <text x="992" y="305" class="node-title">00 SW trigger</text><text x="992" y="328" class="node-sub">trig_soft = 1</text>
   <rect x="1125" y="278" width="185" height="70" rx="13" class="node" stroke="#D9B86C" fill="#FFF9ED"/>
-  <text x="1217" y="305" class="node-title" textLength="138.72" lengthAdjust="spacingAndGlyphs">01 Hardware Triggers</text><text x="1217" y="328" class="node-sub">trig_hard = 1</text>
+  <text x="1217" y="305" class="node-title">01 HW trigger</text><text x="1217" y="328" class="node-sub">trig_hard = 1</text>
   <rect x="1350" y="278" width="210" height="70" rx="13" class="node" stroke="#D79797" fill="#FDEEEE"/>
-  <text x="1455" y="305" class="node-title" textLength="190.02" lengthAdjust="spacingAndGlyphs">11. Full reset / Standby mode</text><text x="1455" y="328" class="node-sub">rst_1 = 0</text>
+  <text x="1455" y="305" class="node-title">11 Reset / idle</text><text x="1455" y="328" class="node-sub">rst_1 = 0</text>
   <ellipse cx="1710" cy="313" rx="115" ry="38" fill="#C87917" stroke="#C87917" filter="url(#shadow)"/>
-  <text x="1710" y="306" class="node-title" style="fill:#fff" textLength="207.14" lengthAdjust="spacingAndGlyphs">trig_pro: Latch trigger mechanism.</text><text x="1710" y="329" class="node-sub" style="fill:#FFF0D5">rst_1 = 1</text>
+  <text x="1710" y="306" class="node-title" style="fill:#fff">trig_pro latches trigger</text><text x="1710" y="329" class="node-sub" style="fill:#FFF0D5">rst_1 = 1</text>
   <path d="M1615 231 V250 H775 V273" class="control"/><path d="M835 313 H900" class="edge"/><path d="M835 313 H866 V265 H1217 V278" class="edge"/>
   <path d="M1217 265 H1455 V278" class="edge"/><path d="M992 348 V360 H1642 V343" class="control"/><path d="M1217 348 V360 H1642 V343" class="control"/>
 
   <!-- B. Continuous stream -->
   <rect x="50" y="400" width="1820" height="225" rx="20" fill="#F2FBFD" stroke="#B5DDEA" class="section"/>
-  <text x="75" y="430" class="section-title" fill="#126B82" textLength="956.06" lengthAdjust="spacingAndGlyphs">B. Continuous sampling and phase calculation pipeline (Continues to run after system reset, does not depend on trigger events for operation)</text>
+  <text x="230" y="430" class="section-title" fill="#126B82">B. Continuous sampling and phase processing · Runs after reset release, independently of the trigger</text>
   <g>
     <rect x="75" y="475" width="250" height="98" rx="14" class="node" stroke="#73BED4"/>
-    <text x="200" y="503" class="node-title" textLength="202.69" lengthAdjust="spacingAndGlyphs">① Four-way ADC latch operations</text><text x="200" y="527" class="node-sub" textLength="237.51" lengthAdjust="spacingAndGlyphs">A/B/C/D each have their own DCO rising edges.</text><text x="200" y="548" class="node-sub">14-bit → 16-bit sign extension</text>
+    <text x="200" y="503" class="node-title" style=";font-size:18px">① 4-channel ADC capture</text><text x="200" y="527" class="node-sub">Latch on each DCO rising edge.</text><text x="200" y="548" class="node-sub">Sign-extend 14 to 16 bits.</text>
     <rect x="375" y="475" width="250" height="98" rx="14" class="node" stroke="#73BED4"/>
-    <text x="500" y="503" class="node-title">② 10-point mean</text><text x="500" y="527" class="node-sub" textLength="228.12" lengthAdjust="spacingAndGlyphs">Add up the values in the DCOA_1 domain, then divide by 10.</text><text x="500" y="548" class="node-sub">Rate ÷ 10</text>
+    <text x="500" y="503" class="node-title">② 10-point block mean</text><text x="500" y="527" class="node-sub">Sum in DCOA_1, divide by 10.</text><text x="500" y="548" class="node-sub">Output rate = input rate / 10</text>
     <rect x="675" y="475" width="250" height="98" rx="14" class="node" stroke="#73BED4"/>
-    <text x="800" y="503" class="node-title" textLength="221.34" lengthAdjust="spacingAndGlyphs">③ Offset correction + FIFO mechanism</text><text x="800" y="527" class="node-sub" textLength="140.55" lengthAdjust="spacingAndGlyphs">A/B programmable offsets</text><text x="800" y="548" class="node-sub">DCOA_1 · read all if ready</text>
+    <text x="800" y="503" class="node-title">③ Offset and FIFO</text><text x="800" y="527" class="node-sub">Programmable A/B offsets</text><text x="800" y="548" class="node-sub">Read all four when ready.</text>
     <rect x="975" y="475" width="250" height="98" rx="14" class="node" stroke="#75BFA4" fill="#EFFAF5"/>
-    <text x="1100" y="503" class="node-title">④ Math prep</text><text x="1100" y="527" class="node-sub" textLength="164.83" lengthAdjust="spacingAndGlyphs">Enter the values for storage → |A|/|B|</text><text x="1100" y="548" class="node-sub" textLength="179.68" lengthAdjust="spacingAndGlyphs">C/D symbols are restored to the four quadrants.</text>
+    <text x="1100" y="503" class="node-title">④ Input mapping</text><text x="1100" y="527" class="node-sub">Register A/B magnitudes.</text><text x="1100" y="548" class="node-sub">C/D signs set the quadrant.</text>
     <rect x="1275" y="475" width="250" height="98" rx="14" class="node" stroke="#54AA86" fill="#E7F7EF"/>
-    <text x="1400" y="503" class="node-title">⑤ CORDIC ArcTan</text><text x="1400" y="527" class="node-sub">16-bit rad · pipelined</text><text x="1400" y="548" class="node-sub">phi_raw ∈ [-π, +π]</text>
+    <text x="1400" y="503" class="node-title">⑤ CORDIC atan2</text><text x="1400" y="527" class="node-sub">Pipelined · 16-bit radians</text><text x="1400" y="548" class="node-sub">phi_raw ∈ [-π, +π]</text>
     <rect x="1575" y="475" width="260" height="98" rx="14" class="node" stroke="#75BFA4" fill="#EFFAF5"/>
-    <text x="1705" y="503" class="node-title" textLength="157.74" lengthAdjust="spacingAndGlyphs">⑥ Phase unwinding</text><text x="1705" y="527" class="node-sub" textLength="129.01" lengthAdjust="spacingAndGlyphs">±π jump adjustment k</text><text x="1705" y="548" class="node-sub">phi0 = phi_raw + k×2π</text>
+    <text x="1705" y="503" class="node-title">⑥ Phase unwrapping</text><text x="1705" y="527" class="node-sub">Adjust k at ±π wraps.</text><text x="1705" y="548" class="node-sub">phi0 = phi_raw + k×2π</text>
     <path d="M325 524 H375" class="edge"/><path d="M625 524 H675" class="edge"/><path d="M925 524 H975" class="edge"/><path d="M1225 524 H1275" class="edge"/><path d="M1525 524 H1575" class="edge"/>
   </g>
   <path d="M420 231 V382 H200 V475" class="clock"/>
 
   <!-- C. Fanout -->
   <rect x="50" y="660" width="1820" height="315" rx="20" fill="#FBFCFE" stroke="#C7D7E8" class="section"/>
-  <text x="65" y="690" class="section-title" fill="#365F8C" textLength="343.52" lengthAdjust="spacingAndGlyphs">C. Real-time output and trigger storage in parallel</text>
+  <text x="65" y="690" class="section-title" fill="#365F8C">C. Parallel output and storage</text>
   <rect x="75" y="720" width="700" height="225" rx="17" fill="#FFF9ED" stroke="#E7CE98" stroke-width="1.4"/>
-  <text x="100" y="748" class="section-title" fill="#8A5A11" textLength="226.15" lengthAdjust="spacingAndGlyphs">Branch A: Real-time output</text>
+  <text x="100" y="748" class="section-title" fill="#8A5A11">Path A · Live output</text>
   <rect x="100" y="785" width="205" height="110" rx="14" class="node" stroke="#D9B86C"/>
-  <text x="202" y="813" class="node-title">DAC phase output</text><text x="202" y="838" class="node-sub" textLength="148.9" lengthAdjust="spacingAndGlyphs">Return to the ±9π window.</text><text x="202" y="859" class="node-sub" textLength="192.5" lengthAdjust="spacingAndGlyphs">Take 14-bit values and flip the sign bits.</text><text x="202" y="880" class="node-sub">Send AD9767</text>
+  <text x="202" y="813" class="node-title">DAC phase output</text><text x="202" y="838" class="node-sub">Wrap within ±9π.</text><text x="202" y="859" class="node-sub">Flip sign bit of 14-bit code.</text><text x="202" y="880" class="node-sub">To AD9767</text>
   <rect x="325" y="785" width="205" height="110" rx="14" class="node" stroke="#D9B86C"/>
-  <text x="427" y="813" class="node-title" textLength="192.99" lengthAdjust="spacingAndGlyphs">10 kHz sampling hold time</text><text x="427" y="838" class="node-sub">100 MHz / 10,000 division rates</text><text x="427" y="859" class="node-sub">Low 50 μs tracking</text><text x="427" y="880" class="node-sub">Frozen for 50 μs</text>
+  <text x="427" y="813" class="node-title">10 kHz track and hold</text><text x="427" y="838" class="node-sub" style=";font-size:14px">100 MHz ÷ 10,000 = 10 kHz</text><text x="427" y="859" class="node-sub">Low · track 50 µs</text><text x="427" y="880" class="node-sub">High · hold 50 µs</text>
   <rect x="550" y="785" width="200" height="110" rx="14" class="node" stroke="#CF9A42" fill="#FFF4E6"/>
-  <text x="650" y="813" class="node-title">Read snapshot</text><text x="650" y="838" class="node-sub" textLength="158.88" lengthAdjust="spacingAndGlyphs">Polling of phase snapshot status</text><text x="650" y="859" class="node-sub">Read when valid</text><text x="650" y="880" class="node-sub">32-bit phase</text>
+  <text x="650" y="813" class="node-title">Read snapshot</text><text x="650" y="838" class="node-sub">Poll phase status.</text><text x="650" y="859" class="node-sub">Read when valid.</text><text x="650" y="880" class="node-sub">32-bit phase</text>
   <path d="M427 765 V785" class="edge"/><path d="M530 840 H550" class="edge"/>
 
   <rect x="815" y="720" width="1030" height="225" rx="17" fill="#F2F7FC" stroke="#B6CCE3" stroke-width="1.4"/>
-  <text x="840" y="748" class="section-title" fill="#285D8F" textLength="309.48" lengthAdjust="spacingAndGlyphs">Branch B: Triggered batch collection</text>
+  <text x="1020" y="748" class="section-title" fill="#285D8F">Path B · Triggered capture</text>
   <rect x="845" y="785" width="225" height="110" rx="14" class="node" stroke="#8EADD0"/>
-  <text x="957" y="813" class="node-title">Warm up and align</text><text x="957" y="838" class="node-sub" textLength="212.9" lengthAdjust="spacingAndGlyphs">Discarding the first 30 entries in the phi0_done list.</text><text x="957" y="859" class="node-sub">A/B/C/D delays: 23 units</text><text x="957" y="880" class="node-sub" textLength="79.83" lengthAdjust="spacingAndGlyphs">Valid samples</text>
+  <text x="957" y="813" class="node-title">Pipeline alignment</text><text x="957" y="838" class="node-sub">Skip 30 phi0_done pulses.</text><text x="957" y="859" class="node-sub">Delay A–D by 23 stages.</text><text x="957" y="880" class="node-sub">Valid samples</text>
   <rect x="1090" y="785" width="225" height="110" rx="14" class="node" stroke="#8EADD0"/>
-  <text x="1202" y="813" class="node-title" textLength="187.76" lengthAdjust="spacingAndGlyphs">128 samples have been collected.</text><text x="1202" y="838" class="node-sub">A/B/C/D, each with 16 bits</text><text x="1202" y="859" class="node-sub">phase</text><text x="1202" y="880" class="node-sub" textLength="158.88" lengthAdjust="spacingAndGlyphs">Continuous phase point truncation</text>
+  <text x="1202" y="813" class="node-title">Collect 128 samples.</text><text x="1202" y="838" class="node-sub">A–D · 16 bits each</text><text x="1202" y="859" class="node-sub">Phase bits [20:5]</text><text x="1202" y="880" class="node-sub">From unwrapped phase</text>
   <rect x="1335" y="785" width="225" height="110" rx="14" class="node" stroke="#6F96BF" fill="#EAF2FB"/>
-  <text x="1447" y="813" class="node-title" textLength="158.44" lengthAdjust="spacingAndGlyphs">Route 5 Frame Formation FSM</text><text x="1447" y="838" class="node-sub" textLength="150.88" lengthAdjust="spacingAndGlyphs">Each path contains 16×128 bits of data.</text><text x="1447" y="859" class="node-sub" textLength="75.27" lengthAdjust="spacingAndGlyphs">A total of 80 beats</text><text x="1447" y="880" class="node-sub">= 1280 bytes per group</text>
+  <text x="1447" y="813" class="node-title">5-stream frame FSM</text><text x="1447" y="838" class="node-sub">16 × 128 bits/stream</text><text x="1447" y="859" class="node-sub">80 beats total</text><text x="1447" y="880" class="node-sub">1280 B per group</text>
   <rect x="1580" y="785" width="235" height="110" rx="14" class="node" stroke="#8EADD0"/>
-  <text x="1697" y="813" class="node-title" textLength="211.5" lengthAdjust="spacingAndGlyphs">128-bit asynchronous FIFO</text><text x="1697" y="838" class="node-sub">Depth: 8192</text><text x="1697" y="859" class="node-sub">DCOA_1 written</text><text x="1697" y="880" class="node-sub">DDR UI_CLK Reading</text>
+  <text x="1697" y="813" class="node-title">128-bit async FIFO</text><text x="1697" y="838" class="node-sub">8192 entries</text><text x="1697" y="859" class="node-sub">Write · DCOA_1</text><text x="1697" y="880" class="node-sub">Read · UI_CLK</text>
   <path d="M1070 840 H1090" class="edge"/><path d="M1315 840 H1335" class="edge"/><path d="M1560 840 H1580" class="edge"/>
 
   <path d="M1705 573 V640 H427 V765 H202 V785" class="edge"/><text x="522" y="634" class="edge-label">phi0 / out_valid</text>
-  <path d="M1705 640 V700 H957 V785" class="edge"/><text x="1285" y="720" class="edge-label">phi0_done +aligned ADC</text>
-  <path d="M1710 351 H1848 V677 H900 V785" class="control"/><text x="1260" y="671" class="edge-label" fill="#A96D13" textLength="160.68" lengthAdjust="spacingAndGlyphs">rst_1 allows this collection to occur.</text>
+  <path d="M1705 640 V700 H957 V785" class="edge"/><text x="1285" y="720" class="edge-label">phi0_done + aligned ADC</text>
+  <path d="M1710 351 H1848 V677 H900 V785" class="control"/><text x="1260" y="671" class="edge-label" fill="#A96D13">rst_1 enables capture</text>
 
   <!-- D. AXI FSM -->
   <rect x="50" y="1010" width="1820" height="300" rx="20" fill="#F2F7FC" stroke="#B6CCE3" class="section"/>
-  <text x="75" y="1040" class="section-title" fill="#285D8F">D. axi_ddr: AXI4 write state machine (UI_CLK domain)</text>
+  <text x="75" y="1040" class="section-title" fill="#285D8F">D. axi_ddr · AXI4 write FSM in UI_CLK</text>
   <rect x="75" y="1085" width="235" height="105" rx="14" class="node" stroke="#8EADD0"/>
-  <text x="192" y="1115" class="node-title">Wait to write</text><text x="192" y="1140" class="node-sub" textLength="105.22" lengthAdjust="spacingAndGlyphs">MIG has been calibrated.</text><text x="192" y="1162" class="node-sub">FIFO ≥ 16 beats</text>
+  <text x="192" y="1115" class="node-title">Wait for write</text><text x="192" y="1140" class="node-sub">MIG calibrated</text><text x="192" y="1162" class="node-sub">FIFO ≥ 16 beats</text>
   <rect x="335" y="1085" width="210" height="105" rx="14" class="node" stroke="#8EADD0"/>
-  <text x="440" y="1115" class="node-title" textLength="154.14" lengthAdjust="spacingAndGlyphs">AW Address Handshake</text><text x="440" y="1140" class="node-sub">INCR · awlen=15</text><text x="440" y="1162" class="node-sub">awsize=4</text>
+  <text x="440" y="1115" class="node-title">AW handshake</text><text x="440" y="1140" class="node-sub">INCR · awlen=15</text><text x="440" y="1162" class="node-sub">awsize=4</text>
   <rect x="570" y="1085" width="220" height="105" rx="14" class="node" stroke="#8EADD0"/>
-  <text x="680" y="1115" class="node-title" textLength="136.38" lengthAdjust="spacingAndGlyphs">W Data Transmission</text><text x="680" y="1140" class="node-sub">16×128-bit = 256 Byte</text><text x="680" y="1162" class="node-sub" textLength="113.29" lengthAdjust="spacingAndGlyphs">Last shot placed at wlast</text>
+  <text x="680" y="1115" class="node-title">W data</text><text x="680" y="1140" class="node-sub">16 × 128 bits = 256 B</text><text x="680" y="1162" class="node-sub">wlast on final beat</text>
   <rect x="815" y="1085" width="210" height="105" rx="14" class="node" stroke="#8EADD0"/>
-  <text x="920" y="1115" class="node-title" textLength="125.09" lengthAdjust="spacingAndGlyphs">B Response Handshake</text><text x="920" y="1140" class="node-sub" textLength="94.85" lengthAdjust="spacingAndGlyphs">The burst is completed.</text><text x="920" y="1162" class="node-sub">Address: +256 Byte</text>
+  <text x="920" y="1115" class="node-title">B handshake</text><text x="920" y="1140" class="node-sub">Burst complete</text><text x="920" y="1162" class="node-sub">Address +256 B</text>
   <rect x="1050" y="1085" width="240" height="105" rx="14" class="node" stroke="#6F96BF" fill="#EAF2FB"/>
   <text x="1170" y="1115" class="node-title">5 bursts = 1 group</text><text x="1170" y="1140" class="node-sub">Group +1</text><text x="1170" y="1162" class="node-sub">Loop if &lt; sample_time</text>
   <ellipse cx="1430" cy="1137" rx="105" ry="52" fill="#315F88" stroke="#315F88" filter="url(#shadow)"/>
-  <text x="1430" y="1132" class="node-title" style="fill:#fff">Achieved sample_time</text><text x="1430" y="1156" class="node-sub" style="fill:#D8E6F0">ddr3_wr_end</text>
+  <text x="1430" y="1132" class="node-title" style="fill:#fff">Count = sample_time</text><text x="1430" y="1156" class="node-sub" style="fill:#D8E6F0">ddr3_wr_end</text>
   <rect x="1570" y="1085" width="245" height="105" rx="14" class="node" stroke="#70B7DE" fill="#EAF7FF"/>
-  <text x="1692" y="1115" class="node-title">XDMA DDR read</text><text x="1692" y="1140" class="node-sub" textLength="198.55" lengthAdjust="spacingAndGlyphs">Split into groups of 1280 bytes each.</text><text x="1692" y="1162" class="node-sub" textLength="189.03" lengthAdjust="spacingAndGlyphs">Resume A/B/C/D/phase process</text>
+  <text x="1692" y="1115" class="node-title">XDMA reads DDR</text><text x="1692" y="1140" class="node-sub">Split into 1280 B groups.</text><text x="1692" y="1162" class="node-sub">Recover A–D and phase.</text>
   <path d="M310 1137 H335" class="edge"/><path d="M545 1137 H570" class="edge"/><path d="M790 1137 H815" class="edge"/><path d="M1025 1137 H1050" class="edge"/><path d="M1290 1137 H1325" class="edge"/><path d="M1535 1137 H1570" class="edge"/>
-  <path d="M1170 1190 V1250 H192 V1190" class="control"/><text x="680" y="1242" class="edge-label" fill="#A96D13" textLength="207.7" lengthAdjust="spacingAndGlyphs">Not reached: Return to wait for the next set.</text>
+  <path d="M1170 1190 V1250 H192 V1190" class="control"/><text x="680" y="1242" class="edge-label" fill="#A96D13">Otherwise wait for next group.</text>
   <path d="M1697 895 V990 H61 V1065 H192 V1085" class="edge"/><text x="975" y="982" class="edge-label">rd_data_count / 128-bit data</text>
 
   <rect x="420" y="1332" width="1080" height="62" rx="13" fill="#F1F3F5" stroke="#ADB5BD" stroke-width="1.2"/>
-  <text x="960" y="1357" class="node-title" textLength="151.9" lengthAdjust="spacingAndGlyphs">Code semantics reminders</text>
-  <text x="960" y="1381" class="node-sub">axi_ddr compares sample_time with the group count. Each group is 5 × 256 bytes. Recalculate the μs scale from the sample clock.</text>
+  <text x="960" y="1357" class="node-title">Group count</text>
+  <text x="960" y="1381" class="node-sub">axi_ddr compares sample_time with the group count (5 × 256 B per group). Use the actual sample clock to convert to µs.</text>
 <circle cx="427" cy="765" r="4" fill="#356F98"/></svg>
