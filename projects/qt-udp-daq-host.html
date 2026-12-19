@@ -47,6 +47,7 @@
         <a href="#recovery">可靠采集流程</a>
         <a href="#playback">分段回放与导出</a>
         <a href="#interface">界面演示</a>
+        <a href="#test-setup">联调现场</a>
       </nav>
       <section class="detail-section" id="architecture" aria-labelledby="heading-architecture">
         <div class="prose">
@@ -95,6 +96,19 @@
         </a>
         <figcaption>Qt 原生界面的离线演示。四路波形来自合成记录。</figcaption>
       </figure>
+      </section>
+      <section class="detail-section" id="test-setup" aria-labelledby="heading-test-setup">
+        <div class="prose">
+          <h2 id="heading-test-setup">多板卡联调现场</h2>
+          <p>联调时，我用信号发生器提供测试输入，在 Qt 上位机中选择板卡和通道，设置触发方式与采集时长，再通过波形窗口查看回读的数据。</p>
+        </div>
+        <figure class="figure figure-image">
+          <a class="figure-link" href="../assets/software/qt-udp-daq/integration-setup.webp" target="_blank" rel="noopener" aria-label="笔记本电脑运行 Qt 采集上位机，下方是多板卡采集机箱，右侧为 RIGOL DG4202 信号发生器 · 查看大图 ↗">
+            <img src="../assets/previews/software/qt-udp-daq/integration-setup.768.webp" srcset="../assets/previews/software/qt-udp-daq/integration-setup.768.webp 768w, ../assets/previews/software/qt-udp-daq/integration-setup.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="4096" height="3072" alt="笔记本电脑运行 Qt 采集上位机，下方是多板卡采集机箱，右侧为 RIGOL DG4202 信号发生器" loading="lazy" decoding="async">
+            <span aria-hidden="true">查看大图 ↗</span>
+          </a>
+          <figcaption>机箱上的标签从 Card 39 排到 Card 50。上方笔记本屏幕显示 Qt 上位机的通道选择区和波形窗口。</figcaption>
+        </figure>
       </section>
       <section class="contact-panel contact-detail" id="contact" aria-labelledby="contact-title">
         <div>

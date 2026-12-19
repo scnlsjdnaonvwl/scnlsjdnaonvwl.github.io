@@ -48,6 +48,7 @@
 <a href="#recovery">Reliable data acquisition</a>
 <a href="#playback">Segmented playback and export capabilities</a>
 <a href="#interface">Interface demonstration</a>
+<a href="#test-setup">Test setup</a>
 </nav>
 <section aria-labelledby="heading-architecture" class="detail-section" id="architecture">
 <div class="prose">
@@ -96,6 +97,19 @@
 </a>
 <figcaption>Offline demonstration of the Qt native interface. The waveforms from four channels come from synthesized recordings.</figcaption>
 </figure>
+</section>
+<section class="detail-section" id="test-setup" aria-labelledby="heading-test-setup">
+  <div class="prose">
+    <h2 id="heading-test-setup">Multi-board test setup</h2>
+    <p>The signal generator supplies the test input. In the Qt application, I select the boards and channels, set the trigger mode and capture duration, then check the returned samples in the waveform view.</p>
+  </div>
+  <figure class="figure figure-image">
+    <a class="figure-link" href="../../assets/software/qt-udp-daq/integration-setup.webp" target="_blank" rel="noopener" aria-label="Laptop running the Qt application above the acquisition chassis, with a RIGOL DG4202 signal generator on the right · View full size ↗">
+      <img src="../../assets/previews/software/qt-udp-daq/integration-setup.768.webp" srcset="../../assets/previews/software/qt-udp-daq/integration-setup.768.webp 768w, ../../assets/previews/software/qt-udp-daq/integration-setup.1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 1056px) calc(100vw - 56px), 1000px" width="4096" height="3072" alt="Laptop running the Qt application above the acquisition chassis, with a RIGOL DG4202 signal generator on the right" loading="lazy" decoding="async">
+      <span aria-hidden="true">View full size ↗</span>
+    </a>
+    <figcaption>The chassis labels run from Card 39 to Card 50. The laptop shows the Qt channel selector and waveform view.</figcaption>
+  </figure>
 </section>
 <section aria-labelledby="contact-title" class="contact-panel contact-detail" id="contact">
 <div>
