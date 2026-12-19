@@ -1,50 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1880" viewBox="0 0 2200 1880" role="img" aria-labelledby="title desc">
   <title id="title">四通道示波器 FPGA 工程代码流程图</title>
-  <desc id="desc">从上电初始化、上位机配置、触发状态机到 ADC 每样点处理、FIFO 跨时钟域、AXI 突发写 DDR 和 Windows 读回显示的完整代码流程。</desc>
+  <desc id="desc">从上电初始化、上位机配置、触发状态机到 ADC 逐样点处理、FIFO 跨时钟域、AXI 突发写 DDR 和 Windows 读回显示的完整代码流程。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07111f" />
-      <stop offset="0.55" stop-color="#0a1830" />
-      <stop offset="1" stop-color="#111a35" />
+      <stop offset="0" stop-color="#f5f8fc" />
+      <stop offset="0.55" stop-color="#f5f8fc" />
+      <stop offset="1" stop-color="#f5f8fc" />
     </linearGradient>
     <linearGradient id="laneA" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#121d38" />
-      <stop offset="1" stop-color="#0c172b" />
+      <stop offset="0" stop-color="#f5f8fc" />
+      <stop offset="1" stop-color="#f5f8fc" />
     </linearGradient>
     <linearGradient id="laneB" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0e2638" />
-      <stop offset="1" stop-color="#0b192a" />
+      <stop offset="0" stop-color="#f5f8fc" />
+      <stop offset="1" stop-color="#f5f8fc" />
     </linearGradient>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity="0.34" />
     </filter>
     <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L12,6 L0,12 z" fill="#54cdf5" />
+      <path d="M0,0 L12,6 L0,12 z" fill="#076b89" />
     </marker>
     <marker id="arrowCtl" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L12,6 L0,12 z" fill="#b58bff" />
+      <path d="M0,0 L12,6 L0,12 z" fill="#6743a5" />
     </marker>
     <marker id="arrowEvt" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L12,6 L0,12 z" fill="#ff718f" />
+      <path d="M0,0 L12,6 L0,12 z" fill="#ae3056" />
     </marker>
     <style>
       .sans { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; }
-      .title { font-size: 43px; font-weight: 700; fill: #f6fbff; letter-spacing: 1px; }
-      .subtitle { font-size: 20px; fill: #9db4d2; }
-      .laneTitle { font-size: 25px; font-weight: 700; fill: #f6fbff; }
-      .h1 { font-size: 23px; font-weight: 700; fill: #f8fbff; }
-      .h2 { font-size: 18px; font-weight: 700; fill: #f4f8ff; }
-      .body { font-size: 17px; fill: #c9d8ec; }
-      .small { font-size: 15px; fill: #9fb4ce; }
-      .tiny { font-size: 13px; fill: #88a0bd; }
-      .mono { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 15px; fill: #d8e6f6; }
-      .box { fill: #10233a; stroke: #355371; stroke-width: 2; }
-      .boxData { fill: #102b3d; stroke: #2b8ca8; stroke-width: 2; }
-      .boxCtl { fill: #211e40; stroke: #6f5ab1; stroke-width: 2; }
-      .boxEvt { fill: #341d35; stroke: #a34a70; stroke-width: 2; }
-      .line { fill: none; stroke: #54cdf5; stroke-width: 4; marker-end: url(#arrow); }
-      .ctl { fill: none; stroke: #b58bff; stroke-width: 4; marker-end: url(#arrowCtl); }
-      .evt { fill: none; stroke: #ff718f; stroke-width: 4; marker-end: url(#arrowEvt); }
+      .title { font-size: 43px; font-weight: 700; fill: #112e49; letter-spacing: 1px; }
+      .subtitle { font-size: 20px; fill: #354e68; }
+      .laneTitle { font-size: 25px; font-weight: 700; fill: #112e49; }
+      .h1 { font-size: 23px; font-weight: 700; fill: #112e49; }
+      .h2 { font-size: 18px; font-weight: 700; fill: #112e49; }
+      .body { font-size: 17px; fill: #354e68; }
+      .small { font-size: 15px; fill: #354e68; }
+      .tiny { font-size: 13px; fill: #354e68; }
+      .mono { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 15px; fill: #354e68; }
+      .box { fill: #ffffff; stroke: #99b4ce; stroke-width: 2; }
+      .boxData { fill: #e3f5fa; stroke: #2b8ca8; stroke-width: 2; }
+      .boxCtl { fill: #eeeaff; stroke: #6f5ab1; stroke-width: 2; }
+      .boxEvt { fill: #ffedf1; stroke: #a34a70; stroke-width: 2; }
+      .line { fill: none; stroke: #076b89; stroke-width: 4; marker-end: url(#arrow); }
+      .ctl { fill: none; stroke: #6743a5; stroke-width: 4; marker-end: url(#arrowCtl); }
+      .evt { fill: none; stroke: #ae3056; stroke-width: 4; marker-end: url(#arrowEvt); }
       .dash { stroke-dasharray: 9 8; }
     </style>
   </defs>
@@ -54,23 +54,23 @@
 
   <g class="sans">
     <text x="70" y="72" class="title">四通道 250 MSPS 示波器采集卡 · 工程代码流程图</text>
-    <text x="72" y="111" class="subtitle">上电初始化 → 寄存器配置 → 软/硬触发 → 每样点处理 → FIFO/AXI 搬运 → DDR 环形缓存 → PCIe 读回</text>
+    <text x="72" y="111" class="subtitle">上电初始化 → 寄存器配置 → 软/硬触发 → 逐样点处理 → FIFO/AXI 搬运 → DDR 环形缓存 → PCIe 读回</text>
 
     <!-- Initialization band -->
-    <rect x="65" y="150" width="2070" height="430" rx="30" fill="#0d1a2d" stroke="#2b4562" stroke-width="2" />
-    <rect x="88" y="174" width="230" height="48" rx="24" fill="#24486c" />
+    <rect x="65" y="150" width="2070" height="430" rx="30" fill="#e9f1fa" stroke="#99b4ce" stroke-width="2" />
+    <rect x="88" y="174" width="230" height="48" rx="24" fill="#e9f1fa" />
     <text x="203" y="206" text-anchor="middle" class="h2">阶段 1 · 上电初始化</text>
 
     <g filter="url(#shadow)">
       <rect x="105" y="270" width="260" height="175" rx="22" class="box" />
-      <circle cx="235" cy="305" r="18" fill="#3fa9d3" />
+      <circle cx="235" cy="305" r="18" fill="#076b89" />
       <text x="235" y="311" text-anchor="middle" class="h2">1</text>
       <text x="235" y="353" text-anchor="middle" class="h1">电源 / 复位释放</text>
       <text x="235" y="390" text-anchor="middle" class="small">sys_rst_n、pcie_rst_n</text>
       <text x="235" y="418" text-anchor="middle" class="small">同步复位移位链</text>
 
       <rect x="430" y="270" width="310" height="175" rx="22" class="box" />
-      <circle cx="585" cy="305" r="18" fill="#3fa9d3" />
+      <circle cx="585" cy="305" r="18" fill="#076b89" />
       <text x="585" y="311" text-anchor="middle" class="h2">2</text>
       <text x="585" y="353" text-anchor="middle" class="h1">Clock_Ctrl / MMCM</text>
       <text x="585" y="388" text-anchor="middle" class="mono">100 → 10/50/100/200 MHz</text>
@@ -107,9 +107,9 @@
     <!-- Lanes -->
     <rect x="65" y="620" width="850" height="1105" rx="30" fill="url(#laneA)" stroke="#544680" stroke-width="2" />
     <rect x="945" y="620" width="1190" height="1105" rx="30" fill="url(#laneB)" stroke="#24627b" stroke-width="2" />
-    <rect x="90" y="644" width="330" height="54" rx="27" fill="#493a74" />
+    <rect x="90" y="644" width="330" height="54" rx="27" fill="#eeeaff" />
     <text x="255" y="680" text-anchor="middle" class="laneTitle">控制 / 触发流程</text>
-    <rect x="970" y="644" width="380" height="54" rx="27" fill="#15526c" />
+    <rect x="970" y="644" width="380" height="54" rx="27" fill="#e3f5fa" />
     <text x="1160" y="680" text-anchor="middle" class="laneTitle">每通道高速数据流程</text>
 
     <!-- Control lane -->
@@ -120,7 +120,7 @@
       <text x="490" y="844" text-anchor="middle" class="small">采集长度 · 阈值/边沿 · 抽取 · AFE · AC/DC</text>
 
       <!-- mode diamond -->
-      <path d="M490 915 L680 1010 L490 1105 L300 1010 Z" fill="#242246" stroke="#8b6fe0" stroke-width="2.5" />
+      <path d="M490 915 L680 1010 L490 1105 L300 1010 Z" fill="#eeeaff" stroke="#8b6fe0" stroke-width="2.5" />
       <text x="490" y="1002" text-anchor="middle" class="h1">采集模式？</text>
       <text x="490" y="1032" text-anchor="middle" class="small">按主机配置分流</text>
 
@@ -128,10 +128,10 @@
       <rect x="105" y="1150" width="350" height="132" rx="20" class="boxCtl" />
       <text x="280" y="1190" text-anchor="middle" class="h2">单次 / 环形触发采集</text>
       <text x="280" y="1220" text-anchor="middle" class="small">复位写地址并开启采集</text>
-      <text x="280" y="1248" text-anchor="middle" class="small">主机可直接触发或布防硬触发</text>
+      <text x="280" y="1248" text-anchor="middle" class="small">软触发直接启动，硬触发先布防</text>
 
       <rect x="105" y="1320" width="350" height="165" rx="20" class="boxEvt" />
-      <text x="280" y="1361" text-anchor="middle" class="h2">等待 / 合并触发源</text>
+      <text x="280" y="1361" text-anchor="middle" class="h2">硬触发源选择</text>
       <text x="280" y="1395" text-anchor="middle" class="small">ADC 阈值边沿 · 外部 SMA · VIO</text>
       <text x="280" y="1423" text-anchor="middle" class="small">PXI 低脉冲板间触发</text>
       <text x="280" y="1458" text-anchor="middle" class="mono">IDLE→ARMED→TRIGGERED</text>
@@ -143,11 +143,11 @@
 
       <!-- continuous path -->
       <rect x="525" y="1150" width="350" height="132" rx="20" class="boxData" />
-      <text x="700" y="1190" text-anchor="middle" class="h2">连续平均抽取模式</text>
+      <text x="700" y="1190" text-anchor="middle" class="h2">连续采集与平均抽取</text>
       <text x="700" y="1220" text-anchor="middle" class="small">启用连续抽取并选择倍率</text>
       <text x="700" y="1248" text-anchor="middle" class="small">持续允许数据打包并循环写 DDR</text>
 
-      <rect x="525" y="1320" width="350" height="165" rx="20" fill="#332d1d" stroke="#a47c3d" stroke-width="2" />
+      <rect x="525" y="1320" width="350" height="165" rx="20" fill="#fff3db" stroke="#a47c3d" stroke-width="2" />
       <text x="700" y="1361" text-anchor="middle" class="h2">触发与抽取</text>
       <text x="700" y="1395" text-anchor="middle" class="small">触发模式保留前后波形</text>
       <text x="700" y="1423" text-anchor="middle" class="small">连续模式采用平均抽取</text>
@@ -161,10 +161,10 @@
 
     <path d="M490 872 V915" class="ctl" />
     <path d="M300 1010 H255 V1150" class="ctl" />
-    <text x="170" y="1045" class="small" fill="#c5a8ff">0：原始模式</text>
+    <text x="124" y="1045" class="small" fill="#6743a5">0：触发采集</text>
     <path d="M680 1010 H700 V1150" class="ctl" />
-    <text x="698" y="1045" class="small" fill="#c5a8ff">1：连续抽取</text>
-    <path d="M280 1282 V1320" class="evt" />
+    <text x="698" y="1045" class="small" fill="#6743a5">1：连续抽取</text>
+    <path d="M280 1282 V1320 M105 1216 H78 V1597 H105" class="evt" />
     <path d="M280 1485 V1525" class="evt" />
     <path d="M700 1282 V1320" class="line" />
     <path d="M700 1485 V1525" class="ctl" />
@@ -178,7 +178,7 @@
 
       <rect x="1570" y="742" width="500" height="130" rx="22" class="boxData" />
       <text x="1820" y="782" text-anchor="middle" class="h1">② 码型 / 数据格式校正</text>
-      <text x="1820" y="816" text-anchor="middle" class="mono">14 位输入 → 高 12 位 → 16 位存储字</text>
+      <text x="1820" y="816" text-anchor="middle" class="mono">14 位取高 12 位，低补 4 个 0</text>
       <text x="1820" y="844" text-anchor="middle" class="small">差分极性映射 + 二补码方向校正</text>
 
       <rect x="1015" y="930" width="500" height="150" rx="22" class="boxData" />
@@ -199,7 +199,7 @@
       <text x="1265" y="1245" text-anchor="middle" class="mono">128×1024 → 512×256 · FWFT</text>
       <text x="1265" y="1273" text-anchor="middle" class="small">四通道独立 FIFO，记录满/入/出计数</text>
 
-      <path d="M1820 1140 L2035 1217 L1820 1295 L1605 1217 Z" fill="#16364a" stroke="#30a6c6" stroke-width="2.5" />
+      <path d="M1820 1140 L2035 1217 L1820 1295 L1605 1217 Z" fill="#e3f5fa" stroke="#30a6c6" stroke-width="2.5" />
       <text x="1820" y="1208" text-anchor="middle" class="h2">rd_data_count ≥ 69？</text>
       <text x="1820" y="1238" text-anchor="middle" class="small">64 beat + 5 beat 余量</text>
 
@@ -215,7 +215,7 @@
       <text x="1820" y="1455" text-anchor="middle" class="small">达到分区边界时回绕</text>
       <text x="1820" y="1483" text-anchor="middle" class="small">触发到来时保存当前 CH0 相对地址</text>
 
-      <rect x="1220" y="1580" width="650" height="110" rx="22" fill="#2a261f" stroke="#c18b47" stroke-width="2.5" />
+      <rect x="1220" y="1580" width="650" height="110" rx="22" fill="#fff3db" stroke="#c18b47" stroke-width="2.5" />
       <text x="1545" y="1621" text-anchor="middle" class="h1">⑧ MIG 写入 DDR3 四个 512 MiB 分区</text>
       <text x="1545" y="1655" text-anchor="middle" class="small">AXI Interconnect 在 4 路写主机、XDMA 读主机和 JTAG 主机之间仲裁</text>
     </g>
@@ -229,20 +229,20 @@
     <path d="M1515 1435 H1570" class="line" />
     <path d="M1820 1520 V1550 H1545 V1580" class="line" />
     <path d="M2035 1217 H2100 V1100 H1540 V1180 H1515" class="line dash" />
-    <text x="2080" y="1083" text-anchor="end" class="small" fill="#75d9f4">否：继续积累并复检</text>
-    <text x="1790" y="1320" text-anchor="end" class="small" fill="#75d9f4">是</text>
+    <text x="2080" y="1083" text-anchor="end" class="small" fill="#076b89">否：继续积累并复检</text>
+    <text x="1790" y="1320" text-anchor="end" class="small" fill="#076b89">是</text>
 
     <!-- Control/data interactions -->
     <path d="M810 807 H1015" class="ctl" />
-    <text x="912" y="791" text-anchor="middle" class="small" fill="#c5a8ff">模式/抽取/阈值</text>
-    <path d="M455 1598 H955 V1450 H1015" class="evt" />
-    <text x="720" y="1582" text-anchor="middle" class="small" fill="#ff9bb0">sample_en / 后触发点数</text>
-    <path d="M525 1605 H475" class="ctl dash" />
-    <path d="M1570 1468 H935 V1600 H875" class="ctl dash" />
-    <text x="965" y="1585" class="small" fill="#c5a8ff">状态 / 写指针回读</text>
+    <text x="912" y="791" text-anchor="middle" class="small" fill="#6743a5">模式/抽取/阈值</text>
+    <path d="M455 1598 H492 V1505 H955 V1450 H1015" class="evt" />
+    
+    <path d="M455 1640 H525" class="ctl dash" />
+    <path d="M1820 1520 V1540 H980 V1600 H875" class="ctl dash" />
+    <text x="1080" y="1564" class="small" fill="#6743a5">状态 / 写指针回读</text>
 
     <!-- Host readout band -->
-    <rect x="65" y="1760" width="2070" height="80" rx="24" fill="#101b35" stroke="#5669ad" stroke-width="2" />
+    <rect x="65" y="1760" width="2070" height="80" rx="24" fill="#e9f1fa" stroke="#5669ad" stroke-width="2" />
     <path d="M350 1800 H515" class="line" />
     <text x="150" y="1808" class="h2">DDR 数据就绪</text>
     <text x="540" y="1808" class="h2">XDMA M_AXI 读取指定通道 / 地址</text>
@@ -253,4 +253,4 @@
 
     <text x="2135" y="1865" text-anchor="end" class="tiny">依据 TOP.v / main_control.v / trigger_detect.v / ADS4249_DATA.v / data_trans_v1_0_M00_AXI.v 绘制</text>
   </g>
-</svg>
+<text x="65" y="1400" text-anchor="middle" class="small" transform="rotate(-90 65 1400)">软件触发</text></svg>

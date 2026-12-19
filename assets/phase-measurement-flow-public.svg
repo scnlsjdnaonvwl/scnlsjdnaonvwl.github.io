@@ -54,7 +54,7 @@
 
   <rect x="650" y="145" width="310" height="86" rx="14" class="node" stroke="#B7A4E8" />
   <text x="805" y="174" class="node-title">板级器件初始化</text>
-  <text x="805" y="197" class="node-sub">10 MHz 计数 500,000 次 ≈ 50 ms</text><text x="805" y="216" class="node-sub">LMK04821 序列 + 两片 ADC SPI</text>
+  <text x="805" y="197" class="node-sub">10 MHz 计数 500,000 次 ≈ 50 ms</text><text x="805" y="216" class="node-sub">LMK04828 序列 + 两片 ADC SPI</text>
 
   <rect x="1050" y="145" width="275" height="86" rx="14" class="node" stroke="#87AFCB" fill="#EDF5FC" />
   <text x="1187" y="174" class="node-title">存储 / 主机链路就绪</text>
@@ -76,8 +76,8 @@
   <text x="1455" y="305" class="node-title">11 全复位 / 待机</text><text x="1455" y="328" class="node-sub">rst_1 = 0</text>
   <ellipse cx="1710" cy="313" rx="115" ry="38" fill="#C87917" stroke="#C87917" filter="url(#shadow)" />
   <text x="1710" y="306" class="node-title" style="fill:#fff">trig_pro 锁存触发</text><text x="1710" y="329" class="node-sub" style="fill:#FFF0D5">rst_1 = 1</text>
-  <path d="M1615 231 V250 H775 V273" class="control" /><path d="M835 313 H900" class="edge" /><path d="M835 313 C930 255 1030 255 1125 300" class="edge" />
-  <path d="M835 313 C1010 245 1215 245 1350 300" class="edge" /><path d="M1085 313 H1595" class="control" /><path d="M1310 327 C1450 360 1550 350 1598 325" class="control" />
+  <path d="M1615 231 V250 H775 V273" class="control" /><path d="M835 313 H900" class="edge" /><path d="M835 313 H866 V265 H1217 V278" class="edge" />
+  <path d="M1217 265 H1455 V278" class="edge" /><path d="M992 348 V360 H1642 V343" class="control" /><path d="M1217 348 V360 H1642 V343" class="control" />
 
   <!-- B. Continuous stream -->
   <rect x="50" y="400" width="1820" height="225" rx="20" fill="#F2FBFD" stroke="#B5DDEA" class="section" />
@@ -86,9 +86,9 @@
     <rect x="75" y="475" width="250" height="98" rx="14" class="node" stroke="#73BED4" />
     <text x="200" y="503" class="node-title">① 四路 ADC 锁存</text><text x="200" y="527" class="node-sub">A/B/C/D 各自 DCO 上升沿</text><text x="200" y="548" class="node-sub">14-bit → 16-bit 符号扩展</text>
     <rect x="375" y="475" width="250" height="98" rx="14" class="node" stroke="#73BED4" />
-    <text x="500" y="503" class="node-title">② 10 点块平均</text><text x="500" y="527" class="node-sub">四路并行累加并除以 10</text><text x="500" y="548" class="node-sub">输出率降低为原始 1/10</text>
+    <text x="500" y="503" class="node-title">② 10 点块平均</text><text x="500" y="527" class="node-sub">DCOA_1 域累加并除以 10</text><text x="500" y="548" class="node-sub">输出率降低为原始 1/10</text>
     <rect x="675" y="475" width="250" height="98" rx="14" class="node" stroke="#73BED4" />
-    <text x="800" y="503" class="node-title">③ 偏置校正 + FIFO</text><text x="800" y="527" class="node-sub">A/B 可编程偏置</text><text x="800" y="548" class="node-sub">4×16-bit×4096，同步读出</text>
+    <text x="800" y="503" class="node-title">③ 偏置校正 + FIFO</text><text x="800" y="527" class="node-sub">A/B 可编程偏置</text><text x="800" y="548" class="node-sub">DCOA_1 域四路非空同读</text>
     <rect x="975" y="475" width="250" height="98" rx="14" class="node" stroke="#75BFA4" fill="#EFFAF5" />
     <text x="1100" y="503" class="node-title">④ math 前处理</text><text x="1100" y="527" class="node-sub">输入寄存 → |A|/|B|</text><text x="1100" y="548" class="node-sub">C/D 符号恢复四象限</text>
     <rect x="1275" y="475" width="250" height="98" rx="14" class="node" stroke="#54AA86" fill="#E7F7EF" />
@@ -97,11 +97,11 @@
     <text x="1705" y="503" class="node-title">⑥ 相位解缠绕</text><text x="1705" y="527" class="node-sub">±π 跳变调整 k</text><text x="1705" y="548" class="node-sub">phi0 = phi_raw + k×2π</text>
     <path d="M325 524 H375" class="edge" /><path d="M625 524 H675" class="edge" /><path d="M925 524 H975" class="edge" /><path d="M1225 524 H1275" class="edge" /><path d="M1525 524 H1575" class="edge" />
   </g>
-  <path d="M1187 231 V382 H200 V475" class="clock" />
+  <path d="M420 231 V382 H200 V475" class="clock" />
 
   <!-- C. Fanout -->
   <rect x="50" y="660" width="1820" height="315" rx="20" fill="#FBFCFE" stroke="#C7D7E8" class="section" />
-  <text x="75" y="690" class="section-title" fill="#365F8C">C. phi0 并行扇出：实时观测与触发式批量采集互不阻塞</text>
+  <text x="65" y="690" class="section-title" fill="#365F8C">C. 实时输出与触发存储并行</text>
   <rect x="75" y="720" width="700" height="225" rx="17" fill="#FFF9ED" stroke="#E7CE98" stroke-width="1.4" />
   <text x="100" y="748" class="section-title" fill="#8A5A11">支路 A：实时输出</text>
   <rect x="100" y="785" width="205" height="110" rx="14" class="node" stroke="#D9B86C" />
@@ -110,7 +110,7 @@
   <text x="427" y="813" class="node-title">10 kHz 采样保持</text><text x="427" y="838" class="node-sub">100 MHz / 10,000 分频</text><text x="427" y="859" class="node-sub">低 50 μs 跟踪</text><text x="427" y="880" class="node-sub">高 50 μs 冻结</text>
   <rect x="550" y="785" width="200" height="110" rx="14" class="node" stroke="#CF9A42" fill="#FFF4E6" />
   <text x="650" y="813" class="node-title">稳定快照读回</text><text x="650" y="838" class="node-sub">轮询相位快照状态</text><text x="650" y="859" class="node-sub">有效后读取快照</text><text x="650" y="880" class="node-sub">32-bit phase</text>
-  <path d="M305 840 H325" class="edge" /><path d="M530 840 H550" class="edge" />
+  <path d="M427 765 V785" class="edge" /><path d="M530 840 H550" class="edge" />
 
   <rect x="815" y="720" width="1030" height="225" rx="17" fill="#F2F7FC" stroke="#B6CCE3" stroke-width="1.4" />
   <text x="840" y="748" class="section-title" fill="#285D8F">支路 B：触发式批量采集</text>
@@ -124,9 +124,9 @@
   <text x="1697" y="813" class="node-title">128-bit 异步 FIFO</text><text x="1697" y="838" class="node-sub">深度 8192</text><text x="1697" y="859" class="node-sub">DCOA_1 写</text><text x="1697" y="880" class="node-sub">DDR UI_CLK 读</text>
   <path d="M1070 840 H1090" class="edge" /><path d="M1315 840 H1335" class="edge" /><path d="M1560 840 H1580" class="edge" />
 
-  <path d="M1705 573 V640 H202 V785" class="edge" /><text x="410" y="650" class="edge-label">phi0 / out_valid</text>
-  <path d="M1705 573 V700 H957 V785" class="edge" /><text x="1285" y="710" class="edge-label">phi0_done + 对齐后的 ADC</text>
-  <path d="M1710 351 V690 H900 V785" class="control" /><text x="1260" y="680" class="edge-label" fill="#A96D13">rst_1 允许本次采集</text>
+  <path d="M1705 573 V640 H427 V765 H202 V785" class="edge" /><text x="522" y="634" class="edge-label">phi0 / out_valid</text>
+  <path d="M1705 640 V700 H957 V785" class="edge" /><text x="1285" y="720" class="edge-label">phi0_done + 对齐后的 ADC</text>
+  <path d="M1710 351 H1848 V677 H900 V785" class="control" /><text x="1260" y="671" class="edge-label" fill="#A96D13">rst_1 允许本次采集</text>
 
   <!-- D. AXI FSM -->
   <rect x="50" y="1010" width="1820" height="300" rx="20" fill="#F2F7FC" stroke="#B6CCE3" class="section" />
@@ -147,9 +147,9 @@
   <text x="1692" y="1115" class="node-title">上位机 XDMA 读 DDR</text><text x="1692" y="1140" class="node-sub">按 1280 Byte / 组拆分</text><text x="1692" y="1162" class="node-sub">恢复 A/B/C/D/phase</text>
   <path d="M310 1137 H335" class="edge" /><path d="M545 1137 H570" class="edge" /><path d="M790 1137 H815" class="edge" /><path d="M1025 1137 H1050" class="edge" /><path d="M1290 1137 H1325" class="edge" /><path d="M1535 1137 H1570" class="edge" />
   <path d="M1170 1190 V1250 H192 V1190" class="control" /><text x="680" y="1242" class="edge-label" fill="#A96D13">未达到：返回等待下一组</text>
-  <path d="M1697 895 V990 H192 V1085" class="edge" /><text x="975" y="982" class="edge-label">rd_data_count / 128-bit 数据</text>
+  <path d="M1697 895 V990 H61 V1065 H192 V1085" class="edge" /><text x="975" y="982" class="edge-label">rd_data_count / 128-bit 数据</text>
 
   <rect x="420" y="1332" width="1080" height="62" rx="13" fill="#F1F3F5" stroke="#ADB5BD" stroke-width="1.2" />
   <text x="960" y="1357" class="node-title">代码语义提醒</text>
   <text x="960" y="1381" class="node-sub">sample_time 在当前 axi_ddr 中比较的是“采集组数”；1 组固定为 5×256 Byte，变量注释中的 μs 需结合真实采样时钟重新标定。</text>
-</svg>
+<circle cx="427" cy="765" r="4" fill="#356F98"/></svg>

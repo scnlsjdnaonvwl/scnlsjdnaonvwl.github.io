@@ -46,7 +46,7 @@
       <nav class="article-nav" aria-label="本页章节"><a href="#overview">板上架构</a><a href="#layout">实物与 PCB</a><a href="#copper">布线视图</a><a href="#boot">配置与调试</a><a href="#clock">时钟与接口</a><a href="#ddr">DDR3 缓存</a><a href="#power">电源与上电时序</a><a href="#pdf">完整 PDF</a></nav>
     <section class="detail-section" id="overview">
       <div class="prose"><h2>核心板怎样连接底板与存储器</h2><p>从左下方的板间连接器看起。普通 I/O 可以接入并行采样数据或输出触发脉冲，高速串行数据则通过 GTX 收发器进入 FPGA。采集过程中，FPGA 可以将样点写入右侧的 DDR3，供后续回读。同步触发工程主要使用时钟、计数器和输出引脚。</p></div>
-        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/architecture.svg?v=2" target="_blank" rel="noopener"><img src="../assets/ac7k325/architecture.svg?v=2" alt="实线表示信号连接，虚线表示供电关系。各工程按需使用板上资源。" loading="lazy"><span>查看大图 ↗</span></a><figcaption>实线表示信号连接，虚线表示供电关系。各工程按需使用板上资源。</figcaption></figure>
+        <figure class="figure figure-image"><a class="figure-link" href="../assets/ac7k325/architecture.svg?v=3" target="_blank" rel="noopener"><img src="../assets/ac7k325/architecture.svg?v=3" alt="实线表示信号连接，虚线表示供电关系。各工程按需使用板上资源。" loading="lazy"><span>查看大图 ↗</span></a><figcaption>实线表示信号连接，虚线表示供电关系。各工程按需使用板上资源。</figcaption></figure>
     </section>
     <section class="detail-section" id="layout">
       <div class="prose"><h2>从实物看器件布局</h2><p>正面中央是 FPGA，右侧纵向排列的四颗芯片组成 DDR3 存储区。左侧可见电感与电源芯片。翻到背面，四条板间连接器沿板边布置，中间密集的小器件靠近正面 FPGA 的焊球区域。</p></div>
@@ -95,7 +95,7 @@
         <p>核心板从底板接入 5 V。设计时先让 FPGA 内核建立工作电压，再启动辅助电源，最后放行存储器、收发器终端和外设等分支。各稳压器从 5 V 取电，前一级通过控制信号决定下一级何时启动。</p>
       </div>
       <figure class="figure figure-image">
-        <a class="figure-link" href="../assets/ac7k325/enable.svg" target="_blank" rel="noopener"><img src="../assets/ac7k325/enable.svg" loading="lazy" alt="1.0 V 使能 1.8 V，随后并行使能 1.2 V、1.5 V、3.3 V 和 VCCIO_HR"><span>查看大图 ↗</span></a>
+        <a class="figure-link" href="../assets/ac7k325/enable.svg?v=3" target="_blank" rel="noopener"><img src="../assets/ac7k325/enable.svg?v=3" loading="lazy" alt="1.0 V 使能 1.8 V，随后并行使能 1.2 V、1.5 V、3.3 V 和 VCCIO_HR"><span>查看大图 ↗</span></a>
         <figcaption>根据工程师的电源规划图及原理图第 17～20 页整理。箭头表示使能顺序，图中没有按时间比例绘制。</figcaption>
       </figure>
       <div class="prose">
