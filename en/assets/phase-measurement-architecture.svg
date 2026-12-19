@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1100" viewBox="0 0 1680 1100" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>Four-channel simultaneous data acquisition and real-time phase calculation · Engineering structure analysis</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1100" viewBox="0 0 1680 1100" font-family="Segoe UI, Arial, sans-serif"><title>Four-channel simultaneous data acquisition and real-time phase calculation · Engineering structure analysis</title>
 <marker id="m2164bb" markerWidth="11" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L11 6L0 12Z" fill="#2164bb"/></marker>
 <marker id="m007c70" markerWidth="11" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L11 6L0 12Z" fill="#007c70"/></marker>
 <marker id="mad570d" markerWidth="11" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L11 6L0 12Z" fill="#ad570d"/></marker>
 <rect x="0" y="0" width="1680" height="1100" rx="0" fill="#f6f9fd" stroke="none" stroke-width="1.6"/>
 <rect x="0" y="0" width="1680" height="138" rx="0" fill="#112e49" stroke="none" stroke-width="1.6"/>
-<text x="46" y="61" font-size="41" font-weight="700" text-anchor="start" fill="white">Synchronous Sampling and Phase</text>
-<text x="48" y="107" font-size="23" font-weight="400" text-anchor="start" fill="#d3e8f9" textLength="1493.06" lengthAdjust="spacingAndGlyphs">After the four-way sample data is read out, the FPGA continues to calculate the phase. When the trigger condition is met, the board will save both the waveform and its corresponding phase.</text>
-<text x="1630" y="56" font-size="25" font-weight="700" text-anchor="end" fill="#87edda">Kintex-7  /  XC7K325T</text>
-<text x="1630" y="99" font-size="19" font-weight="400" text-anchor="end" fill="#c0d8ec">FPGA   ·   TOP.v   /   math.v</text>
+<text x="46" y="61" font-size="41" font-weight="700" text-anchor="start" fill="white">Synchronous Sampling and Real-Time Phase</text>
+<text x="48" y="107" font-size="23" font-weight="400" text-anchor="start" fill="#d3e8f9">The FPGA computes phase continuously. A trigger saves all four waveforms with their phase data.</text>
+<text x="1630" y="56" font-size="25" font-weight="700" text-anchor="end" fill="#87edda">Kintex-7 / XC7K325T</text>
+<text x="1630" y="99" font-size="19" font-weight="400" text-anchor="end" fill="#c0d8ec">FPGA · TOP.v / math.v</text>
 <rect x="24" y="164" width="336" height="664" rx="16" fill="#e6effb" stroke="none" stroke-width="1.6"/>
 <rect x="402" y="164" width="1254" height="348" rx="16" fill="#e2f5f0" stroke="none" stroke-width="1.6"/>
 <rect x="402" y="538" width="1254" height="290" rx="16" fill="#fff1e1" stroke="none" stroke-width="1.6"/>
 <rect x="46" y="185" width="46" height="36" rx="9" fill="#2164bb" stroke="none" stroke-width="1.6"/>
 <text x="69" y="212" font-size="21" font-weight="700" text-anchor="middle" fill="white">01</text>
-<text x="106" y="212" font-size="26" font-weight="700" text-anchor="start" fill="#2164bb">4-ch sync</text>
+<text x="106" y="212" font-size="26" font-weight="700" text-anchor="start" fill="#2164bb">4-channel input</text>
 <rect x="426" y="185" width="46" height="36" rx="9" fill="#007c70" stroke="none" stroke-width="1.6"/>
 <text x="449" y="212" font-size="21" font-weight="700" text-anchor="middle" fill="white">02</text>
-<text x="486" y="212" font-size="26" font-weight="700" text-anchor="start" fill="#007c70">Real-Time Phase</text>
+<text x="486" y="212" font-size="26" font-weight="700" text-anchor="start" fill="#007c70">Real-time phase</text>
 <rect x="426" y="560" width="46" height="36" rx="9" fill="#ad570d" stroke="none" stroke-width="1.6"/>
 <text x="449" y="587" font-size="21" font-weight="700" text-anchor="middle" fill="white">03</text>
-<text x="486" y="587" font-size="26" font-weight="700" text-anchor="start" fill="#ad570d">Trigger and read</text>
+<text x="486" y="587" font-size="26" font-weight="700" text-anchor="start" fill="#ad570d">Triggered capture and readout</text>
 <rect x="45" y="242" width="294" height="119" rx="16" fill="white" stroke="#abc9ed" stroke-width="1.6"/>
-<text x="192.0" y="275.5" font-size="24" font-weight="700" text-anchor="middle" fill="#2164bb" textLength="279.56" lengthAdjust="spacingAndGlyphs">Two dual-channel ADCs</text>
-<text x="192.0" y="310.5" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">A、B  /  C、D</text>
-<text x="192.0" y="343.5" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="281.01" lengthAdjust="spacingAndGlyphs">Clock latch along the way · 14 bits</text>
+<text x="192.0" y="275.5" font-size="24" font-weight="700" text-anchor="middle" fill="#2164bb">2 dual ADCs</text>
+<text x="192.0" y="310.5" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">A, B / C, D</text>
+<text x="192.0" y="343.5" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">14-bit source-sync</text>
 <rect x="45" y="405" width="294" height="136" rx="16" fill="white" stroke="#abc9ed" stroke-width="1.6"/>
 <text x="192.0" y="447.0" font-size="24" font-weight="700" text-anchor="middle" fill="#2164bb">10-point mean</text>
-<text x="192.0" y="482.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="242.25" lengthAdjust="spacingAndGlyphs">The symbol is extended to 16 bits.</text>
-<text x="192.0" y="515.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="270.54" lengthAdjust="spacingAndGlyphs">Subtract the offset from routes A and B</text>
+<text x="192.0" y="482.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">Sign-extend to 16 bits</text>
+<text x="192.0" y="515.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">Remove A/B offsets</text>
 <rect x="45" y="585" width="294" height="130" rx="16" fill="white" stroke="#abc9ed" stroke-width="1.6"/>
-<text x="192.0" y="624.0" font-size="24" font-weight="700" text-anchor="middle" fill="#2164bb" textLength="281.0" lengthAdjust="spacingAndGlyphs">Four-way FIFO synchronous reading</text>
-<text x="192.0" y="659.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">Read when all valid</text>
-<text x="192.0" y="692.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="208.77" lengthAdjust="spacingAndGlyphs">Each group consists of 4 × 16 bits</text>
+<text x="192.0" y="624.0" font-size="24" font-weight="700" text-anchor="middle" fill="#2164bb">FIFO readout</text>
+<text x="192.0" y="659.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">Read all when nonempty</text>
+<text x="192.0" y="692.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">4 × 16 bits per group</text>
 <path d="M192 361V402" fill="none" stroke="#2164bb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m2164bb)"/>
 <path d="M192 541V582" fill="none" stroke="#2164bb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m2164bb)"/>
 <rect x="55" y="750" width="50" height="44" rx="9" fill="#fff" stroke="none" stroke-width="1.6"/>
@@ -46,72 +46,72 @@
 <path d="M381 650V698H424" fill="none" stroke="#2164bb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m2164bb)"/>
 <circle cx="381" cy="650" r="6" fill="#2164bb"/>
 <rect x="426" y="256" width="237" height="156" rx="16" fill="white" stroke="#8dcfc2" stroke-width="1.6"/>
-<text x="544.5" y="308.0" font-size="24" font-weight="700" text-anchor="middle" fill="#007c70" textLength="186" lengthAdjust="spacingAndGlyphs">Four-quadrant mapping</text>
-<text x="544.5" y="343.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="224.9" lengthAdjust="spacingAndGlyphs">B: Amplitude; D: Sign bit → X</text>
-<text x="544.5" y="376.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="224.92" lengthAdjust="spacingAndGlyphs">A: Amplitude; C: Sign bit → Y</text>
+<text x="544.5" y="308.0" font-size="24" font-weight="700" text-anchor="middle" fill="#007c70">Quadrant map</text>
+<text x="544.5" y="343.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">X: B with sign of D</text>
+<text x="544.5" y="376.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">Y: A with sign of C</text>
 <rect x="701" y="256" width="211" height="156" rx="16" fill="white" stroke="#8dcfc2" stroke-width="1.6"/>
 <text x="806.5" y="308.0" font-size="24" font-weight="700" text-anchor="middle" fill="#007c70">CORDIC</text>
 <text x="806.5" y="343.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">atan2(Y, X)</text>
 <text x="806.5" y="376.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">16-bit phase</text>
 <rect x="950" y="256" width="234" height="156" rx="16" fill="white" stroke="#8dcfc2" stroke-width="1.6"/>
-<text x="1067.0" y="308.0" font-size="24" font-weight="700" text-anchor="middle" fill="#007c70" textLength="186" lengthAdjust="spacingAndGlyphs">Phase unwinding</text>
+<text x="1067.0" y="308.0" font-size="24" font-weight="700" text-anchor="middle" fill="#007c70">Unwrap phase</text>
 <text x="1067.0" y="343.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">Count ±π wraps</text>
-<text x="1067.0" y="376.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="202.08" lengthAdjust="spacingAndGlyphs">32-bit continuous phase</text>
+<text x="1067.0" y="376.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">32-bit phase</text>
 <path d="M663 334H699" fill="none" stroke="#007c70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m007c70)"/>
 <path d="M912 334H948" fill="none" stroke="#007c70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m007c70)"/>
 <path d="M1184 334H1248V264H1308" fill="none" stroke="#007c70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m007c70)"/>
 <path d="M1248 334V412H1308" fill="none" stroke="#007c70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m007c70)"/>
 <circle cx="1248" cy="334" r="6" fill="#007c70"/>
 <rect x="1310" y="204" width="320" height="120" rx="16" fill="white" stroke="#8dcfc2" stroke-width="1.6"/>
-<text x="1470.0" y="238.0" font-size="24" font-weight="700" text-anchor="middle" fill="#007c70">Analog output / AD9767</text>
-<text x="1470.0" y="273.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="304.25" lengthAdjust="spacingAndGlyphs">The phase mapping results in a 14-bit code value.</text>
-<text x="1470.0" y="306.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="308" lengthAdjust="spacingAndGlyphs">DAC Channel A output analog voltage</text>
+<text x="1470.0" y="238.0" font-size="24" font-weight="700" text-anchor="middle" fill="#007c70">AD9767 DAC</text>
+<text x="1470.0" y="273.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">Map phase to 14 bits</text>
+<text x="1470.0" y="306.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">Analog output on DAC A</text>
 <rect x="1310" y="352" width="320" height="120" rx="16" fill="white" stroke="#8dcfc2" stroke-width="1.6"/>
-<text x="1470.0" y="386.0" font-size="24" font-weight="700" text-anchor="middle" fill="#007c70" textLength="297.6" lengthAdjust="spacingAndGlyphs">Host reads phase snapshot.</text>
-<text x="1470.0" y="421.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="267.35" lengthAdjust="spacingAndGlyphs">10 kHz tracking and hold function</text>
-<text x="1470.0" y="454.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="304.25" lengthAdjust="spacingAndGlyphs">The register retains 32-bit phase information.</text>
-<text x="431" y="472" font-size="23" font-weight="700" text-anchor="start" fill="#007c70" textLength="550.01" lengthAdjust="spacingAndGlyphs">Continuous phase = Single loop phase + Number of loops × 2π</text>
+<text x="1470.0" y="386.0" font-size="24" font-weight="700" text-anchor="middle" fill="#007c70">Host snapshot</text>
+<text x="1470.0" y="421.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">10 kHz track and hold</text>
+<text x="1470.0" y="454.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">32-bit phase register</text>
+<text x="431" y="472" font-size="23" font-weight="700" text-anchor="start" fill="#007c70">Continuous phase = wrapped phase + wrap count × 2π</text>
 <path d="M1067 412V621" fill="none" stroke="#007c70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m007c70)"/>
 <rect x="944" y="523" width="246" height="43" rx="21" fill="#fff" stroke="#8dcfc2" stroke-width="1.6"/>
 <text x="1067" y="552" font-size="20" font-weight="700" text-anchor="middle" fill="#007c70">Phase [20:5] · 16 bits</text>
 <rect x="426" y="623" width="218" height="150" rx="16" fill="white" stroke="#edbb84" stroke-width="1.6"/>
-<text x="535.0" y="672.0" font-size="24" font-weight="700" text-anchor="middle" fill="#ad570d">Delay trim</text>
-<text x="535.0" y="707.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">A / B / C / D</text>
-<text x="535.0" y="740.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="206.0" lengthAdjust="spacingAndGlyphs">Aligned with register level 23</text>
+<text x="535.0" y="672.0" font-size="21" font-weight="700" text-anchor="middle" fill="#ad570d">Align samples</text>
+<text x="535.0" y="707.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">A / B / C / D</text>
+<text x="535.0" y="740.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">23 delay stages</text>
 <rect x="681" y="623" width="217" height="150" rx="16" fill="white" stroke="#edbb84" stroke-width="1.6"/>
-<text x="789.5" y="672.0" font-size="24" font-weight="700" text-anchor="middle" fill="#ad570d" textLength="187.55" lengthAdjust="spacingAndGlyphs">Wait after triggering</text>
-<text x="789.5" y="707.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="181.8" lengthAdjust="spacingAndGlyphs">Skip the first 30 times.</text>
-<text x="789.5" y="740.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="187.55" lengthAdjust="spacingAndGlyphs">Effective phase output</text>
+<text x="789.5" y="672.0" font-size="21" font-weight="700" text-anchor="middle" fill="#ad570d">Trigger delay</text>
+<text x="789.5" y="707.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">Skip the first 30</text>
+<text x="789.5" y="740.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">valid phase values</text>
 <rect x="935" y="623" width="264" height="150" rx="16" fill="white" stroke="#edbb84" stroke-width="1.6"/>
-<text x="1067.0" y="672.0" font-size="24" font-weight="700" text-anchor="middle" fill="#ad570d">Frame 5 streams</text>
-<text x="1067.0" y="707.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">A, B, C, D phases</text>
-<text x="1067.0" y="740.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="245.13" lengthAdjust="spacingAndGlyphs">Each channel consists of 128 × 16 bits.</text>
+<text x="1067.0" y="672.0" font-size="21" font-weight="700" text-anchor="middle" fill="#ad570d">Frame 5 streams</text>
+<text x="1067.0" y="707.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">A, B, C, D and phase</text>
+<text x="1067.0" y="740.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">128 × 16 bits each</text>
 <rect x="1236" y="623" width="190" height="150" rx="16" fill="white" stroke="#edbb84" stroke-width="1.6"/>
-<text x="1331.0" y="672.0" font-size="24" font-weight="700" text-anchor="middle" fill="#ad570d" textLength="148.8" lengthAdjust="spacingAndGlyphs">Cross-clock domain</text>
-<text x="1331.0" y="707.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="178" lengthAdjust="spacingAndGlyphs">128-bit asynchronous FIFO</text>
-<text x="1331.0" y="740.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">AXI → DDR3</text>
+<text x="1331.0" y="672.0" font-size="21" font-weight="700" text-anchor="middle" fill="#ad570d">Clock crossing</text>
+<text x="1331.0" y="707.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">128-bit async FIFO</text>
+<text x="1331.0" y="740.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">AXI to DDR3</text>
 <rect x="1463" y="623" width="167" height="150" rx="16" fill="white" stroke="#edbb84" stroke-width="1.6"/>
-<text x="1546.5" y="672.0" font-size="24" font-weight="700" text-anchor="middle" fill="#ad570d" textLength="150.35" lengthAdjust="spacingAndGlyphs">Host readback</text>
-<text x="1546.5" y="707.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76">PCIe Gen2 ×4</text>
-<text x="1546.5" y="740.0" font-size="20" font-weight="400" text-anchor="middle" fill="#425e76" textLength="154" lengthAdjust="spacingAndGlyphs">XDMA read operation</text>
+<text x="1546.5" y="672.0" font-size="21" font-weight="700" text-anchor="middle" fill="#ad570d">Host read</text>
+<text x="1546.5" y="707.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">PCIe Gen2 ×4</text>
+<text x="1546.5" y="740.0" font-size="18" font-weight="400" text-anchor="middle" fill="#425e76">XDMA</text>
 <path d="M644 698H679" fill="none" stroke="#ad570d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mad570d)"/>
 <path d="M898 698H933" fill="none" stroke="#ad570d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mad570d)"/>
 <path d="M1199 698H1234" fill="none" stroke="#ad570d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mad570d)"/>
 <path d="M1426 698H1461" fill="none" stroke="#ad570d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mad570d)"/>
-<text x="1067" y="810" font-size="20" font-weight="700" text-anchor="middle" fill="#ad570d" textLength="538.19" lengthAdjust="spacingAndGlyphs">Each group contains 1,280 bytes, or 80 128-bit data words.</text>
+<text x="1067" y="810" font-size="20" font-weight="700" text-anchor="middle" fill="#ad570d">1,280 bytes per group · 80 × 128-bit words</text>
 <rect x="24" y="853" width="1632" height="222" rx="16" fill="#fff" stroke="#d6dfec" stroke-width="1.6"/>
 <rect x="46" y="876" width="46" height="36" rx="9" fill="#6653ad" stroke="none" stroke-width="1.6"/>
 <text x="69" y="903" font-size="21" font-weight="700" text-anchor="middle" fill="white">04</text>
 <text x="106" y="903" font-size="26" font-weight="700" text-anchor="start" fill="#6653ad">Clock, setup and trigger</text>
 <path d="M555 928v115" fill="none" stroke="#d9e1ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1103 928v115" fill="none" stroke="#d9e1ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="50" y="950" font-size="23" font-weight="700" text-anchor="start" fill="#6653ad" textLength="178.25" lengthAdjust="spacingAndGlyphs">Clock and reset functions</text>
-<text x="50" y="992" font-size="21" font-weight="400" text-anchor="start" fill="#425e76" textLength="613.01" lengthAdjust="spacingAndGlyphs">The 100 MHz system clock is divided and multiplied by MMCM for processing.</text>
-<text x="50" y="1030" font-size="21" font-weight="400" text-anchor="start" fill="#425e76">After lock, release reset in each domain</text>
-<text x="586" y="950" font-size="23" font-weight="700" text-anchor="start" fill="#6653ad" textLength="144.15" lengthAdjust="spacingAndGlyphs">Device setup</text>
-<text x="586" y="992" font-size="21" font-weight="400" text-anchor="start" fill="#425e76">Configure LMK04828 and two ADCs via SPI interface</text>
-<text x="586" y="1030" font-size="21" font-weight="400" text-anchor="start" fill="#425e76" textLength="545.99" lengthAdjust="spacingAndGlyphs">LMK04828 is used to allocate clocks for ADCs and DACs.</text>
-<text x="1135" y="950" font-size="23" font-weight="700" text-anchor="start" fill="#6653ad" textLength="144.15" lengthAdjust="spacingAndGlyphs">Collection control</text>
-<text x="1135" y="992" font-size="21" font-weight="400" text-anchor="start" fill="#425e76" textLength="509" lengthAdjust="spacingAndGlyphs">The host sets the bias and acquisition length using PCIe registers.</text>
-<text x="1135" y="1030" font-size="21" font-weight="400" text-anchor="start" fill="#425e76" textLength="489.8" lengthAdjust="spacingAndGlyphs">The software or external hardware triggers the batch collection process.</text>
+<text x="50" y="950" font-size="23" font-weight="700" text-anchor="start" fill="#6653ad">Clock and reset</text>
+<text x="50" y="992" font-size="21" font-weight="400" text-anchor="start" fill="#425e76">MMCM scales the 100 MHz clock.</text>
+<text x="50" y="1030" font-size="21" font-weight="400" text-anchor="start" fill="#425e76">Sync reset release after clock lock.</text>
+<text x="586" y="950" font-size="23" font-weight="700" text-anchor="start" fill="#6653ad">Device setup</text>
+<text x="586" y="992" font-size="21" font-weight="400" text-anchor="start" fill="#425e76">SPI sets up LMK04828 and both ADCs.</text>
+<text x="586" y="1030" font-size="21" font-weight="400" text-anchor="start" fill="#425e76">LMK04828 clocks the ADCs and DAC.</text>
+<text x="1135" y="950" font-size="23" font-weight="700" text-anchor="start" fill="#6653ad">Capture control</text>
+<text x="1135" y="992" font-size="21" font-weight="400" text-anchor="start" fill="#425e76">Set offsets and length via PCIe registers.</text>
+<text x="1135" y="1030" font-size="21" font-weight="400" text-anchor="start" fill="#425e76">Start by software or external trigger.</text>
 </svg>

@@ -52,8 +52,8 @@
 <p>Clock, reset, and configuration processes are handled independently for ADCs and other clock domains such as storage. Phase processing continues to run, while batch processing is controlled by separate trigger sessions.</p>
 </div>
 <figure class="figure figure-image">
-<a aria-label="Four-way synchronous sampling, real-time phase determination, trigger-based storage, and PCIe interface support. View the full image in a new window." class="figure-link" href="../assets/phase-measurement-architecture.svg" rel="noopener" target="_blank">
-<img alt="After synchronous reading from the four channels, the data is divided into two processes: real-time phase calculation and trigger-based storage. The sampled values and their corresponding phases are then written to the DDR3 memory. These data can be read back by the host via PCIe." decoding="async" height="1100" loading="lazy" src="../assets/phase-measurement-architecture.svg" style="height:auto" width="1680"/>
+<a aria-label="Four-way synchronous sampling, real-time phase determination, trigger-based storage, and PCIe interface support. View the full image in a new window." class="figure-link" href="../assets/phase-measurement-architecture.svg?v=5" rel="noopener" target="_blank">
+<img alt="After synchronous reading from the four channels, the data is divided into two processes: real-time phase calculation and trigger-based storage. The sampled values and their corresponding phases are then written to the DDR3 memory. These data can be read back by the host via PCIe." decoding="async" height="1100" loading="lazy" src="../assets/phase-measurement-architecture.svg?v=5" style="height:auto" width="1680"/>
 <span aria-hidden="true">View full size ↗</span>
 </a>
 <figcaption>In the engineering structure diagram, the DAC output and the host snapshot utilize the same continuous phase. Triggering mechanism only affects batch storage operations, while real-time phase calculation continues to run as usual.</figcaption>
